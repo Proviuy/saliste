@@ -2,7 +2,7 @@
 
 Saliste es una aplicación web que reúne eventos, fiestas, conciertos y otros planes de Maldonado y la costa. Permite explorar flyers, fechas, ubicaciones y, cuando es posible verificarlo, consultar el precio de la entrada individual disponible más barata y acceder a la página oficial de compra.
 
-**[🎉 Abrir Saliste](https://proviuy.github.io/saliste/)**
+### [🎉 Abrir Saliste](https://proviuy.github.io/saliste/)
 
 ## 📲 Cómo instalarla en el celular
 
