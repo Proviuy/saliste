@@ -10,6 +10,7 @@
       "venue": "Soho · Puerto",
       "date": "2026-12-24",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/navidad-en-soho",
       "image": "https://storage.googleapis.com/entraste-media/1797272191_b5b46514050c2ff7.webp",
@@ -23,6 +24,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -32,6 +35,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -41,11 +46,12 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "redtickets-35160",
@@ -138,6 +144,7 @@
       "venue": "Lobos Rugby Club",
       "date": "2026-12-25",
       "time": "01:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/navidat-2026",
       "image": "https://storage.googleapis.com/entraste-media/1793124826_8f3f0929b8b46b72.webp",
@@ -151,6 +158,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -160,6 +169,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -169,6 +180,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -178,6 +191,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -187,6 +202,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -196,6 +213,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -205,6 +224,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -214,6 +235,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -223,14 +246,20 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
+      "coordinates": {
+        "lat": -34.918085,
+        "lon": -54.938282
+      },
       "endDate": "2026-12-25",
+      "endAt": "2026-12-25T06:00:00-03:00",
       "age": 18,
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
       "nightDate": "2026-12-24",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "redtickets-35474",
@@ -340,6 +369,7 @@
       "venue": "Soho · Puerto",
       "date": "2026-12-26",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/mitic-2612",
       "image": "https://storage.googleapis.com/entraste-media/1797387234_f4783721b6df14d7.webp",
@@ -353,6 +383,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -362,11 +394,12 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "entraste-roots",
@@ -375,6 +408,7 @@
       "venue": "Punta del Este",
       "date": "2026-12-27",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/roots",
       "image": "https://storage.googleapis.com/entraste-media/1794320108_26e0bcdc0bca69b4.webp",
@@ -388,11 +422,13 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00",
+      "availability": "sold_out"
     },
     {
       "id": "redtickets-34760",
@@ -512,6 +548,7 @@
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
       "date": "2026-12-28",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1789581406_a06c9a40431445d6.webp",
@@ -525,8 +562,9 @@
           "status": "available",
           "public": true,
           "minQuantity": 3,
-          "freeForAll": false,
-          "groupPromo": true
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
         },
         {
           "name": "GENERAL TANDA 5",
@@ -535,6 +573,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -544,6 +584,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -553,6 +595,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -562,6 +606,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -571,6 +617,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -580,6 +628,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -589,6 +639,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -598,6 +650,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -607,17 +661,18 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 3,
-          "freeForAll": false,
-          "groupPromo": true
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
         }
       ],
-      "endDate": "2026-12-28",
+      "endDate": "2026-12-29",
+      "endAt": "2026-12-29T06:00:00-03:00",
       "nearby": [
         "La Barra"
       ],
       "age": 18,
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "entraste-gispy-life-2812",
@@ -626,6 +681,7 @@
       "venue": "Punta del Este",
       "date": "2026-12-28",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/gispy-life-2812",
       "image": "https://storage.googleapis.com/entraste-media/1797858179_ba6c322fef894b01.webp",
@@ -639,6 +695,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -648,11 +706,12 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "solomun-pde-2026",
@@ -661,6 +720,7 @@
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
       "date": "2026-12-29",
       "time": "22:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/solomun-pde-2026",
       "image": "https://storage.googleapis.com/entraste-media/1791828447_8535f02ad7e54e2a.webp",
@@ -674,6 +734,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -683,6 +745,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -692,6 +756,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -701,6 +767,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -710,6 +778,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -719,6 +789,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -728,6 +800,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -737,6 +811,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -746,15 +822,21 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "endDate": "2026-12-29",
+      "coordinates": {
+        "lat": -34.9143708,
+        "lon": -54.8770504
+      },
+      "endDate": "2026-12-30",
+      "endAt": "2026-12-30T06:00:00-03:00",
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "redtickets-34409",
@@ -875,10 +957,11 @@
     {
       "id": "entraste-palito-bombon",
       "title": "Palito Bombón",
-      "area": "Punta del Este",
+      "area": "Balneario Buenos Aires",
       "venue": "104",
       "date": "2026-12-29",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/palito-bombon",
       "image": "https://storage.googleapis.com/entraste-media/1791986372_a0b070ef1c6d96b9.webp",
@@ -892,6 +975,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -901,6 +986,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -910,19 +997,27 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.8710138,
+        "lon": -54.8268165
+      },
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00",
+      "availability": "sold_out"
     },
     {
       "id": "corona-sunset",
       "title": "Corona Sunset",
-      "area": "Punta del Este",
-      "venue": "Ruta 104, km 3,5",
+      "area": "Balneario Buenos Aires",
+      "venue": "104",
       "date": "2026-12-30",
       "time": "18:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/corona-sunset",
       "image": "https://storage.googleapis.com/entraste-media/1791815979_b91bb3dcdbcf83a0.webp",
@@ -936,8 +1031,9 @@
           "status": "available",
           "public": true,
           "minQuantity": 2,
-          "freeForAll": false,
-          "groupPromo": true
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
         },
         {
           "name": "Preventa 3",
@@ -946,6 +1042,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -955,6 +1053,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -964,6 +1064,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -973,6 +1075,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -982,6 +1086,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -991,11 +1097,17 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.8710138,
+        "lon": -54.8268165
+      },
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "redtickets-35165",
@@ -1182,10 +1294,11 @@
     {
       "id": "entraste-el-templo-nye-2027",
       "title": "El Templo - NYE 2027",
-      "area": "Punta del Este",
+      "area": "Balneario Buenos Aires",
       "venue": "El Bosque",
       "date": "2026-12-31",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/el-templo-nye-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790701530_34bdb77faf84d4e3.webp",
@@ -1199,11 +1312,17 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.8844144,
+        "lon": -54.7744813
+      },
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -1212,6 +1331,7 @@
       "venue": "Open Park",
       "date": "2026-12-31",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/fantasy-nye-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790265568_48d3306fbbec606a.webp",
@@ -1225,6 +1345,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1234,6 +1356,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1243,6 +1367,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1252,6 +1378,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1261,6 +1389,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1270,19 +1400,25 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.9143708,
+        "lon": -54.8770504
+      },
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
       "title": "SENSATION - NEW YEARS EVE",
-      "area": "Punta del Este",
+      "area": "Balneario Buenos Aires",
       "venue": "104",
       "date": "2026-12-31",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/sensation-new-years-eve",
       "image": "https://storage.googleapis.com/entraste-media/1789780756_757bce0717518f8c.webp",
@@ -1296,6 +1432,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1305,6 +1443,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1314,6 +1454,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1323,6 +1465,8 @@
           "status": "sold_out",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1332,11 +1476,17 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.8708002,
+        "lon": -54.8193865
+      },
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -1345,6 +1495,7 @@
       "venue": "Soho · Puerto",
       "date": "2026-12-31",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/nye-en-soho",
       "image": "https://storage.googleapis.com/entraste-media/1797007646_1f80cd4540b235ac.webp",
@@ -1358,6 +1509,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1367,6 +1520,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1376,11 +1531,12 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "redtickets-35163",
@@ -1781,6 +1937,7 @@
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
       "date": "2027-01-02",
       "time": "23:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/music-on-pde-2027",
       "image": "https://storage.googleapis.com/entraste-media/1794491835_800ffcb1e4ecc098.webp",
@@ -1794,6 +1951,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1803,6 +1962,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1812,6 +1973,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1821,6 +1984,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1830,6 +1995,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1839,6 +2006,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1848,6 +2017,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1857,6 +2028,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1866,6 +2039,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1875,6 +2050,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1884,6 +2061,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1893,23 +2072,30 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-02",
+      "coordinates": {
+        "lat": -34.9143708,
+        "lon": -54.8770504
+      },
+      "endDate": "2027-01-03",
+      "endAt": "2027-01-03T06:00:00-03:00",
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "entraste-lovers",
       "title": "Lovers",
-      "area": "Punta del Este",
+      "area": "Balneario Buenos Aires",
       "venue": "104",
       "date": "2027-01-02",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/lovers",
       "image": "https://storage.googleapis.com/entraste-media/1791825909_303762ffbbe80aea.webp",
@@ -1923,6 +2109,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1932,6 +2120,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1941,19 +2131,26 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.8708056,
+        "lon": -54.8193889
+      },
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
       "title": "Volve mi Negra PDE 02.01",
-      "area": "Punta del Este",
+      "area": "Balneario Buenos Aires",
       "venue": "El Bosque",
       "date": "2027-01-02",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/volve-mi-negra-pde-0201",
       "image": "https://storage.googleapis.com/entraste-media/1791118838_50b7320532bc8258.webp",
@@ -1967,8 +2164,9 @@
           "status": "available",
           "public": true,
           "minQuantity": 2,
-          "freeForAll": false,
-          "groupPromo": true
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
         },
         {
           "name": "PREVENTA 4 H+25 M+23",
@@ -1977,6 +2175,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1986,6 +2186,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -1995,11 +2197,17 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.8844144,
+        "lon": -54.7744813
+      },
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -2175,6 +2383,7 @@
       "venue": "Open Park",
       "date": "2027-01-03",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/arde-by-jw-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790775319_98ff978895b252a9.webp",
@@ -2188,6 +2397,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2197,6 +2408,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2206,11 +2419,16 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.9143708,
+        "lon": -54.8770504
+      },
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -2244,6 +2462,7 @@
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
       "date": "2027-01-04",
       "time": "23:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/miss-monique-pde-2027",
       "image": "https://storage.googleapis.com/entraste-media/1791308412_229dc1613d879d16.webp",
@@ -2257,6 +2476,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2266,6 +2487,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2275,6 +2498,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2284,6 +2509,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2293,6 +2520,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2302,6 +2531,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2311,6 +2542,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2320,6 +2553,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2329,6 +2564,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2338,6 +2575,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2347,6 +2586,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2356,6 +2597,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2365,6 +2608,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2374,6 +2619,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2383,15 +2630,21 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-04",
+      "coordinates": {
+        "lat": -34.9143708,
+        "lon": -54.8770504
+      },
+      "endDate": "2027-01-05",
+      "endAt": "2027-01-05T06:00:00-03:00",
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "404-summer",
@@ -2437,10 +2690,11 @@
     {
       "id": "entraste-pixel",
       "title": "Pixel",
-      "area": "Punta del Este",
+      "area": "Balneario Buenos Aires",
       "venue": "104",
       "date": "2027-01-04",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/pixel",
       "image": "https://storage.googleapis.com/entraste-media/1795543393_b29da94fdb907bc1.webp",
@@ -2454,6 +2708,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2463,6 +2719,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2472,6 +2730,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2481,6 +2741,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2490,11 +2752,18 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.8710138,
+        "lon": -54.8268165
+      },
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00",
+      "availability": "sold_out"
     },
     {
       "id": "sunset-en-el-mar-by-oceania",
@@ -2590,6 +2859,7 @@
       "venue": "Punta del Este",
       "date": "2027-01-05",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/blavicio-5-de-enero",
       "image": "https://storage.googleapis.com/entraste-media/1788821295_85175fa6e664dbb6.webp",
@@ -2603,6 +2873,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2612,6 +2884,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2621,6 +2895,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2630,6 +2906,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2639,6 +2917,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2648,6 +2928,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2657,6 +2939,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2666,6 +2950,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2675,12 +2961,51 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-05",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.9143708,
+        "lon": -54.8770504
+      },
+      "endDate": "2027-01-06",
+      "endAt": "2027-01-06T06:00:00-03:00",
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
+    },
+    {
+      "id": "entraste-una-noche-barbara",
+      "title": "Una Noche Barbara",
+      "area": "Punta del Este",
+      "venue": "Ubicación publicada en el mapa",
+      "date": "2027-01-05",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/una-noche-barbara",
+      "image": "https://storage.googleapis.com/entraste-media/1796675957_6c3327bfcc6274b1.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Preventa 1",
+          "amount": 10,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.965176,
+        "lon": -54.950396
+      },
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "bob-moses",
@@ -2714,6 +3039,7 @@
       "venue": "Narbona · Camino de la Vid",
       "date": "2027-01-06",
       "time": "21:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/cafe-misterio-2027",
       "image": "https://storage.googleapis.com/entraste-media/1795541831_dbc52458cc011d9b.webp",
@@ -2727,6 +3053,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2736,6 +3064,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2745,11 +3075,12 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -2823,6 +3154,7 @@
       "venue": "Agua Verde",
       "date": "2027-01-06",
       "time": "22:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/spaces-is-a-dream-2027",
       "image": "https://storage.googleapis.com/entraste-media/1794577655_13649bc0da9f6f42.webp",
@@ -2834,8 +3166,10 @@
           "amount": 225,
           "currency": "USD",
           "status": "available",
-          "public": true,
+          "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2845,6 +3179,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2854,6 +3190,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2863,6 +3201,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2872,6 +3212,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2881,6 +3223,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2890,6 +3234,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2899,6 +3245,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2908,11 +3256,12 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "bresh-pde",
@@ -2921,6 +3270,7 @@
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
       "date": "2027-01-06",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/bresh-pde",
       "image": "https://storage.googleapis.com/entraste-media/1793045263_b2bae08d47015c33.webp",
@@ -2934,6 +3284,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2943,8 +3295,9 @@
           "status": "available",
           "public": true,
           "minQuantity": 2,
-          "freeForAll": false,
-          "groupPromo": true
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
         },
         {
           "name": "Vip Lote 1 +23",
@@ -2953,6 +3306,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -2962,8 +3317,9 @@
           "status": "available",
           "public": true,
           "minQuantity": 2,
-          "freeForAll": false,
-          "groupPromo": true
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
         },
         {
           "name": "Mesa VIP Lateral – Ubicación Preferencial",
@@ -2972,8 +3328,9 @@
           "status": "available",
           "public": true,
           "minQuantity": 2,
-          "freeForAll": false,
-          "groupPromo": true
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
         },
         {
           "name": "CANJE SANTANDER GENERAL",
@@ -2982,14 +3339,15 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "passline-sun-punta-del-este-2027",
@@ -3443,6 +3801,7 @@
       "venue": "Open Park",
       "date": "2027-01-09",
       "time": "23:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/key-presenta-chris-stassy",
       "image": "https://storage.googleapis.com/entraste-media/1790019498_a5879e0afb7d7899.webp",
@@ -3456,6 +3815,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3465,6 +3826,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3474,6 +3837,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3483,6 +3848,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3492,6 +3859,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3501,6 +3870,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3510,6 +3881,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3519,6 +3892,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3528,6 +3903,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3537,6 +3914,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3546,6 +3925,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3555,12 +3936,18 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-09",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.9143708,
+        "lon": -54.8770504
+      },
+      "endDate": "2027-01-10",
+      "endAt": "2027-01-10T06:00:00-03:00",
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "redtickets-34875",
@@ -3655,6 +4042,7 @@
       "venue": "Open Park",
       "date": "2027-01-15",
       "time": "23:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/key-presenta-argy",
       "image": "https://storage.googleapis.com/entraste-media/1790691261_c64d77a9d0cb7fd3.webp",
@@ -3668,6 +4056,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3677,6 +4067,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3686,6 +4078,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3695,6 +4089,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3704,6 +4100,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3713,6 +4111,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3722,6 +4122,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3731,6 +4133,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3740,6 +4144,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3749,6 +4155,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3758,12 +4166,18 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-15",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.9143708,
+        "lon": -54.8770504
+      },
+      "endDate": "2027-01-16",
+      "endAt": "2027-01-16T06:00:00-03:00",
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "redtickets-35595",
@@ -3841,6 +4255,7 @@
       "venue": "Punta del Este",
       "date": "2027-01-16",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/blavicio-3rd-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1793639213_430b67f6635f3125.webp",
@@ -3854,6 +4269,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3863,6 +4280,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3872,6 +4291,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3881,6 +4302,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3890,6 +4313,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3899,6 +4324,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3908,6 +4335,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -3917,12 +4346,14 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-16",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "endDate": "2027-01-17",
+      "endAt": "2027-01-17T06:00:00-03:00",
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "redtickets-35545",
@@ -4007,6 +4438,7 @@
       "venue": "Punta del Este",
       "date": "2027-01-23",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/blavicio-4st-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1798035862_347b0a7383a57a2f.webp",
@@ -4020,6 +4452,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4029,6 +4463,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4038,6 +4474,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4047,11 +4485,12 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "entraste-key-mood-wmassano-more",
@@ -4060,6 +4499,7 @@
       "venue": "Open Park",
       "date": "2027-01-30",
       "time": "23:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/key-mood-wmassano-more",
       "image": "https://storage.googleapis.com/entraste-media/1793643251_c9478f477464efbc.webp",
@@ -4073,6 +4513,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4082,6 +4524,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4091,6 +4535,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4100,6 +4546,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4109,6 +4557,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4118,6 +4568,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4127,6 +4579,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4136,6 +4590,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4145,6 +4601,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4154,6 +4612,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4163,6 +4623,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4172,6 +4634,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4181,6 +4645,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4190,12 +4656,18 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-30",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.9143708,
+        "lon": -54.8770504
+      },
+      "endDate": "2027-01-31",
+      "endAt": "2027-01-31T06:00:00-03:00",
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     },
     {
       "id": "redtickets-35644",
@@ -4312,6 +4784,7 @@
       "venue": "Open Park",
       "date": "2027-02-06",
       "time": "23:00",
+      "timeZone": "America/Montevideo",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/key-presenta-the-martinez-brothers-seth-troxler",
       "image": "https://storage.googleapis.com/entraste-media/1796821095_ab05aa8df89a7c21.webp",
@@ -4325,6 +4798,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4334,6 +4809,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4343,6 +4820,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4352,6 +4831,8 @@
           "status": "available",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4361,6 +4842,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4370,6 +4853,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4379,6 +4864,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4388,6 +4875,8 @@
           "status": "available",
           "public": false,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4397,6 +4886,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4406,6 +4897,8 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         },
         {
@@ -4415,45 +4908,47 @@
           "status": "sold_out",
           "public": true,
           "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
           "freeForAll": false
         }
       ],
-      "endDate": "2027-02-06",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.9143708,
+        "lon": -54.8770504
+      },
+      "endDate": "2027-02-07",
+      "endAt": "2027-02-07T06:00:00-03:00",
+      "priceCheckedAt": "2026-12-24T02:01:11-03:00"
     }
   ],
-  "lastAttemptAt": "2026-12-24T00:59:47-03:00",
+  "lastAttemptAt": "2026-12-24T02:01:11-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-24T00:59:47-03:00",
+      "attemptedAt": "2026-12-24T02:01:11-03:00",
       "status": "partial",
       "checked": 48,
       "discovered": 52,
-      "priceChecked": 30,
-      "lastSuccessAt": "2026-12-24T00:59:47-03:00"
+      "priceChecked": 31,
+      "lastSuccessAt": "2026-12-24T02:01:11-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-24T00:59:47-03:00",
+      "attemptedAt": "2026-12-24T02:01:11-03:00",
       "status": "partial",
-      "checked": 8,
-      "discovered": 3,
+      "checked": 46,
+      "discovered": 155,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-24T00:59:47-03:00",
-      "manualPriceCheckedAt": "2026-12-24T01:33:02-03:00",
-      "manualPriceChecked": 15
+      "lastSuccessAt": "2026-12-24T02:01:11-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-24T00:59:47-03:00",
+      "attemptedAt": "2026-12-24T02:01:11-03:00",
       "status": "partial",
-      "checked": 5,
+      "checked": 7,
       "discovered": 0,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-24T00:59:47-03:00",
-      "manualPriceCheckedAt": "2026-12-24T01:33:02-03:00",
-      "manualPriceChecked": 2
+      "lastSuccessAt": "2026-12-24T02:01:11-03:00"
     }
   },
-  "publishedAt": "2026-12-24T01:33:02-03:00",
+  "publishedAt": "2026-12-24T02:01:11-03:00",
   "timeZone": "America/Montevideo"
 }
