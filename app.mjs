@@ -1,4 +1,4 @@
-import {AREAS,localDay,addDays,minTicket,eventDay,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut} from './catalog.mjs';
+import {AREAS,localDay,addDays,minTicket,eventDay,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut} from './catalog.mjs?v=3';
 const $=id=>document.getElementById(id);
 const icons={
  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
@@ -138,4 +138,4 @@ async function refreshCatalog(){
 refreshCatalog();
 setInterval(()=>{if(!document.hidden)refreshCatalog()},5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCatalog()});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=3').catch(()=>{});
