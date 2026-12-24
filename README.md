@@ -1,6 +1,6 @@
 # 🎉 SALISTE
 
-Saliste es una aplicación web que reúne eventos, fiestas, conciertos y otros planes de Maldonado y la costa. Permite explorar flyers, fechas, ubicaciones y, cuando es posible verificarlo, consultar el precio de la entrada individual disponible más barata y acceder a la página oficial de compra.
+Saliste es una aplicación web que reúne eventos, fiestas, conciertos y otros planes de Maldonado y la costa. Permite explorar flyers, fechas, ubicaciones y, cuando es posible verificarlo, consultar el precio de la entrada individual disponible más barata y acceder a la página oficial de compra. Los precios en dólares incluyen su equivalente aproximado en pesos uruguayos según la cotización de referencia del BCU (vía Frankfurter), revisada cada hora.
 
 ### [🎉 Abrir Saliste](https://proviuy.github.io/saliste/)
 

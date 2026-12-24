@@ -9,8 +9,8 @@
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=8">
-<script type="module" src="app.mjs?v=8"></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script type="module" src="app.mjs?v=9"></script>
 </head>
 <body>
 <a class="skip" href="#main">Ir a eventos</a>
@@ -59,9 +59,10 @@
   <section class="events-section" aria-labelledby="resultsTitle">
     <div class="section-head">
       <div><h2 id="resultsTitle">Próximos eventos</h2><p id="counter" role="status" aria-live="polite">Cargando cartelera…</p></div>
-      <label class="select-wrap sort"><span data-icon="sort"></span><select id="sort" aria-label="Ordenar eventos"><option value="date">Más próximos</option><option value="name">Nombre A–Z</option><option value="priceUYU">Menor precio UYU</option><option value="priceUSD">Menor precio USD</option></select></label>
+      <label class="select-wrap sort"><span data-icon="sort"></span><select id="sort" aria-label="Ordenar eventos"><option value="date">Más próximos</option><option value="name">Nombre A–Z</option><option value="priceAll" disabled>Menor precio (todas las monedas)</option><option value="priceUYU">Menor precio UYU</option><option value="priceUSD">Menor precio USD</option></select></label>
     </div>
     <div class="catalog-status" id="catalogStatus" hidden><span data-icon="clock"></span><span id="lastUpdate"></span></div>
+    <div class="catalog-status fx-status" id="exchangeStatus" hidden><span data-icon="wallet"></span><span id="exchangeLabel"></span></div>
     <div id="grid" class="event-grid" aria-live="polite"></div>
     <div id="empty" class="empty" hidden><div class="empty-icon" data-icon="calendar"></div><h3 id="emptyTitle">No hay eventos para estos filtros</h3><p id="emptyText">Probá cambiando la localidad, la fecha o la búsqueda.</p><button class="primary" id="emptyReset">Ver todos los eventos</button></div>
   </section>
@@ -76,6 +77,7 @@
   <h3>Fuentes de la cartelera</h3>
   <div class="sources"><a href="https://redtickets.uy" target="_blank" rel="noopener">RedTickets ↗</a><a href="https://home.passline.com" target="_blank" rel="noopener">Passline ↗</a><a href="https://app.entraste.com" target="_blank" rel="noopener">Entraste ↗</a></div>
   <p>Información pública de Punta del Este, Maldonado, La Barra, Manantiales, Balneario Buenos Aires, José Ignacio, Piriápolis y sus alrededores. Cuando la ticketera publica una ubicación en el mapa, Saliste puede incluir eventos cercanos hasta 10 km en línea recta de las localidades. Saliste intenta revisar las fuentes públicas cada hora. Si una fuente no responde o un precio no puede confirmarse, se conserva la última información verificada. No es disponibilidad en tiempo real.</p>
+  <h3>Conversión de moneda</h3><p>Las entradas en dólares muestran su equivalente aproximado en pesos uruguayos con la última cotización de referencia del <a href="https://www.bcu.gub.uy/" target="_blank" rel="noopener noreferrer">Banco Central del Uruguay (BCU)</a>, consultada cada hora mediante <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a>. Se conserva el último cierre publicado los días sin cotización. El importe real puede variar según tu banco o tarjeta.</p>
   <h3>Instalar en el celular</h3><p><strong>iPhone:</strong> abrí la página en Safari, tocá Compartir y elegí Agregar a pantalla de inicio.</p><p><strong>Android:</strong> abrí la página en Chrome, tocá el menú ⋮ y elegí Instalar aplicación o Agregar a pantalla principal.</p><button class="primary" id="installBtn" hidden>Instalar Saliste</button>
   <h3>Avisos de eventos nuevos</h3><p>Al abrir Saliste o mientras esté en uso, vas a ver un aviso si hay eventos nuevos desde tu última visita. No se envían notificaciones cuando la app está cerrada.</p>
   <p class="tiny">Saliste no vende entradas ni está afiliada a las plataformas. Los flyers pertenecen a sus respectivos organizadores; se muestran desde las fuentes originales. Los precios no incluyen necesariamente gastos de servicio.</p>

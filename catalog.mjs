@@ -27,12 +27,32 @@ export function eventSoldOut(e){
   const publicTickets=(e.tickets||[]).filter(t=>!restricted.test(ticketText(t))&&(t.public===true||isGroupTicket(t)));
   return publicTickets.length>0&&publicTickets.every(t=>t.status==='sold_out');
 }
-export function minTicket(event) {
+export function exchangeRate(quote,day=localDay()) {
+  if(quote?.base!=='USD'||quote?.quote!=='UYU'||quote?.source!=='BCU'||!Number.isFinite(quote.rate)||quote.rate<=0||quote.rate>=10000||typeof quote.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(quote.date))return null;
+  const parsed=new Date(quote.date+'T12:00:00Z');
+  if(!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==quote.date||quote.date>day||quote.date<addDays(day,-7))return null;
+  return quote.rate;
+}
+export function priceInUYU(ticket,rate=null) {
+  if(!ticket||!Number.isFinite(ticket.amount)||ticket.amount<0)return null;
+  if(ticket.currency==='UYU')return ticket.amount;
+  if(ticket.currency==='USD'&&Number.isFinite(rate)&&rate>0)return ticket.amount*rate;
+  return null;
+}
+export function conversionText(ticket,rate) {
+  if(ticket?.currency!=='USD'||ticket.amount<=0)return '';
+  const amount=priceInUYU(ticket,rate);
+  return amount===null?'':'≈ '+priceText({amount:Math.round(amount),currency:'UYU'})+' UYU';
+}
+export function minTicket(event,rate=null) {
   if(!Array.isArray(event.tickets))return null;
   const eligible=event.tickets.filter(t=>t.status==='available'&&t.public===true&&!restricted.test(ticketText(t))&&!isGroupTicket(t)&&!isMultiDatePack(t)&&Number.isFinite(t.amount)&&t.amount>=0&&['UYU','USD'].includes(t.currency)&&(t.amount!==0||t.freeForAll===true));
   // Never compare numbers in different currencies without an exchange rate.
   const currencies=new Set(eligible.map(t=>t.currency));
-  if(currencies.size>1)return null;
+  if(currencies.size>1){
+    if(!Number.isFinite(rate)||rate<=0)return null;
+    return eligible.sort((a,b)=>priceInUYU(a,rate)-priceInUYU(b,rate))[0]||null;
+  }
   return eligible.sort((a,b)=>a.amount-b.amount)[0]||null;
 }
 export function isUpcoming(event,day=localDay()){if(event.endAt&&day===localDay()&&Date.parse(event.endAt)<=Date.now())return false;return (event.endDate||event.date)>=day}
@@ -62,15 +82,19 @@ export function getEvents(events,state,day=localDay()){
     if(state.source!=='all'&&state.source!==event.source)return false;
     if(!matchPeriod(event,state.period,day,state.customDate))return false;
     if(q&&!normalize([event.title,event.venue,event.area,event.category,event.source,...(event.nearby||[])].join(' ')).includes(q))return false;
-    const price=minTicket(event);
+    const price=minTicket(event,state.exchangeRate);
     if(state.currency==='free'&&price?.amount!==0)return false;
     if(state.currency==='unknown'&&price)return false;
     if(['UYU','USD'].includes(state.currency)&&price?.currency!==state.currency)return false;
     return true;
   }).sort((a,b)=>{
     if(state.sort==='name')return a.title.localeCompare(b.title,'es');
+    if(state.sort==='priceAll'&&Number.isFinite(state.exchangeRate)&&state.exchangeRate>0){
+      const av=priceInUYU(minTicket(a,state.exchangeRate),state.exchangeRate)??Infinity,bv=priceInUYU(minTicket(b,state.exchangeRate),state.exchangeRate)??Infinity;
+      if(av!==bv)return av-bv;
+    }
     if(state.sort==='priceUYU'||state.sort==='priceUSD'){
-      const c=state.sort.slice(5);const x=minTicket(a),y=minTicket(b);
+      const c=state.sort.slice(5);const x=minTicket(a,state.exchangeRate),y=minTicket(b,state.exchangeRate);
       const av=x?.currency===c?x.amount:Infinity,bv=y?.currency===c?y.amount:Infinity;
       if(av!==bv)return av-bv;
     }

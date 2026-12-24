@@ -11,14 +11,46 @@ concurrency:
   group: saliste-catalog
   cancel-in-progress: false
 jobs:
-  refresh:
+  exchange:
     if: github.event_name != 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probar cotización
+        run: python -m unittest discover -s scripts -p 'test_exchange.py' -v
+      - name: Consultar el último cierre del BCU
+        run: python scripts/refresh_exchange.py
+      - name: Guardar cotización
+        run: |
+          git config user.name 'saliste[bot]'
+          git config user.email 'saliste[bot]@users.noreply.github.com'
+          git add exchange.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git commit -m "Actualizar cotización BCU"
+          git pull --rebase origin main
+          git push origin HEAD:main
+  refresh:
+    needs: exchange
+    if: always() && github.event_name != 'push'
     permissions:
       contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -45,8 +77,8 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
   deploy:
-    needs: refresh
-    if: always() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')
+    needs: [exchange, refresh]
+    if: always() && (github.event_name == 'push' || needs.refresh.result == 'success' || needs.exchange.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -63,7 +95,7 @@ jobs:
       - name: Preparar sitio estático
         run: |
           mkdir -p _site
-          cp index.html app.mjs catalog.mjs style.css events.json sw.js manifest.webmanifest version.json .nojekyll _site/
+          cp index.html app.mjs catalog.mjs style.css events.json exchange.json sw.js manifest.webmanifest version.json .nojekyll _site/
           cp -r assets _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

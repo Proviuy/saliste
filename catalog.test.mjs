@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {minTicket,localDay,getEvents,matchPeriod,AREAS,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState,areaLabel,mapsUrl} from './catalog.mjs';
+import {minTicket,localDay,getEvents,matchPeriod,AREAS,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState,areaLabel,mapsUrl,exchangeRate,priceInUYU,conversionText} from './catalog.mjs';
 const t=(name,amount,options={})=>({name,amount,currency:'UYU',status:'available',public:true,minQuantity:1,...options});
 test('ignora agotadas, puntos, códigos, packs y canjes',()=>{const e={tickets:[t('Primera tanda',20,{status:'sold_out'}),t('Canje Santander',0),t('Cortesía',0),t('Promo 2x1',10,{minQuantity:2}),t('Entrada con código',15),t('Entrada general',900),t('VIP',1200)]};assert.equal(minTicket(e).amount,900)});
 test('cero no significa gratis salvo validación pública explícita',()=>{assert.equal(minTicket({tickets:[t('Sin verificar',0)]}),null);assert.equal(minTicket({tickets:[t('Acceso libre',0,{freeForAll:true})]}).amount,0)});
@@ -62,4 +62,34 @@ test('chacra cercana aparece en el filtro de la localidad y abre su pin real',()
   assert.equal(new URL(mapsUrl(e)).searchParams.get('query'),'-34.87661,-54.76581');
   assert.equal(areaLabel({...e,locationApproximate:false}),'Balneario Buenos Aires');
   assert.match(new URL(mapsUrl({...e,coordinates:null})).searchParams.get('query'),/Chacra sin nombre/);
+});
+
+test('cotización fechada: acepta el cierre de BCU y rechaza datos vencidos, futuros o inválidos',()=>{
+  const quote=JSON.parse(readFileSync(new URL('./exchange.json',import.meta.url),'utf8'));
+  assert.equal(exchangeRate(quote,quote.date),quote.rate);
+  const sample={base:'USD',quote:'UYU',source:'BCU',date:'2026-12-23',rate:41.363};
+  assert.equal(exchangeRate(sample,'2026-12-24'),41.363);
+  assert.equal(exchangeRate(sample,'2026-12-27'),41.363);
+  assert.equal(exchangeRate(sample,'2027-01-01'),null);
+  assert.equal(exchangeRate(sample,'2026-12-22'),null);
+  assert.equal(exchangeRate({...sample,rate:0},'2026-12-24'),null);
+  assert.equal(exchangeRate({...sample,quote:'ARS'},'2026-12-24'),null);
+});
+test('conversión estimada y comparación respetan el importe original y las restricciones',()=>{
+  const usd=t('General',32,{currency:'USD'});
+  assert.equal(priceInUYU(usd,41.363),1323.616);
+  assert.match(conversionText(usd,41.363),/^≈ \$ [\d.,]+ UYU$/);
+  assert.equal(conversionText(usd,null),'');
+  assert.equal(conversionText(t('General',1000),41.363),'');
+  const mixed={tickets:[t('General',1500),usd,t('Puntos Santander',0,{freeForAll:true}),t('Preventa',10,{currency:'USD',status:'sold_out'}),t('Promo grupal',15,{currency:'USD',minQuantity:2})]};
+  assert.equal(minTicket(mixed,41.363),usd);
+  assert.equal(minTicket(mixed,50).amount,1500);
+  assert.equal(minTicket(mixed),null);
+});
+test('ordena entradas de distintas monedas por su equivalente en pesos',()=>{
+  const common={date:'2027-01-01',time:'23:59',area:'Maldonado',category:'Fiesta',source:'RedTickets'};
+  const events=[{...common,id:'usd',title:'Dólares',tickets:[t('General',32,{currency:'USD'})]},{...common,id:'uyu',title:'Pesos',tickets:[t('General',1400)]},{...common,id:'unknown',title:'Sin precio',tickets:[]}];
+  const state={query:'',area:'all',period:'all',category:'all',source:'all',currency:'all',sort:'priceAll',exchangeRate:41.363};
+  assert.deepEqual(getEvents(events,state,'2026-12-24').map(e=>e.id),['usd','uyu','unknown']);
+  assert.deepEqual(getEvents(events,{...state,exchangeRate:50},'2026-12-24').map(e=>e.id),['uyu','usd','unknown']);
 });

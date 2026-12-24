@@ -1,6 +1,6 @@
-import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState,areaLabel,mapsUrl} from './catalog.mjs?v=8';
+import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState,areaLabel,mapsUrl,exchangeRate,conversionText} from './catalog.mjs?v=9';
 const $=id=>document.getElementById(id);
-const APP_BUILD=8;
+const APP_BUILD=9;
 const timeoutSignal=ms=>{if(typeof AbortSignal.timeout==='function')return AbortSignal.timeout(ms);const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
 const icons={
  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
@@ -23,10 +23,10 @@ const icons={
 const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[n]||'')+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let catalog={events:[],updatedAt:null},dataError=false;
+let catalog={events:[],updatedAt:null},dataError=false,exchange=null;
 let favorites;
 try{favorites=new Set(JSON.parse(localStorage.getItem('saliste-favorites')||'[]'))}catch{favorites=new Set()}
-const state={query:'',area:'all',period:'all',customDate:'',category:'all',source:'all',currency:'all',sort:'date',onlyFavorites:false,newOnly:false,newIds:new Set(),favorites};
+const state={query:'',area:'all',period:'all',customDate:'',category:'all',source:'all',currency:'all',sort:'date',exchangeRate:null,onlyFavorites:false,newOnly:false,newIds:new Set(),favorites};
 const monthAbbr=date=>new Date(date+'T12:00:00Z').toLocaleDateString('es-UY',{month:'short',timeZone:'UTC'}).replace('.','');
 const prettyDay=date=>new Date(date+'T12:00:00Z').toLocaleDateString('es-UY',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replaceAll('.','');
 const fullDay=date=>new Date(date+'T12:00:00Z').toLocaleDateString('es-UY',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
@@ -35,7 +35,7 @@ const toast=msg=>{const el=$('toast');el.textContent=msg;el.hidden=false;clearTi
 function safeImage(event){return isSafeUrl(event.image,'image')?event.image:''}
 function posterMarkup(event){const img=safeImage(event);return '<div class="poster-fallback"><img src="assets/icon-192.png" alt=""><span>Flyer no disponible</span></div>'+(img?'<img class="event-flyer" src="'+esc(img)+'" alt="Flyer de '+esc(event.title)+'" loading="lazy" referrerpolicy="no-referrer">':'')}
 function bindImageFallback(root=document){root.querySelectorAll('img.event-flyer').forEach(img=>{const fail=()=>img.remove();img.addEventListener('error',fail,{once:true});if(img.complete&&img.naturalWidth===0)fail()})}
-function priceMarkup(event){const ticket=minTicket(event);if(!ticket)return eventSoldOut(event)?'<span class="price-label">Disponibilidad</span><span class="price-value sold-out">Agotadas</span>':'<span class="price-label">Precio</span><span class="price-value unknown">Consultar precio</span>';return '<span class="price-label">'+esc(checkedLabel(event.checkedAt,undefined,event.priceCheckedAt))+'</span><span class="price-value">'+esc(priceText(ticket))+(ticket.amount>0&&ticket.currency==='UYU'?' <span class="currency">UYU</span>':'')+'</span>'+(ticket.condition?'<span class="price-note">'+esc(ticket.condition)+'</span>':'')}
+function priceMarkup(event){const ticket=minTicket(event,state.exchangeRate);if(!ticket)return eventSoldOut(event)?'<span class="price-label">Disponibilidad</span><span class="price-value sold-out">Agotadas</span>':'<span class="price-label">Precio</span><span class="price-value unknown">Consultar precio</span>';const conversion=conversionText(ticket,state.exchangeRate);return '<span class="price-label">'+esc(checkedLabel(event.checkedAt,undefined,event.priceCheckedAt))+'</span><span class="price-value">'+esc(priceText(ticket))+(ticket.amount>0&&ticket.currency==='UYU'?' <span class="currency">UYU</span>':'')+'</span>'+(conversion?'<span class="price-converted">'+esc(conversion)+'</span>':'')+(ticket.condition?'<span class="price-note">'+esc(ticket.condition)+'</span>':'')}
 function promoMarkup(e){const promos=groupPromos(e);return promos.length?'<span class="promo-badge">'+icon('tag')+' Promos grupales disponibles</span>':''}
 function card(e){
   const day=e.date,saved=favorites.has(e.id);
@@ -66,10 +66,10 @@ function toggleFavorite(id){
 }
 function renderDetail(id){
  const e=catalog.events.find(e=>e.id===id);if(!e)return;
- const ticket=minTicket(e),saved=favorites.has(id),img=safeImage(e),promos=groupPromos(e);
+ const ticket=minTicket(e,state.exchangeRate),saved=favorites.has(id),img=safeImage(e),promos=groupPromos(e);
  const detailDate=e.dateRange&&e.endDate&&e.endDate!==e.date?fullDay(e.date)+' – '+fullDay(e.endDate):e.performanceDates?.length>1?e.performanceDates.map(prettyDay).join(' · '):fullDay(e.date);
  const priceNote=ticket?('Entrada individual pública: '+ticket.name+'. '+(ticket.condition?ticket.condition+'. ':'')+'Última revisión: '+(e.priceCheckedAt?new Date(e.priceCheckedAt).toLocaleString('es-UY',{timeZone:'America/Montevideo'}):e.checkedAt.split('-').reverse().join('/'))+'. Puede variar y no necesariamente incluye cargos.'):(eventSoldOut(e)?'Las entradas públicas verificadas figuran agotadas. Consultá la ticketera por si se liberan cupos.':'No pudimos confirmar un precio individual disponible. Consultá directamente en la ticketera.');
- $('eventDetail').innerHTML='<div class="detail-layout"><div class="detail-image">'+(img?'<img class="event-flyer" src="'+esc(img)+'" alt="Flyer oficial de '+esc(e.title)+'" referrerpolicy="no-referrer">':'<span>Flyer no disponible</span>')+'</div><div class="detail-info"><div class="meta-row"><span>'+esc(e.category)+'</span><span>'+esc(e.source)+'</span></div><h2 id="detailTitle">'+esc(e.title)+'</h2><div class="event-meta">'+icon('calendar')+'<span>'+esc(detailDate)+(e.time?' · '+esc(e.time)+' (hora de Uruguay)':'')+'</span></div><div class="event-meta">'+icon('map')+'<span>'+esc(e.venue)+' · '+esc(areaLabel(e))+'</span></div>'+(e.age?'<div class="event-meta"><span>Edad mínima indicada: +'+esc(e.age)+'</span></div>':'')+(e.notes?'<p class="fineprint">'+esc(e.notes)+'</p>':'')+'<div class="price-panel">'+priceMarkup(e)+'<p>'+esc(priceNote)+'</p></div>'+(promos.length?'<div class="promo-detail"><strong>'+icon('tag')+' Promociones grupales disponibles</strong><ul>'+promos.map(t=>'<li>'+esc(t.name)+'</li>').join('')+'</ul><small>Consultá las condiciones y el precio total en la ticketera.</small></div>':'')+'<div class="detail-actions"><a class="primary" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Comprar en '+esc(e.source)+' '+icon('arrow')+'</a><a class="secondary" href="'+esc(mapsUrl(e))+'" target="_blank" rel="noopener noreferrer">'+icon('map')+' Ubicación</a><button class="secondary" type="button" data-fav="'+esc(e.id)+'" aria-pressed="'+saved+'">'+icon('heart')+' '+(saved?'Guardado':'Guardar')+'</button><button class="secondary" type="button" data-share="'+esc(e.id)+'">'+icon('share')+' Compartir</button></div><p class="fineprint">Confirmá fecha, ubicación, edad mínima y disponibilidad en la plataforma oficial antes de comprar.</p></div></div>';
+ $('eventDetail').innerHTML='<div class="detail-layout"><div class="detail-image">'+(img?'<img class="event-flyer" src="'+esc(img)+'" alt="Flyer oficial de '+esc(e.title)+'" referrerpolicy="no-referrer">':'<span>Flyer no disponible</span>')+'</div><div class="detail-info"><div class="meta-row"><span>'+esc(e.category)+'</span><span>'+esc(e.source)+'</span></div><h2 id="detailTitle">'+esc(e.title)+'</h2><div class="event-meta">'+icon('calendar')+'<span>'+esc(detailDate)+(e.time?' · '+esc(e.time)+' (hora de Uruguay)':'')+'</span></div><div class="event-meta">'+icon('map')+'<span>'+esc(e.venue)+' · '+esc(areaLabel(e))+'</span></div>'+(e.age?'<div class="event-meta"><span>Edad mínima indicada: +'+esc(e.age)+'</span></div>':'')+(e.notes?'<p class="fineprint">'+esc(e.notes)+'</p>':'')+'<div class="price-panel">'+priceMarkup(e)+'<p>'+esc(priceNote)+'</p>'+(ticket&&state.exchangeRate&&(ticket.currency==='USD'||!minTicket(e))?'<p class="fx-note">'+esc(exchangeLabel())+'. Conversión estimada; tu banco o tarjeta puede aplicar otra cotización.</p>':'')+'</div>'+(promos.length?'<div class="promo-detail"><strong>'+icon('tag')+' Promociones grupales disponibles</strong><ul>'+promos.map(t=>'<li>'+esc(t.name)+'</li>').join('')+'</ul><small>Consultá las condiciones y el precio total en la ticketera.</small></div>':'')+'<div class="detail-actions"><a class="primary" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Comprar en '+esc(e.source)+' '+icon('arrow')+'</a><a class="secondary" href="'+esc(mapsUrl(e))+'" target="_blank" rel="noopener noreferrer">'+icon('map')+' Ubicación</a><button class="secondary" type="button" data-fav="'+esc(e.id)+'" aria-pressed="'+saved+'">'+icon('heart')+' '+(saved?'Guardado':'Guardar')+'</button><button class="secondary" type="button" data-share="'+esc(e.id)+'">'+icon('share')+' Compartir</button></div><p class="fineprint">Confirmá fecha, ubicación, edad mínima y disponibilidad en la plataforma oficial antes de comprar.</p></div></div>';
  bindImageFallback($('eventDetail'));
 }
 function openDetail(id){if(!catalog.events.some(e=>e.id===id))return;detailId=id;renderDetail(id);if(!$('eventDialog').open)$('eventDialog').showModal();document.body.classList.add('dialog-open');}
@@ -139,10 +139,44 @@ async function refreshCatalog(){
  }catch(err){console.error(err);if(!catalogLoaded){dataError=true;render()}}
  finally{refreshing=false}
 }
+function exchangeLabel(){
+  return exchange?'BCU: 1 US$ = $ '+new Intl.NumberFormat('es-UY',{maximumFractionDigits:4}).format(exchange.rate)+' UYU · '+exchange.date.split('-').reverse().join('/'):'Cotización no disponible';
+}
+let exchangeRefreshing=false;
+async function refreshExchange(){
+  if(exchangeRefreshing)return;exchangeRefreshing=true;
+  const parse=async url=>{
+    const r=await fetch(url,{cache:'no-cache',signal:timeoutSignal(10000)});
+    if(!r.ok)throw Error(r.status);
+    const d=await r.json();
+    if(!exchangeRate(d))throw Error('Cotización no válida o desactualizada');
+    return d;
+  };
+  try{
+    const before=JSON.stringify(exchange), beforeRate=state.exchangeRate;
+    let stored=null;
+    try{stored=JSON.parse(localStorage.getItem('saliste-exchange')||'null')}catch{}
+    // First prefer the freshest published quote, then a saved quote offline.
+    const results=await Promise.allSettled([parse('https://raw.githubusercontent.com/Proviuy/saliste/main/exchange.json?minute='+Math.floor(Date.now()/60000)),parse('exchange.json')]);
+    const choices=[...results.map(r=>r.status==='fulfilled'?r.value:null),exchange,stored].filter(q=>exchangeRate(q));
+    choices.sort((a,b)=>b.date.localeCompare(a.date));
+    exchange=choices[0]||null;
+    state.exchangeRate=exchangeRate(exchange);
+    if(exchange){try{localStorage.setItem('saliste-exchange',JSON.stringify(exchange))}catch{}}
+    $('exchangeStatus').hidden=!exchange;
+    $('exchangeLabel').textContent=exchangeLabel()+' · referencia';
+    $('sort').querySelector('option[value="priceAll"]').disabled=!state.exchangeRate;
+    if(!state.exchangeRate&&state.sort==='priceAll'){state.sort='date';$('sort').value='date'}
+    if(before!==JSON.stringify(exchange)||beforeRate!==state.exchangeRate){
+      if(catalogLoaded){render();if(detailId&&$('eventDialog').open)renderDetail(detailId)}
+    }
+  }finally{exchangeRefreshing=false}
+}
+refreshExchange();
 refreshCatalog();
-setInterval(()=>{if(!document.hidden)refreshCatalog()},5*60*1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCatalog()});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=8',{updateViaCache:'none'}).catch(()=>{});
+setInterval(()=>{if(!document.hidden){refreshCatalog();refreshExchange()}},5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshCatalog();refreshExchange()}});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=9',{updateViaCache:'none'}).catch(()=>{});
 let seenEvents=null;
 try{seenEvents=JSON.parse(localStorage.getItem('saliste-seen-events')||'null')}catch{}
 function storeSeen(){
