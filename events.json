@@ -1,110 +1,335 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-24",
-  "updateMode": "manual",
+  "updateMode": "hourly",
   "events": [
     {
       "id": "navidad-en-soho",
-      "title": "Navidad en Soho",
-      "date": "2026-12-25",
-      "time": "02:59",
+      "title": "NAVIDAD EN SOHO",
       "area": "Punta del Este",
       "venue": "Soho · Puerto",
-      "category": "Fiesta",
-      "image": "https://storage.googleapis.com/entraste-media/1797272191_b5b46514050c2ff7.webp",
+      "date": "2026-12-25",
+      "time": "02:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/navidad-en-soho",
+      "image": "https://storage.googleapis.com/entraste-media/1797272191_b5b46514050c2ff7.webp",
+      "category": "Fiesta",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
-          "name": "Segunda tanda",
+          "name": "segunda tanda",
           "amount": 1000,
           "currency": "UYU",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Tercera tanda",
+          "name": "Tercera Tanda",
           "amount": 2000,
           "currency": "UYU",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Primera tanda",
+          "name": "primera tanda",
           "amount": 500,
           "currency": "UYU",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         }
       ],
       "nightDate": "2026-12-24",
-      "notes": "Noche del 24 al 25. Horario publicado por la ticketera; confirmalo antes de salir."
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "navidat-2026",
       "title": "Navidat 2026",
-      "date": "2026-12-25",
-      "time": "04:00",
       "area": "Maldonado",
       "venue": "Lobos Rugby Club",
-      "category": "Fiesta",
-      "image": "https://storage.googleapis.com/entraste-media/1793124826_8f3f0929b8b46b72.webp",
+      "date": "2026-12-25",
+      "time": "04:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/navidat-2026",
+      "image": "https://storage.googleapis.com/entraste-media/1793124826_8f3f0929b8b46b72.webp",
+      "category": "Fiesta",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
-          "name": "5ta tanda +18",
+          "name": "5ta Tanda +18",
           "amount": 4200,
           "currency": "UYU",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "6ta tanda +18",
+          "name": "6ta Tanda +18",
           "amount": 4600,
           "currency": "UYU",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "6ta tanda +22",
+          "name": "6ta Tanda +22",
           "amount": 5100,
           "currency": "UYU",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Canje Itaú +18",
+          "name": "7ma Tanda +22",
+          "amount": 5500,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "7ma Tanda +26",
+          "amount": 5850,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Canje Itau +18",
           "amount": 0,
           "currency": "UYU",
           "status": "available",
           "public": false,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Canje Itau +22",
+          "amount": 0,
+          "currency": "UYU",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Canje Itau +26",
+          "amount": 0,
+          "currency": "UYU",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "6ta Tanda +26",
+          "amount": 5450,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
         }
       ],
-      "nightDate": "2026-12-24",
+      "endDate": "2026-12-25",
       "age": 18,
-      "notes": "Horario publicado por Entraste. Entrada intransferible."
+      "nightDate": "2026-12-24",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "mitic-2612",
       "title": "Mític 26/12",
-      "date": "2026-12-27",
-      "time": "02:59",
       "area": "Punta del Este",
       "venue": "Soho · Puerto",
-      "category": "Electrónica",
-      "image": "https://storage.googleapis.com/entraste-media/1797387234_f4783721b6df14d7.webp",
+      "date": "2026-12-27",
+      "time": "02:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/mitic-2612",
+      "image": "https://storage.googleapis.com/entraste-media/1797387234_f4783721b6df14d7.webp",
+      "category": "Electrónica",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "primera tanda",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "segunda tanda",
+          "amount": 1000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "nightDate": "2026-12-26",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-roots",
+      "title": "ROOTS",
+      "area": "Punta del Este",
+      "venue": "Punta del Este",
+      "date": "2026-12-28",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/roots",
+      "image": "https://storage.googleapis.com/entraste-media/1794320108_26e0bcdc0bca69b4.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "PREVENTA 2 +22",
+          "amount": 15,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "blavicio-1st-chapter-at-open-park",
+      "title": "BLAVICIO 1ST CHAPTER - AT OPEN PARK",
+      "area": "Punta del Este",
+      "venue": "Open Park · El Placer, próximo al puente de La Barra",
+      "date": "2026-12-29",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park",
+      "image": "https://storage.googleapis.com/entraste-media/1789581406_a06c9a40431445d6.webp",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "3X2 CAMPO VIP",
+          "amount": 37,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "GENERAL TANDA 5",
+          "amount": 45,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CAMPO VIP TANDA 5",
+          "amount": 55,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP LATERAL +23 CUARTA TANDA",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "BACKSTAGE +25 CUARTA TANDA",
+          "amount": 79.81,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER VIP LATERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER BACKSTAGE",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "3X2 GENERAL",
+          "amount": 30,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "endDate": "2026-12-29",
+      "nearby": [
+        "La Barra"
+      ],
+      "age": 18,
+      "nightDate": "2026-12-28",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-gispy-life-2812",
+      "title": "Gispy Life 28.12",
+      "area": "Punta del Este",
+      "venue": "Punta del Este",
+      "date": "2026-12-29",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/gispy-life-2812",
+      "image": "https://storage.googleapis.com/entraste-media/1797858179_ba6c322fef894b01.webp",
+      "category": "Otros",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
@@ -113,7 +338,8 @@
           "currency": "UYU",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
           "name": "Segunda tanda",
@@ -121,84 +347,23 @@
           "currency": "UYU",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         }
       ],
-      "nightDate": "2026-12-26",
-      "notes": "Noche del 26 al 27. Horario publicado por Entraste."
-    },
-    {
-      "id": "blavicio-1st-chapter-at-open-park",
-      "title": "Blavicio · First Chapter",
-      "date": "2026-12-29",
-      "time": "02:59",
-      "area": "Punta del Este",
-      "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "category": "Fiesta",
-      "image": "https://storage.googleapis.com/entraste-media/1789581406_a06c9a40431445d6.webp",
-      "source": "Entraste",
-      "url": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park",
-      "checkedAt": "2026-12-24",
-      "tickets": [
-        {
-          "name": "3x2 Campo VIP",
-          "amount": 37,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 3
-        },
-        {
-          "name": "General tanda 5",
-          "amount": 45,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1
-        },
-        {
-          "name": "Campo VIP tanda 5",
-          "amount": 55,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1
-        },
-        {
-          "name": "Canje Santander General",
-          "amount": 0,
-          "currency": "USD",
-          "status": "available",
-          "public": false,
-          "minQuantity": 1
-        },
-        {
-          "name": "3x2 General",
-          "amount": 30,
-          "currency": "USD",
-          "status": "sold_out",
-          "public": true,
-          "minQuantity": 1
-        }
-      ],
-      "nearby": [
-        "La Barra"
-      ],
-      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Noche del 28 al 29; confirmá horario con la ticketera.",
-      "nightDate": "2026-12-28",
-      "age": 18
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "solomun-pde-2026",
       "title": "Solomun PDE 2026",
-      "date": "2026-12-30",
-      "time": "01:00",
       "area": "Punta del Este",
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "category": "Electrónica",
-      "image": "https://storage.googleapis.com/entraste-media/1791828447_8535f02ad7e54e2a.webp",
+      "date": "2026-12-30",
+      "time": "01:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/solomun-pde-2026",
+      "image": "https://storage.googleapis.com/entraste-media/1791828447_8535f02ad7e54e2a.webp",
+      "category": "Electrónica",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
@@ -207,7 +372,8 @@
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
           "name": "Lote 6",
@@ -215,75 +381,144 @@
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Campo VIP 5",
+          "name": "Campo Vip 5",
           "amount": 200,
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Canje Santander General",
+          "name": "Campo Vip 6",
+          "amount": 220,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL",
           "amount": 0,
           "currency": "USD",
           "status": "available",
           "public": false,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Preventa 1",
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 1 General",
           "amount": 35,
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Preventa 2",
+          "name": "Preventa 2 General",
           "amount": 45,
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Preventa 3",
+          "name": "Preventa 3 General",
           "amount": 55,
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         }
       ],
+      "endDate": "2026-12-30",
       "nearby": [
         "La Barra"
       ],
-      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Noche del 29 al 30; la ticketera muestra 01:00. Confirmá horario.",
-      "nightDate": "2026-12-29"
+      "nightDate": "2026-12-29",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-palito-bombon",
+      "title": "Palito Bombón",
+      "area": "Punta del Este",
+      "venue": "104",
+      "date": "2026-12-30",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/palito-bombon",
+      "image": "https://storage.googleapis.com/entraste-media/1791986372_a0b070ef1c6d96b9.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Friends & Fans",
+          "amount": 20,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 3 +23",
+          "amount": 35,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Vip Standing 3 + 25",
+          "amount": 65,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "corona-sunset",
       "title": "Corona Sunset",
-      "date": "2026-12-30",
-      "time": "21:00",
       "area": "Punta del Este",
       "venue": "Ruta 104, km 3,5",
-      "category": "Sunset",
-      "image": "https://storage.googleapis.com/entraste-media/1791815979_b91bb3dcdbcf83a0.webp",
+      "date": "2026-12-30",
+      "time": "21:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/corona-sunset",
+      "image": "https://storage.googleapis.com/entraste-media/1791815979_b91bb3dcdbcf83a0.webp",
+      "category": "Sunset",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
-          "name": "Pack navideño 4x3",
+          "name": "Pack Navideño 4x3 - General",
           "amount": 45,
           "currency": "USD",
           "status": "available",
-          "public": true,
-          "minQuantity": 4
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
           "name": "Preventa 3",
@@ -291,15 +526,26 @@
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Canje Itaú",
+          "name": "CANJE ITAU",
           "amount": 0,
           "currency": "USD",
           "status": "available",
           "public": false,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Early bird 1",
+          "amount": 40,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
           "name": "Preventa 1",
@@ -307,106 +553,285 @@
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 2",
+          "amount": 35,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Early bird 2",
+          "amount": 45,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
         }
       ],
-      "notes": "La ticketera denomina la ubicación Punta del Este; verificar punto exacto."
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
-      "id": "nye-en-soho",
-      "title": "Año nuevo en Soho",
+      "id": "entraste-el-templo-nye-2027",
+      "title": "El Templo - NYE 2027",
+      "area": "Punta del Este",
+      "venue": "El Bosque",
       "date": "2027-01-01",
       "time": "02:59",
-      "area": "Punta del Este",
-      "venue": "Soho · Puerto",
-      "category": "Fiesta",
-      "image": "https://storage.googleapis.com/entraste-media/1797007646_1f80cd4540b235ac.webp",
       "source": "Entraste",
-      "url": "https://app.entraste.com/events/nye-en-soho",
+      "url": "https://app.entraste.com/events/el-templo-nye-2027",
+      "image": "https://storage.googleapis.com/entraste-media/1790701530_34bdb77faf84d4e3.webp",
+      "category": "Fiesta",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
-          "name": "Segunda tanda",
+          "name": "CANJE SANTANDER GENERAL SIN CONSUMO +30",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "nightDate": "2026-12-31",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-fantasy-nye-2027",
+      "title": "FANTASY NYE - 2027",
+      "area": "Punta del Este",
+      "venue": "Open Park",
+      "date": "2027-01-01",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/fantasy-nye-2027",
+      "image": "https://storage.googleapis.com/entraste-media/1790265568_48d3306fbbec606a.webp",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER VIP LATERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER VIP BACKSTAGE",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Early Birds - Lote 1",
+          "amount": 40,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Early Birds - Lote 2",
+          "amount": 50,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Early Birds - Lote 3",
+          "amount": 60,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "nightDate": "2026-12-31",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-sensation-new-years-eve",
+      "title": "SENSATION - NEW YEARS EVE",
+      "area": "Punta del Este",
+      "venue": "104",
+      "date": "2027-01-01",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/sensation-new-years-eve",
+      "image": "https://storage.googleapis.com/entraste-media/1789780756_757bce0717518f8c.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Canje Itau General",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Canje Itau General + Consumo",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 5",
+          "amount": 70,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 6 + Consumo - Preventa Itau",
+          "amount": 150,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 7",
+          "amount": 110,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "nye-en-soho",
+      "title": "NYE EN SOHO",
+      "area": "Punta del Este",
+      "venue": "Soho · Puerto",
+      "date": "2027-01-01",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/nye-en-soho",
+      "image": "https://storage.googleapis.com/entraste-media/1797007646_1f80cd4540b235ac.webp",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "segunda tanda",
           "amount": 1000,
           "currency": "UYU",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Tercera tanda",
+          "name": "Tercera Tanda",
           "amount": 2000,
           "currency": "UYU",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Primera tanda",
+          "name": "primera tanda",
           "amount": 500,
           "currency": "UYU",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         }
       ],
       "nightDate": "2026-12-31",
-      "notes": "Noche del 31 al 1. Horario publicado por Entraste."
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "close-festa",
-      "title": "Close x Festa",
-      "date": "2027-01-01",
-      "time": "23:59",
+      "title": "CLOSE x FESTA - Open Park",
       "area": "Punta del Este",
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "category": "Fiesta",
-      "image": "https://files.redtickets.uy/imagenes/32d7ef07-4c69-40db-b4ee-854327e51b1d_Event_35476.jpg",
+      "date": "2027-01-01",
+      "time": "23:59",
       "source": "RedTickets",
       "url": "https://redtickets.uy/evento/CLOSE-x-FESTA--Open-Park/35476/",
+      "image": "https://files.redtickets.uy/imagenes/32d7ef07-4c69-40db-b4ee-854327e51b1d_Event_35476.jpg",
+      "category": "Fiesta",
       "checkedAt": "2026-12-24",
-      "tickets": null,
+      "tickets": [],
       "nearby": [
         "La Barra"
       ],
-      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Evento anunciado +15.",
       "age": 15
     },
     {
       "id": "las-musas",
-      "title": "Meditación & sound healing · Las Musas",
-      "date": "2027-01-02",
-      "time": "19:00",
+      "title": "Meditación & sound healing | Las Musas",
       "area": "José Ignacio",
       "venue": "Faro de José Ignacio · Las Musas",
-      "category": "Bienestar",
-      "image": "https://files.redtickets.uy/imagenes/79f1d5a0-25cf-44af-ae54-13a47bcb93b4_Event_35739.jpg",
+      "date": "2027-01-02",
+      "time": "19:00",
       "source": "RedTickets",
       "url": "https://redtickets.uy/evento/Meditacion--sound-healing--Las-Musas/35739/",
+      "image": "https://files.redtickets.uy/imagenes/79f1d5a0-25cf-44af-ae54-13a47bcb93b4_Event_35739.jpg",
+      "category": "Bienestar",
       "checkedAt": "2026-12-24",
-      "tickets": null
+      "tickets": []
     },
     {
       "id": "music-on-pde-2027",
       "title": "Music On PDE 2027",
-      "date": "2027-01-03",
-      "time": "02:00",
       "area": "Punta del Este",
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "category": "Electrónica",
-      "image": "https://storage.googleapis.com/entraste-media/1794491835_800ffcb1e4ecc098.webp",
+      "date": "2027-01-03",
+      "time": "02:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/music-on-pde-2027",
+      "image": "https://storage.googleapis.com/entraste-media/1794491835_800ffcb1e4ecc098.webp",
+      "category": "Electrónica",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
-          "name": "Lote 3 · acceso hasta las 00:00",
+          "name": "Lote 3 - Acceso hasta las 00:00 hs",
           "amount": 70,
           "currency": "USD",
           "status": "available",
           "public": true,
           "minQuantity": 1,
-          "condition": "Ingreso hasta las 00:00"
+          "freeForAll": false
         },
         {
           "name": "Lote 3",
@@ -414,54 +839,244 @@
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Campo VIP 3",
+          "name": "Campo Vip 3 - Acceso hasta las 00:00 hs",
+          "amount": 105,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 3",
           "amount": 135,
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Canje Santander General",
+          "name": "CANJE SANTANDER GENERAL",
           "amount": 0,
           "currency": "USD",
           "status": "available",
           "public": false,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Preventa 1",
+          "name": "CANJE SANTANDER GENERAL HASTA LAS 00:00HS",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP HASTA LAS 00:00HS",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 1 General",
           "amount": 35,
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Preventa 2",
+          "name": "Preventa 2 General",
           "amount": 45,
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Preventa 3",
+          "name": "Preventa 3 General",
           "amount": 55,
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 2",
+          "amount": 125,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
         }
       ],
+      "endDate": "2027-01-03",
       "nearby": [
         "La Barra"
       ],
-      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Noche del 2 al 3. Confirmá horario y condiciones del acceso.",
-      "nightDate": "2027-01-02"
+      "nightDate": "2027-01-02",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-lovers",
+      "title": "Lovers",
+      "area": "Punta del Este",
+      "venue": "104",
+      "date": "2027-01-03",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/lovers",
+      "image": "https://storage.googleapis.com/entraste-media/1791825909_303762ffbbe80aea.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Early Birds 1",
+          "amount": 25,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-volve-mi-negra-pde-0201",
+      "title": "Volve mi Negra PDE 02.01",
+      "area": "Punta del Este",
+      "venue": "El Bosque",
+      "date": "2027-01-03",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/volve-mi-negra-pde-0201",
+      "image": "https://storage.googleapis.com/entraste-media/1791118838_50b7320532bc8258.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Pack Navideño 4x3 - H+25 M+23",
+          "amount": 49,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "PREVENTA 4 H+25 M+23",
+          "amount": 65,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER - GENERAL H+25 M+23",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Early Birds 1",
+          "amount": 25,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-arde-by-jw-2027",
+      "title": "Arde By JW 2027",
+      "area": "Punta del Este",
+      "venue": "Open Park",
+      "date": "2027-01-04",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/arde-by-jw-2027",
+      "image": "https://storage.googleapis.com/entraste-media/1790775319_98ff978895b252a9.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER VIP STANDING +22",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER VIP BACKSTAGE +25",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -504,24 +1119,24 @@
     {
       "id": "miss-monique-pde-2027",
       "title": "Miss Monique PDE 2027",
-      "date": "2027-01-05",
-      "time": "02:00",
       "area": "Punta del Este",
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "category": "Electrónica",
-      "image": "https://storage.googleapis.com/entraste-media/1791308412_229dc1613d879d16.webp",
+      "date": "2027-01-05",
+      "time": "02:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/miss-monique-pde-2027",
+      "image": "https://storage.googleapis.com/entraste-media/1791308412_229dc1613d879d16.webp",
+      "category": "Electrónica",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
-          "name": "Lote 4 · acceso hasta las 00:00",
+          "name": "Lote 4 - Acceso hasta las 00:00 hs",
           "amount": 60,
           "currency": "USD",
           "status": "available",
           "public": true,
           "minQuantity": 1,
-          "condition": "Ingreso hasta las 00:00"
+          "freeForAll": false
         },
         {
           "name": "Lote 4",
@@ -529,23 +1144,116 @@
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Canje Santander",
+          "name": "Campo Vip 3 Acceso hasta las 00:00hs",
+          "amount": 80,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 4 - Acceso hasta las 00:00hs",
+          "amount": 90,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 3",
+          "amount": 100,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 4",
+          "amount": 115,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Canje General - Santander - Miss Monique",
           "amount": 0,
           "currency": "USD",
           "status": "available",
           "public": false,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Preventa 1",
+          "name": "Canje Santander - Acceso General hasta las 00hs - Miss Monique",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Canje Santander - Acceso Campo Vip hasta las 00hs - Miss Monique",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Canje Santander - Campo Vip - Miss Monique",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 1 General",
           "amount": 35,
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 2 General",
+          "amount": 45,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 3 General",
+          "amount": 55,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3 - Acceso hasta las 00:00 hs",
+          "amount": 50,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
           "name": "Lote 3",
@@ -553,14 +1261,77 @@
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         }
       ],
+      "endDate": "2027-01-05",
       "nearby": [
         "La Barra"
       ],
-      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Noche del 4 al 5. Confirmá horario y condiciones del acceso.",
-      "nightDate": "2027-01-04"
+      "nightDate": "2027-01-04",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-pixel",
+      "title": "Pixel",
+      "area": "Punta del Este",
+      "venue": "104",
+      "date": "2027-01-05",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/pixel",
+      "image": "https://storage.googleapis.com/entraste-media/1795543393_b29da94fdb907bc1.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 1 +19",
+          "amount": 45,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2 +19",
+          "amount": 50,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 +19",
+          "amount": 55,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 4 +19",
+          "amount": 60,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 5 +19 - BLACK FRIDAY",
+          "amount": 53,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "sunset-en-el-mar-by-oceania",
@@ -585,6 +1356,105 @@
         }
       ],
       "age": 21
+    },
+    {
+      "id": "entraste-blavicio-5-de-enero",
+      "title": "BLAVICIO AT OPEN PARK 05.01",
+      "area": "Punta del Este",
+      "venue": "Punta del Este",
+      "date": "2027-01-06",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/blavicio-5-de-enero",
+      "image": "https://storage.googleapis.com/entraste-media/1788821295_85175fa6e664dbb6.webp",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "GENERAL #9",
+          "amount": 70,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "GENERAL #8",
+          "amount": 65,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CAMPO VIP #7",
+          "amount": 70,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP LATERAL +23 #7",
+          "amount": 75,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "BACKSTAGE +25 #8",
+          "amount": 110,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP LATERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER BACKSTAGE",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "endDate": "2027-01-06",
+      "nightDate": "2027-01-05",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "bob-moses",
@@ -612,82 +1482,29 @@
     },
     {
       "id": "festival-bum-bum",
-      "title": "Festival Bum Bum Punta del Este",
-      "date": "2027-01-06",
-      "time": "21:00",
+      "title": "Festival Bum Bum Punta del Este 27",
       "area": "Punta del Este",
       "venue": "Centro de Convenciones de Punta del Este",
-      "category": "Concierto",
-      "image": "https://files.redtickets.uy/imagenes/730891af-81a0-484f-8670-0501485b7d1a_Event_35079.jpg",
+      "date": "2027-01-06",
+      "time": "21:00",
       "source": "RedTickets",
       "url": "https://redtickets.uy/evento/Festival-Bum-Bum-Punta-del-Este-27/35079/",
+      "image": "https://files.redtickets.uy/imagenes/730891af-81a0-484f-8670-0501485b7d1a_Event_35079.jpg",
+      "category": "Concierto",
       "checkedAt": "2026-12-24",
-      "tickets": null,
-      "notes": "Con Andrés Calamaro, La Mona Jiménez y más."
-    },
-    {
-      "id": "bresh-pde",
-      "title": "Bresh · Open Park",
-      "date": "2027-01-07",
-      "time": "02:59",
-      "area": "Punta del Este",
-      "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "category": "Fiesta",
-      "image": "https://storage.googleapis.com/entraste-media/1793045263_b2bae08d47015c33.webp",
-      "source": "Entraste",
-      "url": "https://app.entraste.com/events/bresh-pde",
-      "checkedAt": "2026-12-24",
-      "tickets": [
-        {
-          "name": "General lote 4",
-          "amount": 60,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1
-        },
-        {
-          "name": "2x1 Navidad",
-          "amount": 30,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 2
-        },
-        {
-          "name": "VIP lote 1 +23",
-          "amount": 90,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1
-        },
-        {
-          "name": "Canje Santander General",
-          "amount": 0,
-          "currency": "USD",
-          "status": "available",
-          "public": false,
-          "minQuantity": 1
-        }
-      ],
-      "nearby": [
-        "La Barra"
-      ],
-      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Fiesta anunciada para la noche del 6. Confirmá horario de ingreso.",
-      "nightDate": "2027-01-06"
+      "tickets": []
     },
     {
       "id": "cafe-misterio-2027",
-      "title": "Café Misterio 2027",
-      "date": "2027-01-07",
-      "time": "00:00",
+      "title": "Cafe Misterio 2027",
       "area": "Manantiales",
       "venue": "Narbona · Camino de la Vid",
-      "category": "Fiesta",
-      "image": "https://storage.googleapis.com/entraste-media/1795541831_dbc52458cc011d9b.webp",
+      "date": "2027-01-07",
+      "time": "00:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/cafe-misterio-2027",
+      "image": "https://storage.googleapis.com/entraste-media/1795541831_dbc52458cc011d9b.webp",
+      "category": "Fiesta",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
@@ -696,38 +1513,42 @@
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Lote 1 + consumo",
+          "name": "Lote 1 + Consumo 50 USD",
           "amount": 130,
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Canje Itaú",
+          "name": "Canje Itau - Acceso General",
           "amount": 0,
           "currency": "USD",
           "status": "available",
           "public": false,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         }
       ],
-      "notes": "El horario de Entraste indica 00:00; la descripción anuncia un encuentro al atardecer. Confirmá el horario oficial."
+      "nightDate": "2027-01-06",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "spaces-is-a-dream-2027",
       "title": "Space is a Dream 2027",
+      "area": "Punta del Este",
+      "venue": "Agua Verde",
       "date": "2027-01-07",
       "time": "01:00",
-      "area": "Maldonado",
-      "venue": "Agua Verde",
-      "category": "Fiesta",
-      "image": "https://storage.googleapis.com/entraste-media/1794577655_13649bc0da9f6f42.webp",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/spaces-is-a-dream-2027",
+      "image": "https://storage.googleapis.com/entraste-media/1794577655_13649bc0da9f6f42.webp",
+      "category": "Fiesta",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
@@ -736,15 +1557,17 @@
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
-          "name": "Canje Santander",
+          "name": "CANJE SANTANDER",
           "amount": 0,
           "currency": "USD",
           "status": "available",
           "public": false,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
           "name": "Lote 3",
@@ -752,7 +1575,53 @@
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 175,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1",
+          "amount": 150,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa General 2",
+          "amount": 120,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa General 1",
+          "amount": 90,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa Super Early Bird",
+          "amount": 75,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
         },
         {
           "name": "Preventa Early Bird",
@@ -760,10 +1629,86 @@
           "currency": "USD",
           "status": "sold_out",
           "public": true,
-          "minQuantity": 1
+          "minQuantity": 1,
+          "freeForAll": false
         }
       ],
-      "notes": "Localidad según la ticketera. Confirmá el horario de ingreso."
+      "nightDate": "2027-01-06",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "bresh-pde",
+      "title": "BRESH OPEN PARK - 6 DE ENERO",
+      "area": "Punta del Este",
+      "venue": "Open Park · El Placer, próximo al puente de La Barra",
+      "date": "2027-01-07",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/bresh-pde",
+      "image": "https://storage.googleapis.com/entraste-media/1793045263_b2bae08d47015c33.webp",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "General Lote 4",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "2x1 Navidad",
+          "amount": 30,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Vip Lote 1 +23",
+          "amount": 90,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Mesa VIP Lateral – Ubicación Premium",
+          "amount": 200,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Mesa VIP Lateral – Ubicación Preferencial",
+          "amount": 150,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "nearby": [
+        "La Barra"
+      ],
+      "nightDate": "2027-01-06",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "801-my-tribe-closing-you-are-my-tribe",
@@ -814,19 +1759,349 @@
       "age": 21
     },
     {
+      "id": "entraste-key-presenta-chris-stassy",
+      "title": "Key Presenta CHRIS STASSY",
+      "area": "Punta del Este",
+      "venue": "Open Park",
+      "date": "2027-01-10",
+      "time": "02:00",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/key-presenta-chris-stassy",
+      "image": "https://storage.googleapis.com/entraste-media/1790019498_a5879e0afb7d7899.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 3 - Acceso hasta las 00:00hs",
+          "amount": 38,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 3 - Acceso hasta las 00:00hs",
+          "amount": 65,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 3",
+          "amount": 80,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 4",
+          "amount": 90,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL HASTA LAS 00:00HS",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP HASTA LAS 00:00HS",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 1 General",
+          "amount": 30,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 2 General",
+          "amount": 35,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 3 General",
+          "amount": 45,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "endDate": "2027-01-10",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
       "id": "casi-presente",
-      "title": "Agustina Aguilar · Casi presente",
-      "date": "2027-01-15",
-      "time": "21:00",
+      "title": "Agustina Aguilar ´´CASI PRESENTE´´ en MALDONADO",
       "area": "Maldonado",
       "venue": "Casa Trompo Club de Teatro",
-      "category": "Teatro",
-      "image": "https://files.redtickets.uy/imagenes/f64eef6e-8958-4647-b93b-53f223530d61_Event_29282.jpg",
+      "date": "2027-01-15",
+      "time": "21:00",
       "source": "RedTickets",
       "url": "https://boleteria.redtickets.uy/evento/Agustina-Aguilar-CASI-PRESENTE-en-MALDONADO/29282/",
+      "image": "https://files.redtickets.uy/imagenes/f64eef6e-8958-4647-b93b-53f223530d61_Event_29282.jpg",
+      "category": "Teatro",
       "checkedAt": "2026-12-24",
-      "tickets": null,
-      "notes": "Edad sugerida: +16."
+      "tickets": []
+    },
+    {
+      "id": "entraste-key-presenta-argy",
+      "title": "Key Presenta Argy",
+      "area": "Punta del Este",
+      "venue": "Open Park",
+      "date": "2027-01-16",
+      "time": "02:00",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/key-presenta-argy",
+      "image": "https://storage.googleapis.com/entraste-media/1790691261_c64d77a9d0cb7fd3.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 5 - Acceso hasta las 00:00hs",
+          "amount": 40,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 5",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 5 - Acceso hasta las 00:00 hs",
+          "amount": 75,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 5",
+          "amount": 85,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL HASTA LAS 00:00HS",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP HASTA LAS 00:00HS",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 1 General",
+          "amount": 30,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 2 General",
+          "amount": 35,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 3 General",
+          "amount": 45,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "endDate": "2027-01-16",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-blavicio-3rd-chapter-at-open-park",
+      "title": "BLAVICIO 3rd CHAPTER - AT OPEN PARK",
+      "area": "Punta del Este",
+      "venue": "Punta del Este",
+      "date": "2027-01-17",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/blavicio-3rd-chapter-at-open-park",
+      "image": "https://storage.googleapis.com/entraste-media/1793639213_430b67f6635f3125.webp",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "GENERAL CUARTA TANDA",
+          "amount": 40,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CAMPO VIP +21 CUARTA TANDA",
+          "amount": 45,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP LATERAL +23 #3",
+          "amount": 55,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "BACKSTAGE +25 #3",
+          "amount": 70,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP LATERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER BACKSTAGE",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "endDate": "2027-01-17",
+      "nightDate": "2027-01-16",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     },
     {
       "id": "la-tm-pde-en-oak",
@@ -843,6 +2118,345 @@
       "tickets": null,
       "age": 30,
       "notes": "La página de Passline figura en Argentina y muestra $80.000 sin moneda inequívoca; consultá la moneda y el precio en la ticketera."
+    },
+    {
+      "id": "entraste-blavicio-4st-chapter-at-open-park",
+      "title": "BLAVICIO 4ST CHAPTER - AT OPEN PARK",
+      "area": "Punta del Este",
+      "venue": "Punta del Este",
+      "date": "2027-01-24",
+      "time": "02:59",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/blavicio-4st-chapter-at-open-park",
+      "image": "https://storage.googleapis.com/entraste-media/1798035862_347b0a7383a57a2f.webp",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "PRE-VENTA GENERAL SANTANDER",
+          "amount": 25,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "PRE-VENTA CAMPO VIP SANTANDER",
+          "amount": 35,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "PRE-VENTA VIP LATERAL SANTANDER",
+          "amount": 40,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "PRE-VENTA BACKSTAGE SANTANDER",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "nightDate": "2027-01-23",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-key-mood-wmassano-more",
+      "title": "Key Mood w/Massano & more",
+      "area": "Punta del Este",
+      "venue": "Open Park",
+      "date": "2027-01-31",
+      "time": "02:00",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/key-mood-wmassano-more",
+      "image": "https://storage.googleapis.com/entraste-media/1793643251_c9478f477464efbc.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 2 - Acceso hasta las 00hs",
+          "amount": 30,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3 - Acceso hasta las 00:00 hs",
+          "amount": 35,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 35,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 43,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 2 - Acceso hasta las 00:00hs",
+          "amount": 55,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 2",
+          "amount": 65,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 3",
+          "amount": 75,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL HASTA LAS 00:00HS",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP HASTA LAS 00:00HS",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 1 General",
+          "amount": 25,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 2 General",
+          "amount": 30,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 3 General",
+          "amount": 35,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "endDate": "2027-01-31",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+    },
+    {
+      "id": "entraste-key-presenta-the-martinez-brothers-seth-troxler",
+      "title": "Key Presenta The Martínez Brothers & Seth Troxler PDE",
+      "area": "Punta del Este",
+      "venue": "Open Park",
+      "date": "2027-02-07",
+      "time": "02:00",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/key-presenta-the-martinez-brothers-seth-troxler",
+      "image": "https://storage.googleapis.com/entraste-media/1796821095_ab05aa8df89a7c21.webp",
+      "category": "Otros",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 3 - Acceso hasta las 00:00hs",
+          "amount": 30,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 35,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 3 - Acceso hasta las 00:00 hs",
+          "amount": 55,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Vip 3",
+          "amount": 65,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL HASTA LAS 00:00HS",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER GENERAL",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP HASTA LAS 00:00HS",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 1 General",
+          "amount": 20,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 2 General",
+          "amount": 30,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa 3 General",
+          "amount": 35,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "endDate": "2027-02-07",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
     }
-  ]
+  ],
+  "lastAttemptAt": "2026-12-24T00:59:47-03:00",
+  "sources": {
+    "Entraste": {
+      "attemptedAt": "2026-12-24T00:59:47-03:00",
+      "status": "partial",
+      "checked": 48,
+      "discovered": 52,
+      "priceChecked": 30,
+      "lastSuccessAt": "2026-12-24T00:59:47-03:00"
+    },
+    "RedTickets": {
+      "attemptedAt": "2026-12-24T00:59:47-03:00",
+      "status": "ok",
+      "checked": 8,
+      "discovered": 3,
+      "priceChecked": 0,
+      "lastSuccessAt": "2026-12-24T00:59:47-03:00"
+    },
+    "Passline": {
+      "attemptedAt": "2026-12-24T00:59:47-03:00",
+      "status": "partial",
+      "checked": 5,
+      "discovered": 0,
+      "priceChecked": 0,
+      "lastSuccessAt": "2026-12-24T00:59:47-03:00"
+    }
+  }
 }
