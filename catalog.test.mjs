@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {minTicket,localDay,getEvents,matchPeriod,AREAS,isSafeUrl} from './catalog.mjs';
+const t=(name,amount,options={})=>({name,amount,currency:'UYU',status:'available',public:true,minQuantity:1,...options});
+test('ignora agotadas, puntos, códigos, packs y canjes',()=>{const e={tickets:[t('Primera tanda',20,{status:'sold_out'}),t('Canje Santander',0),t('Cortesía',0),t('Promo 2x1',10,{minQuantity:2}),t('Entrada con código',15),t('Entrada general',900),t('VIP',1200)]};assert.equal(minTicket(e).amount,900)});
+test('cero no significa gratis salvo validación pública explícita',()=>{assert.equal(minTicket({tickets:[t('Sin verificar',0)]}),null);assert.equal(minTicket({tickets:[t('Acceso libre',0,{freeForAll:true})]}).amount,0)});
+test('no compara importes de monedas distintas sin cotización',()=>{assert.equal(minTicket({tickets:[t('General',300),t('General USD',20,{currency:'USD'})]}),null)});
+test('fecha local Uruguay se calcula independientemente del dispositivo',()=>{assert.equal(localDay(new Date('2026-12-25T01:00:00Z')),'2026-12-24')});
+test('fiesta que cruza medianoche aparece ambos días',()=>{const e={date:'2027-01-01',nightDate:'2026-12-31'};assert.equal(matchPeriod(e,'today','2026-12-31'),true);assert.equal(matchPeriod(e,'today','2027-01-01'),true)});
+test('catálogo válido, URLs oficiales y precios de casos reales',()=>{const data=JSON.parse(readFileSync(new URL('./events.json',import.meta.url),'utf8'));assert.equal(new Set(data.events.map(e=>e.id)).size,data.events.length);for(const e of data.events){assert(AREAS.includes(e.area));assert(isSafeUrl(e.url));assert(isSafeUrl(e.image,'image'));assert(e.checkedAt)}const price=id=>minTicket(data.events.find(e=>e.id===id))?.amount;assert.equal(price('nye-en-soho'),1000);assert.equal(price('bresh-pde'),60);assert.equal(price('blavicio-1st-chapter-at-open-park'),45);assert.equal(price('music-on-pde-2027'),70);assert.equal(price('cafe-misterio-2027'),100);assert.equal(price('festival-bum-bum'),undefined);
+const state={area:'all',period:'all',category:'all',source:'all',currency:'all',sort:'date',query:'',favorites:new Set(),onlyFavorites:false};assert.equal(getEvents(data.events,state,'2027-01-24').length,0);assert(getEvents(data.events,{...state,area:'La Barra'},'2026-12-24').some(e=>e.id==='la-tm-pde-en-oak'));assert(getEvents(data.events,{...state,query:'jose ignacio'},'2026-12-24').some(e=>e.id==='las-musas'))});

@@ -1,0 +1,5 @@
+{
+ "id":"./","name":"Saliste","short_name":"Saliste","description":"Eventos de Punta del Este, Maldonado y la costa.",
+ "lang":"es-UY","start_url":"./","scope":"./","display":"standalone","background_color":"#18112d","theme_color":"#231942",
+ "icons":[{"src":"assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]
+}

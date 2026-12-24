@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#231942">
+<meta name="description" content="Encontrá eventos de Punta del Este, Maldonado y la costa. Cartelera, flyers y entradas en un solo lugar.">
+<title>saliste — ¿Qué hacemos hoy?</title>
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir a eventos</a>
+<header class="header">
+  <div class="header-inner">
+    <button class="brand" id="home" aria-label="Saliste, inicio"><img src="assets/icon-192.png" alt=""><span>saliste<span class="brand-dot">.</span></span></button>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button class="nav-btn active" id="exploreBtn" aria-pressed="true"><span data-icon="compass"></span><span>Explorar</span></button>
+      <button class="nav-btn" id="favoritesBtn" aria-pressed="false"><span data-icon="heart"></span><span>Favoritos</span><span class="fav-count" id="favCount" hidden>0</span></button>
+    </nav>
+    <button class="icon-btn about-btn" id="aboutBtn" aria-label="Información sobre Saliste" title="Información"><span data-icon="info"></span></button>
+  </div>
+</header>
+<main id="main" class="main">
+  <section id="hero" class="hero">
+    <div class="hero-copy">
+      <span class="hero-kicker"><span data-icon="map"></span> Maldonado y la costa</span>
+      <h1>¿Qué hacemos<br><em>hoy?</em></h1>
+      <p>Todos los planes, una sola salida.</p>
+      <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Buscá una fiesta, artista o lugar" aria-label="Buscar eventos"><button id="clearSearch" type="button" class="icon-btn" title="Borrar búsqueda" aria-label="Borrar búsqueda" hidden><span data-icon="x"></span></button></label>
+    </div>
+    <div class="hero-visual" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-orbit orbit-three"></div><img src="assets/icon-512.png" alt=""><div class="light-dot"></div></div>
+  </section>
+  <section class="filters" aria-label="Filtros de eventos">
+    <div class="filter-row loc-row"><span class="filter-title"><span data-icon="map"></span> Dónde</span><div id="locs" class="chips"></div></div>
+    <div class="filter-row">
+      <span class="filter-title"><span data-icon="calendar"></span> Cuándo</span>
+      <div class="chips" id="dates">
+        <button class="chip active" data-period="all" aria-pressed="true">Todas las fechas</button><button class="chip" data-period="today" aria-pressed="false">Hoy</button><button class="chip" data-period="weekend" aria-pressed="false">Este finde</button><button class="chip" data-period="week" aria-pressed="false">Próximos 7 días</button>
+        <label class="chip date-custom"><span data-icon="calendar"></span><span>Elegir fecha</span><input id="customDate" type="date" aria-label="Elegir fecha"></label>
+      </div>
+    </div>
+    <div class="filter-row controls">
+      <label class="select-wrap"><span data-icon="tag"></span><select id="category" aria-label="Categoría"><option value="all">Todas las categorías</option></select></label>
+      <label class="select-wrap"><span data-icon="ticket"></span><select id="source" aria-label="Ticketera"><option value="all">Todas las ticketeras</option><option>Entraste</option><option>Passline</option><option>RedTickets</option></select></label>
+      <label class="select-wrap"><span data-icon="wallet"></span><select id="currency" aria-label="Moneda"><option value="all">Todos los precios</option><option value="UYU">Precios en UYU</option><option value="USD">Precios en USD</option><option value="free">Gratis</option><option value="unknown">Precio a consultar</option></select></label>
+      <button class="text-btn" id="reset">Limpiar filtros</button>
+    </div>
+  </section>
+  <section class="events-section" aria-labelledby="resultsTitle">
+    <div class="section-head">
+      <div><h2 id="resultsTitle">Próximos eventos</h2><p id="counter" role="status" aria-live="polite">Cargando cartelera…</p></div>
+      <label class="select-wrap sort"><span data-icon="sort"></span><select id="sort" aria-label="Ordenar eventos"><option value="date">Más próximos</option><option value="name">Nombre A–Z</option><option value="priceUYU">Menor precio UYU</option><option value="priceUSD">Menor precio USD</option></select></label>
+    </div>
+    <div class="catalog-status" id="catalogStatus" hidden><span data-icon="clock"></span><span id="lastUpdate"></span></div>
+    <div id="grid" class="event-grid" aria-live="polite"></div>
+    <div id="empty" class="empty" hidden><div class="empty-icon" data-icon="calendar"></div><h3 id="emptyTitle">No hay eventos para estos filtros</h3><p id="emptyText">Probá cambiando la localidad, la fecha o la búsqueda.</p><button class="primary" id="emptyReset">Ver todos los eventos</button></div>
+  </section>
+</main>
+<footer class="footer"><div class="footer-inner"><div class="footer-brand"><img src="assets/icon-192.png" alt=""><strong>saliste.</strong><span>by Provi</span></div><p>Proyecto independiente. Entradas en las ticketeras oficiales. Verificá precio, horario y disponibilidad antes de comprar.</p><button class="text-btn" id="footerAbout">Sobre Saliste</button><a href="https://github.com/Proviuy/saliste" target="_blank" rel="noopener noreferrer">GitHub</a></div></footer>
+<dialog id="eventDialog" class="modal" aria-labelledby="detailTitle"><button class="modal-close icon-btn" id="closeDetail" aria-label="Cerrar"><span data-icon="x"></span></button><div id="eventDetail"></div></dialog>
+<dialog id="aboutDialog" class="modal about-modal" aria-labelledby="aboutTitle">
+  <button class="modal-close icon-btn" id="closeAbout" aria-label="Cerrar"><span data-icon="x"></span></button>
+  <img class="about-logo" src="assets/icon-192.png" alt="">
+  <h2 id="aboutTitle">Sobre saliste.</h2>
+  <p>Me encanta la joda y quería tener todos los eventos de las plataformas de venta en un solo lugar. No soy programador: le pedí ayuda a ChatGPT para crear esta app. La hice para mi uso personal y la comparto por si a alguien más le sirve.</p>
+  <h3>Fuentes de la cartelera</h3>
+  <div class="sources"><a href="https://redtickets.uy" target="_blank" rel="noopener">RedTickets ↗</a><a href="https://home.passline.com" target="_blank" rel="noopener">Passline ↗</a><a href="https://app.entraste.com" target="_blank" rel="noopener">Entraste ↗</a></div>
+  <p>Información pública de Punta del Este, Maldonado, La Barra, Manantiales, Balneario Buenos Aires y José Ignacio. Esta primera versión tiene una selección de eventos revisados manualmente; no está conectada en tiempo real a las ticketeras.</p>
+  <h3>Instalar en el celular</h3><p><strong>iPhone:</strong> abrí la página en Safari, tocá Compartir y elegí Agregar a pantalla de inicio.</p><p><strong>Android:</strong> abrí la página en Chrome, tocá el menú ⋮ y elegí Instalar aplicación o Agregar a pantalla principal.</p><button class="primary" id="installBtn" hidden>Instalar Saliste</button>
+  <p class="tiny">Saliste no vende entradas ni está afiliada a las plataformas. Los flyers pertenecen a sus respectivos organizadores; se muestran desde las fuentes originales. Los precios no incluyen necesariamente gastos de servicio.</p>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript>Activá JavaScript para explorar la cartelera de Saliste.</noscript>
+</body></html>

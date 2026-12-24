@@ -1,0 +1,848 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-24",
+  "updateMode": "manual",
+  "events": [
+    {
+      "id": "navidad-en-soho",
+      "title": "Navidad en Soho",
+      "date": "2026-12-25",
+      "time": "02:59",
+      "area": "Punta del Este",
+      "venue": "Soho · Puerto",
+      "category": "Fiesta",
+      "image": "https://storage.googleapis.com/entraste-media/1797272191_b5b46514050c2ff7.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/navidad-en-soho",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Segunda tanda",
+          "amount": 1000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Tercera tanda",
+          "amount": 2000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Primera tanda",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "nightDate": "2026-12-24",
+      "notes": "Noche del 24 al 25. Horario publicado por la ticketera; confirmalo antes de salir."
+    },
+    {
+      "id": "navidat-2026",
+      "title": "Navidat 2026",
+      "date": "2026-12-25",
+      "time": "04:00",
+      "area": "Maldonado",
+      "venue": "Lobos Rugby Club",
+      "category": "Fiesta",
+      "image": "https://storage.googleapis.com/entraste-media/1793124826_8f3f0929b8b46b72.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/navidat-2026",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "5ta tanda +18",
+          "amount": 4200,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "6ta tanda +18",
+          "amount": 4600,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "6ta tanda +22",
+          "amount": 5100,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Canje Itaú +18",
+          "amount": 0,
+          "currency": "UYU",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1
+        }
+      ],
+      "nightDate": "2026-12-24",
+      "age": 18,
+      "notes": "Horario publicado por Entraste. Entrada intransferible."
+    },
+    {
+      "id": "mitic-2612",
+      "title": "Mític 26/12",
+      "date": "2026-12-27",
+      "time": "02:59",
+      "area": "Punta del Este",
+      "venue": "Soho · Puerto",
+      "category": "Electrónica",
+      "image": "https://storage.googleapis.com/entraste-media/1797387234_f4783721b6df14d7.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/mitic-2612",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Primera tanda",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Segunda tanda",
+          "amount": 1000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "nightDate": "2026-12-26",
+      "notes": "Noche del 26 al 27. Horario publicado por Entraste."
+    },
+    {
+      "id": "blavicio-1st-chapter-at-open-park",
+      "title": "Blavicio · First Chapter",
+      "date": "2026-12-29",
+      "time": "02:59",
+      "area": "Punta del Este",
+      "venue": "Open Park · El Placer, próximo al puente de La Barra",
+      "category": "Fiesta",
+      "image": "https://storage.googleapis.com/entraste-media/1789581406_a06c9a40431445d6.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "3x2 Campo VIP",
+          "amount": 37,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 3
+        },
+        {
+          "name": "General tanda 5",
+          "amount": 45,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Campo VIP tanda 5",
+          "amount": 55,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Canje Santander General",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1
+        },
+        {
+          "name": "3x2 General",
+          "amount": 30,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "nearby": [
+        "La Barra"
+      ],
+      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Noche del 28 al 29; confirmá horario con la ticketera.",
+      "nightDate": "2026-12-28",
+      "age": 18
+    },
+    {
+      "id": "solomun-pde-2026",
+      "title": "Solomun PDE 2026",
+      "date": "2026-12-30",
+      "time": "01:00",
+      "area": "Punta del Este",
+      "venue": "Open Park · El Placer, próximo al puente de La Barra",
+      "category": "Electrónica",
+      "image": "https://storage.googleapis.com/entraste-media/1791828447_8535f02ad7e54e2a.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/solomun-pde-2026",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 5",
+          "amount": 120,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Lote 6",
+          "amount": 130,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Campo VIP 5",
+          "amount": 200,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Canje Santander General",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 1",
+          "amount": 35,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 2",
+          "amount": 45,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 3",
+          "amount": 55,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "nearby": [
+        "La Barra"
+      ],
+      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Noche del 29 al 30; la ticketera muestra 01:00. Confirmá horario.",
+      "nightDate": "2026-12-29"
+    },
+    {
+      "id": "corona-sunset",
+      "title": "Corona Sunset",
+      "date": "2026-12-30",
+      "time": "21:00",
+      "area": "Punta del Este",
+      "venue": "Ruta 104, km 3,5",
+      "category": "Sunset",
+      "image": "https://storage.googleapis.com/entraste-media/1791815979_b91bb3dcdbcf83a0.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/corona-sunset",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Pack navideño 4x3",
+          "amount": 45,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 4
+        },
+        {
+          "name": "Preventa 3",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Canje Itaú",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 1",
+          "amount": 30,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "notes": "La ticketera denomina la ubicación Punta del Este; verificar punto exacto."
+    },
+    {
+      "id": "nye-en-soho",
+      "title": "Año nuevo en Soho",
+      "date": "2027-01-01",
+      "time": "02:59",
+      "area": "Punta del Este",
+      "venue": "Soho · Puerto",
+      "category": "Fiesta",
+      "image": "https://storage.googleapis.com/entraste-media/1797007646_1f80cd4540b235ac.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/nye-en-soho",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Segunda tanda",
+          "amount": 1000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Tercera tanda",
+          "amount": 2000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Primera tanda",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "nightDate": "2026-12-31",
+      "notes": "Noche del 31 al 1. Horario publicado por Entraste."
+    },
+    {
+      "id": "close-festa",
+      "title": "Close x Festa",
+      "date": "2027-01-01",
+      "time": "23:59",
+      "area": "Punta del Este",
+      "venue": "Open Park · El Placer, próximo al puente de La Barra",
+      "category": "Fiesta",
+      "image": "https://files.redtickets.uy/imagenes/32d7ef07-4c69-40db-b4ee-854327e51b1d_Event_35476.jpg",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/CLOSE-x-FESTA--Open-Park/35476/",
+      "checkedAt": "2026-12-24",
+      "tickets": null,
+      "nearby": [
+        "La Barra"
+      ],
+      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Evento anunciado +15.",
+      "age": 15
+    },
+    {
+      "id": "las-musas",
+      "title": "Meditación & sound healing · Las Musas",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "area": "José Ignacio",
+      "venue": "Faro de José Ignacio · Las Musas",
+      "category": "Bienestar",
+      "image": "https://files.redtickets.uy/imagenes/79f1d5a0-25cf-44af-ae54-13a47bcb93b4_Event_35739.jpg",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Meditacion--sound-healing--Las-Musas/35739/",
+      "checkedAt": "2026-12-24",
+      "tickets": null
+    },
+    {
+      "id": "music-on-pde-2027",
+      "title": "Music On PDE 2027",
+      "date": "2027-01-03",
+      "time": "02:00",
+      "area": "Punta del Este",
+      "venue": "Open Park · El Placer, próximo al puente de La Barra",
+      "category": "Electrónica",
+      "image": "https://storage.googleapis.com/entraste-media/1794491835_800ffcb1e4ecc098.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/music-on-pde-2027",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 3 · acceso hasta las 00:00",
+          "amount": 70,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "condition": "Ingreso hasta las 00:00"
+        },
+        {
+          "name": "Lote 3",
+          "amount": 85,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Campo VIP 3",
+          "amount": 135,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Canje Santander General",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 1",
+          "amount": 35,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 2",
+          "amount": 45,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 3",
+          "amount": 55,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "nearby": [
+        "La Barra"
+      ],
+      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Noche del 2 al 3. Confirmá horario y condiciones del acceso.",
+      "nightDate": "2027-01-02"
+    },
+    {
+      "id": "guy-gerber-huma-585158",
+      "title": "Guy Gerber @ HUMA",
+      "date": "2027-01-04",
+      "time": "18:00",
+      "area": "Punta del Este",
+      "venue": "HUMA Rooftop · The Grand Hotel",
+      "category": "Electrónica",
+      "image": "https://imagenes.passline.com/eventos/guy-gerberr-huma-585158-rec.jpg",
+      "source": "Passline",
+      "url": "https://www.passline.com/eventos/guy-gerber-huma-585158",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Ticket General · Tanda 1",
+          "amount": 8400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "age": 21
+    },
+    {
+      "id": "404-summer",
+      "title": "404 Summer Edition",
+      "date": "2027-01-04",
+      "time": "23:55",
+      "area": "Punta del Este",
+      "venue": "Club Puerto · Rambla Artigas 652",
+      "category": "Fiesta",
+      "image": "https://files.redtickets.uy/imagenes/8effc397-8f96-4e87-b2de-ccb183415a9e_Event_35509.jpg",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/404-SUMMER-EDITION/35509/",
+      "checkedAt": "2026-12-24",
+      "tickets": null
+    },
+    {
+      "id": "miss-monique-pde-2027",
+      "title": "Miss Monique PDE 2027",
+      "date": "2027-01-05",
+      "time": "02:00",
+      "area": "Punta del Este",
+      "venue": "Open Park · El Placer, próximo al puente de La Barra",
+      "category": "Electrónica",
+      "image": "https://storage.googleapis.com/entraste-media/1791308412_229dc1613d879d16.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/miss-monique-pde-2027",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 4 · acceso hasta las 00:00",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "condition": "Ingreso hasta las 00:00"
+        },
+        {
+          "name": "Lote 4",
+          "amount": 70,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Canje Santander",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 1",
+          "amount": 35,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Lote 3",
+          "amount": 60,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "nearby": [
+        "La Barra"
+      ],
+      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Noche del 4 al 5. Confirmá horario y condiciones del acceso.",
+      "nightDate": "2027-01-04"
+    },
+    {
+      "id": "sunset-en-el-mar-by-oceania",
+      "title": "Sunset en el mar by Oceania",
+      "date": "2027-01-05",
+      "time": "17:00",
+      "area": "Punta del Este",
+      "venue": "Puerto de Punta del Este · Barco Oceania",
+      "category": "Sunset",
+      "image": "https://imagenes.passline.com/eventos/-839491-rec.jpg",
+      "source": "Passline",
+      "url": "https://www.passline.com/eventos/sunset-en-el-mar-by-oceania",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Preventa",
+          "amount": 2000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "age": 21
+    },
+    {
+      "id": "bob-moses",
+      "title": "Bob Moses @ HUMA",
+      "date": "2027-01-06",
+      "time": "19:30",
+      "area": "Punta del Este",
+      "venue": "HUMA Rooftop · The Grand Hotel",
+      "category": "Electrónica",
+      "image": "https://imagenes.passline.com/eventos/-833139-rec.jpg",
+      "source": "Passline",
+      "url": "https://www.passline.com/eventos/bob-moses",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Ticket General · Tanda 1",
+          "amount": 8400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "age": 21
+    },
+    {
+      "id": "festival-bum-bum",
+      "title": "Festival Bum Bum Punta del Este",
+      "date": "2027-01-06",
+      "time": "21:00",
+      "area": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este",
+      "category": "Concierto",
+      "image": "https://files.redtickets.uy/imagenes/730891af-81a0-484f-8670-0501485b7d1a_Event_35079.jpg",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Festival-Bum-Bum-Punta-del-Este-27/35079/",
+      "checkedAt": "2026-12-24",
+      "tickets": null,
+      "notes": "Con Andrés Calamaro, La Mona Jiménez y más."
+    },
+    {
+      "id": "bresh-pde",
+      "title": "Bresh · Open Park",
+      "date": "2027-01-07",
+      "time": "02:59",
+      "area": "Punta del Este",
+      "venue": "Open Park · El Placer, próximo al puente de La Barra",
+      "category": "Fiesta",
+      "image": "https://storage.googleapis.com/entraste-media/1793045263_b2bae08d47015c33.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/bresh-pde",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "General lote 4",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "2x1 Navidad",
+          "amount": 30,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 2
+        },
+        {
+          "name": "VIP lote 1 +23",
+          "amount": 90,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Canje Santander General",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1
+        }
+      ],
+      "nearby": [
+        "La Barra"
+      ],
+      "notes": "El predio está en El Placer, del lado de Punta del Este del puente de La Barra. Fiesta anunciada para la noche del 6. Confirmá horario de ingreso.",
+      "nightDate": "2027-01-06"
+    },
+    {
+      "id": "cafe-misterio-2027",
+      "title": "Café Misterio 2027",
+      "date": "2027-01-07",
+      "time": "00:00",
+      "area": "Manantiales",
+      "venue": "Narbona · Camino de la Vid",
+      "category": "Fiesta",
+      "image": "https://storage.googleapis.com/entraste-media/1795541831_dbc52458cc011d9b.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/cafe-misterio-2027",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 2",
+          "amount": 100,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Lote 1 + consumo",
+          "amount": 130,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Canje Itaú",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1
+        }
+      ],
+      "notes": "El horario de Entraste indica 00:00; la descripción anuncia un encuentro al atardecer. Confirmá el horario oficial."
+    },
+    {
+      "id": "spaces-is-a-dream-2027",
+      "title": "Space is a Dream 2027",
+      "date": "2027-01-07",
+      "time": "01:00",
+      "area": "Maldonado",
+      "venue": "Agua Verde",
+      "category": "Fiesta",
+      "image": "https://storage.googleapis.com/entraste-media/1794577655_13649bc0da9f6f42.webp",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/spaces-is-a-dream-2027",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 4",
+          "amount": 225,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Canje Santander",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1
+        },
+        {
+          "name": "Lote 3",
+          "amount": 200,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa Early Bird",
+          "amount": 60,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "notes": "Localidad según la ticketera. Confirmá el horario de ingreso."
+    },
+    {
+      "id": "801-my-tribe-closing-you-are-my-tribe",
+      "title": "MY TRIBE Closing",
+      "date": "2027-01-08",
+      "time": "18:00",
+      "area": "Manantiales",
+      "venue": "Narbona · Camino de la Vid, Pueblo Mío",
+      "category": "Electrónica",
+      "image": "https://imagenes.passline.com/eventos/-819170-rec.jpg",
+      "source": "Passline",
+      "url": "https://www.passline.com/eventos/801-my-tribe-closing-you-are-my-tribe",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Entrada general · 2a tanda",
+          "amount": 2870,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "VIP Standing · 2a tanda",
+          "amount": 6150,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Early 1a tanda",
+          "amount": 1230,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Entrada general · 1a tanda",
+          "amount": 2460,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "age": 21
+    },
+    {
+      "id": "casi-presente",
+      "title": "Agustina Aguilar · Casi presente",
+      "date": "2027-01-15",
+      "time": "21:00",
+      "area": "Maldonado",
+      "venue": "Casa Trompo Club de Teatro",
+      "category": "Teatro",
+      "image": "https://files.redtickets.uy/imagenes/f64eef6e-8958-4647-b93b-53f223530d61_Event_29282.jpg",
+      "source": "RedTickets",
+      "url": "https://boleteria.redtickets.uy/evento/Agustina-Aguilar-CASI-PRESENTE-en-MALDONADO/29282/",
+      "checkedAt": "2026-12-24",
+      "tickets": null,
+      "notes": "Edad sugerida: +16."
+    },
+    {
+      "id": "la-tm-pde-en-oak",
+      "title": "LA TM · PDE en OAK",
+      "date": "2027-01-23",
+      "time": "22:00",
+      "area": "La Barra",
+      "venue": "OAK · Ocean Street esq. Eduardo Víctor Haedo",
+      "category": "Fiesta",
+      "image": "https://imagenes.passline.com/eventos/la-tm-pde-en-oak-588801-rec.jpg",
+      "source": "Passline",
+      "url": "https://www.passline.com/eventos/la-tm-pde-en-oak",
+      "checkedAt": "2026-12-24",
+      "tickets": null,
+      "age": 30,
+      "notes": "La página de Passline figura en Argentina y muestra $80.000 sin moneda inequívoca; consultá la moneda y el precio en la ticketera."
+    }
+  ]
+}
