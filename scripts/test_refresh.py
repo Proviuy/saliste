@@ -35,7 +35,7 @@ class TestRefresh(unittest.TestCase):
         self.assertFalse(ticket("General",(0,"UYU"),"available")["public"])
     def test_geography(self):
         self.assertEqual(area_for("Balneario Buenos Aires, Maldonado, Uruguay"),"Balneario Buenos Aires")
-        self.assertIsNone(area_for("Piriápolis, departamento de Maldonado, Uruguay"))
+        self.assertEqual(area_for("Piriápolis, departamento de Maldonado, Uruguay"),"Piriápolis"); self.assertEqual(area_for("Castillo de Piria"),"Piriápolis")
         self.assertEqual(area_for("Narbona"),"Manantiales")
     def test_red_options(self):
         doc=parse_doc('''<html><meta property="og:title" content="Fiesta"><meta property="og:image" content="https://files.redtickets.uy/x.jpg"><span id="W0010TXTADDRESS">Open Park, Punta del Este</span><span id="W0010TXTDATELONG">Viernes 1 de Enero - 23:59 hs</span><input id="W0010CTLSALEENABLED1" value="true"><select id="comboDate"><option>1 de Enero</option></select><select id="comboTime"><option>23:59</option></select><select id="comboTicket"><option value="0">Elegir</option><option value="22">General (US$ 32)</option><option value="23">VIP (US$ 50)</option></select></html>''')
@@ -75,6 +75,26 @@ class TestRefresh(unittest.TestCase):
         doc=parse_doc('<meta property="og:title" content="Teatro"><span id="W0010TXTADDRESS">Casa Trompo, Maldonado</span><span id="W0010TXTDATELONG">2 de Enero - 21 hs &amp; 1 más</span><select id="comboDate"><option>2 de Enero</option><option>9 de Enero</option></select>')
         event=parse_red(doc,"https://redtickets.uy/evento/Teatro/123/",dt.datetime(2027,1,5,tzinfo=ZONE),{})
         self.assertEqual((event["date"],event["time"]),("2027-01-09",""))
+    def test_red_pagination_and_group_x2(self):
+        class Fake:
+            def get(self,url,source):
+                if url.endswith(",1"):
+                    return '<a href="/evento/After/2/">After</a><a href="/busqueda?,,Punta%20del%20Este,0">1</a>'
+                return '<a href="/evento/Custom/1/">CUSTOM</a><a href="/busqueda?,,Punta%20del%20Este,0,1">2</a><a href="/busqueda?,,Montevideo,0,1">no</a>'
+        self.assertEqual(len(red_city_links(Fake(),"Punta del Este")),2)
+        self.assertTrue(ticket("General x2",(27.5,"USD"),"available")["groupPromo"])
+        self.assertTrue(ticket("Pack 2 fechas",(70,"USD"),"available")["multiDatePack"])
+    def test_red_numeric_date_range(self):
+        doc=parse_doc('<meta property="og:title" content="AÑO NUEVO EN EL MAR"><span id="W0010TXTADDRESS">Puerto de Punta del Este</span><span id="W0010TXTDATELONG">31/12/2026 - 01/01/2027</span><select id="comboDate"><option>31/12/2026 - 01/01/2027</option></select><select id="comboTime"><option>16:00</option></select><select id="comboTicket"><option value="1">Primer Lote: 31/12 (US$ 80)</option></select>')
+        event=parse_red(doc,"https://redtickets.uy/evento/Mar/123/",NOW,{},rendered=True)
+        self.assertEqual((event["date"],event["endDate"],event["time"]),("2026-12-31","2027-01-01","16:00"))
+        self.assertTrue(event["dateRange"])
+    def test_passline_uruguay_public_markup(self):
+        doc=parse_doc('<a class="cambiar">Uruguay</a><h1>SUN (+18)</h1><li id="li_fecha_inicio">Jueves 07 de Enero 2027 - 17:00 hrs.</li><a><i class="icon-location"></i><p><strong>Puerto de Punta del Este (Barco)</strong>20100 Punta del Este</p></a><meta property="og:image" content="https://www.passline.com/imagenes/eventos/-123-rec.jpg"><table><tr><td>EARLY BIRDS</td><td>$2.000.-</td><td><select><option value="0|12">0</option><option value="1|12">1</option></select></td></tr></table>')
+        e=parse_passline(doc,"https://www.passline.com/eventos/sun",NOW,None)
+        self.assertEqual((e["area"],e["date"],e["time"]),("Punta del Este","2027-01-07","17:00"))
+        self.assertEqual((e["tickets"][0]["amount"],e["tickets"][0]["currency"],e["tickets"][0]["status"]),(2000,"UYU","available"))
+        self.assertTrue(e["image"])
     def test_refresh_budget_preserves_discovery(self):
         existing={i:{"url":f"known-{i}"} for i in range(120)}
         candidates=[f"new-{i}" for i in range(100)]

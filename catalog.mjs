@@ -1,4 +1,4 @@
-export const AREAS=['Punta del Este','Maldonado','La Barra','Manantiales','Balneario Buenos Aires','José Ignacio'];
+export const AREAS=['Punta del Este','Maldonado','La Barra','Manantiales','Balneario Buenos Aires','José Ignacio','Piriápolis'];
 export const SOURCES=['Entraste','Passline','RedTickets'];
 export const TZ='America/Montevideo';
 export function localDay(date=new Date()) {
@@ -8,9 +8,10 @@ export function localDay(date=new Date()) {
 export function addDays(day,n){const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 export function normalize(s=''){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 const restricted=/\b(canje|puntos|santander|itau|invitacion|codigo|cupon|socios?|clientes?|club el pais|la diaria|members?|millas|cortesia|parking|estacionamiento|guardarropa|locker|consumicion extra|after party add.on)\b/;
-const groupPattern=/\b[2-9]\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+[2-9]\s+personas/;
+const groupPattern=/\b[2-9]\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+[2-9]\s+personas|\b[x×]\s*[2-9]\b/;
 const ticketText=t=>normalize([t.name,t.condition,t.description].filter(Boolean).join(' '));
-export function isGroupTicket(t){return t.groupPromo===true||(t.minQuantity??1)>1||groupPattern.test(ticketText(t))}
+export function isMultiDatePack(t){return t.multiDatePack===true||/\b(?:pack|abono|combo)\b.*\b(?:fechas|noches|dias|jornadas)\b/.test(ticketText(t))}
+export function isGroupTicket(t){return !isMultiDatePack(t)&&(t.groupPromo===true||(t.minQuantity??1)>1||groupPattern.test(ticketText(t)))}
 export function groupPromos(e){
   return (e.tickets||[]).filter(t=>t.status==='available'&&isGroupTicket(t)&&!restricted.test(ticketText(t)));
 }
@@ -21,7 +22,7 @@ export function eventSoldOut(e){
 }
 export function minTicket(event) {
   if(!Array.isArray(event.tickets))return null;
-  const eligible=event.tickets.filter(t=>t.status==='available'&&t.public===true&&!restricted.test(ticketText(t))&&!isGroupTicket(t)&&Number.isFinite(t.amount)&&t.amount>=0&&['UYU','USD'].includes(t.currency)&&(t.amount!==0||t.freeForAll===true));
+  const eligible=event.tickets.filter(t=>t.status==='available'&&t.public===true&&!restricted.test(ticketText(t))&&!isGroupTicket(t)&&!isMultiDatePack(t)&&Number.isFinite(t.amount)&&t.amount>=0&&['UYU','USD'].includes(t.currency)&&(t.amount!==0||t.freeForAll===true));
   // Never compare numbers in different currencies without an exchange rate.
   const currencies=new Set(eligible.map(t=>t.currency));
   if(currencies.size>1)return null;
@@ -30,15 +31,16 @@ export function minTicket(event) {
 export function isUpcoming(event,day=localDay()){if(event.endAt&&day===localDay()&&Date.parse(event.endAt)<=Date.now())return false;return (event.endDate||event.date)>=day}
 export function eventDay(event){return event.nightDate||event.date}
 export function matchPeriod(event,period,day=localDay(),custom=''){
-  const dates=[eventDay(event),event.date];
+  const dates=[eventDay(event),event.date,...(event.performanceDates||[])];
+  const within=(start,end)=>dates.some(d=>d>=start&&d<=end)||(event.dateRange===true&&event.date<=end&&(event.endDate||event.date)>=start);
   if(period==='all')return true;
-  if(period==='today')return dates.includes(day);
-  if(period==='date')return !!custom&&dates.includes(custom);
-  if(period==='week')return dates.some(d=>d>=day&&d<=addDays(day,6));
+  if(period==='today')return within(day,day);
+  if(period==='date')return !!custom&&within(custom,custom);
+  if(period==='week')return within(day,addDays(day,6));
   if(period==='weekend'){
     const dow=new Date(day+'T12:00:00Z').getUTCDay();
     const start=dow===0?addDays(day,-2):dow===6?addDays(day,-1):addDays(day,5-dow);
-    return dates.some(d=>d>=start&&d<=addDays(start,2));
+    return within(start,addDays(start,2));
   }
   return true;
 }
@@ -72,7 +74,7 @@ export function priceText(ticket){if(!ticket)return 'Consultar precio';if(ticket
 export function checkedLabel(date,day=localDay(),timestamp){if(timestamp){const age=Date.now()-new Date(timestamp).getTime();return age>=0&&age<90*60*1000?'Desde':'Último precio'}return date===day?'Desde':'Último precio'}
 export function isSafeUrl(raw,kind='ticket'){
   try{const u=new URL(raw);if(u.protocol!=='https:')return false;
-    const allowed=kind==='image'?['files.redtickets.uy','imagenes.passline.com','storage.googleapis.com','app.entraste.com']:['redtickets.uy','www.redtickets.uy','boleteria.redtickets.uy','www.passline.com','passline.com','app.entraste.com'];return allowed.includes(u.hostname)
+    const allowed=kind==='image'?['files.redtickets.uy','imagenes.passline.com','storage.googleapis.com','app.entraste.com']:['redtickets.uy','www.redtickets.uy','boleteria.redtickets.uy','www.passline.com','passline.com','app.entraste.com'];return allowed.includes(u.hostname)||(kind==='image'&&['www.passline.com','passline.com'].includes(u.hostname)&&u.pathname.startsWith('/imagenes/eventos/'))
   }catch{return false}
 }
 

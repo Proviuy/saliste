@@ -1,6 +1,6 @@
-import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState} from './catalog.mjs?v=6';
+import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState} from './catalog.mjs?v=7';
 const $=id=>document.getElementById(id);
-const APP_BUILD=6;
+const APP_BUILD=7;
 const timeoutSignal=ms=>{if(typeof AbortSignal.timeout==='function')return AbortSignal.timeout(ms);const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
 const icons={
  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
@@ -40,7 +40,7 @@ function priceMarkup(event){const ticket=minTicket(event);if(!ticket)return even
 function promoMarkup(e){const promos=groupPromos(e);return promos.length?'<span class="promo-badge">'+icon('tag')+' Promos grupales disponibles</span>':''}
 function card(e){
   const day=e.date,saved=favorites.has(e.id);
-  const dateLabel=prettyDay(e.date)+' · '+(e.time||'Horario a confirmar');
+  const dateLabel=(e.dateRange&&e.endDate&&e.endDate!==e.date?prettyDay(e.date)+' – '+prettyDay(e.endDate):prettyDay(e.date)+(e.performanceDates?.length>1?' + '+(e.performanceDates.length-1)+' fechas':''))+' · '+(e.time||'Horario a confirmar');
   return '<article class="event-card"><button type="button" class="poster" data-detail="'+esc(e.id)+'" aria-label="Ver flyer y detalles de '+esc(e.title)+'">'+posterMarkup(e)+'<span class="date-badge"><strong>'+Number(day.slice(-2))+'</strong><small>'+esc(monthAbbr(day))+'</small></span>'+promoMarkup(e)+'</button><button type="button" class="fav '+(saved?'saved':'')+'" data-fav="'+esc(e.id)+'" aria-pressed="'+saved+'" aria-label="'+(saved?'Quitar de favoritos':'Guardar en favoritos')+'">'+icon('heart')+'</button><div class="event-body"><div class="meta-row"><span>'+esc(e.category)+'</span>'+(e.age?'<span class="age">+'+esc(e.age)+'</span>':'')+'<span class="source">'+esc(e.source)+'</span></div><h3 class="event-title"><button type="button" data-detail="'+esc(e.id)+'" class="title-btn">'+esc(e.title)+'</button></h3><div class="event-meta">'+icon('calendar')+'<span>'+esc(dateLabel)+'</span></div><div class="event-meta">'+icon('map')+'<span class="location-text">'+esc(e.venue)+' · '+esc(e.area)+'</span></div><div class="price-block"><div>'+priceMarkup(e)+'</div><a class="ticket-link" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Entradas '+icon('arrow')+'</a></div></div></article>';
 }
 function render(){
@@ -68,7 +68,7 @@ function toggleFavorite(id){
 function renderDetail(id){
  const e=catalog.events.find(e=>e.id===id);if(!e)return;
  const ticket=minTicket(e),saved=favorites.has(id),img=safeImage(e),promos=groupPromos(e);
- const detailDate=fullDay(e.date);
+ const detailDate=e.dateRange&&e.endDate&&e.endDate!==e.date?fullDay(e.date)+' – '+fullDay(e.endDate):e.performanceDates?.length>1?e.performanceDates.map(prettyDay).join(' · '):fullDay(e.date);
  const priceNote=ticket?('Entrada individual pública: '+ticket.name+'. '+(ticket.condition?ticket.condition+'. ':'')+'Última revisión: '+(e.priceCheckedAt?new Date(e.priceCheckedAt).toLocaleString('es-UY',{timeZone:'America/Montevideo'}):e.checkedAt.split('-').reverse().join('/'))+'. Puede variar y no necesariamente incluye cargos.'):(eventSoldOut(e)?'Las entradas públicas verificadas figuran agotadas. Consultá la ticketera por si se liberan cupos.':'No pudimos confirmar un precio individual disponible. Consultá directamente en la ticketera.');
  $('eventDetail').innerHTML='<div class="detail-layout"><div class="detail-image">'+(img?'<img class="event-flyer" src="'+esc(img)+'" alt="Flyer oficial de '+esc(e.title)+'" referrerpolicy="no-referrer">':'<span>Flyer no disponible</span>')+'</div><div class="detail-info"><div class="meta-row"><span>'+esc(e.category)+'</span><span>'+esc(e.source)+'</span></div><h2 id="detailTitle">'+esc(e.title)+'</h2><div class="event-meta">'+icon('calendar')+'<span>'+esc(detailDate)+(e.time?' · '+esc(e.time)+' (hora de Uruguay)':'')+'</span></div><div class="event-meta">'+icon('map')+'<span>'+esc(e.venue)+' · '+esc(e.area)+'</span></div>'+(e.age?'<div class="event-meta"><span>Edad mínima indicada: +'+esc(e.age)+'</span></div>':'')+(e.notes?'<p class="fineprint">'+esc(e.notes)+'</p>':'')+'<div class="price-panel">'+priceMarkup(e)+'<p>'+esc(priceNote)+'</p></div>'+(promos.length?'<div class="promo-detail"><strong>'+icon('tag')+' Promociones grupales disponibles</strong><ul>'+promos.map(t=>'<li>'+esc(t.name)+'</li>').join('')+'</ul><small>Consultá las condiciones y el precio total en la ticketera.</small></div>':'')+'<div class="detail-actions"><a class="primary" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Comprar en '+esc(e.source)+' '+icon('arrow')+'</a><a class="secondary" href="'+esc(mapsUrl(e))+'" target="_blank" rel="noopener noreferrer">'+icon('map')+' Ubicación</a><button class="secondary" type="button" data-fav="'+esc(e.id)+'" aria-pressed="'+saved+'">'+icon('heart')+' '+(saved?'Guardado':'Guardar')+'</button><button class="secondary" type="button" data-share="'+esc(e.id)+'">'+icon('share')+' Compartir</button></div><p class="fineprint">Confirmá fecha, ubicación, edad mínima y disponibilidad en la plataforma oficial antes de comprar.</p></div></div>';
  bindImageFallback($('eventDetail'));
@@ -143,7 +143,7 @@ async function refreshCatalog(){
 refreshCatalog();
 setInterval(()=>{if(!document.hidden)refreshCatalog()},5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCatalog()});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=6',{updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=7',{updateViaCache:'none'}).catch(()=>{});
 let seenEvents=null;
 try{seenEvents=JSON.parse(localStorage.getItem('saliste-seen-events')||'null')}catch{}
 function storeSeen(){

@@ -1,5 +1,5 @@
-const CACHE='saliste-v6';
-const SHELL=['./','index.html','style.css?v=6','app.mjs?v=6','catalog.mjs?v=6','events.json','manifest.webmanifest','assets/icon-192.png','assets/icon-512.png','assets/icon-180.png'];
+const CACHE='saliste-v7';
+const SHELL=['./','index.html','style.css?v=7','app.mjs?v=7','catalog.mjs?v=7','events.json','manifest.webmanifest','assets/icon-192.png','assets/icon-512.png','assets/icon-180.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('saliste-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

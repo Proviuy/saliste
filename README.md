@@ -36,8 +36,9 @@ La app reúne información pública de estas tres plataformas:
 - [Passline](https://home.passline.com/)
 - [Entraste](https://app.entraste.com/)
 
-Está centrada en las localidades de **Punta del Este, Maldonado, La Barra, Manantiales, Balneario Buenos Aires y José Ignacio**.
+Está centrada en las localidades de **Punta del Este, Maldonado, La Barra, Manantiales, Balneario Buenos Aires, José Ignacio y Piriápolis**.
 
 El proyecto es independiente y sin fines de lucro. Saliste no está afiliada a estas plataformas ni vende entradas: al elegir un evento, te dirige a la página oficial de compra. Los flyers y sus derechos corresponden a sus respectivos titulares y se enlazan desde las fuentes originales.
 
 Hecho por **Provi**.
+

@@ -48,6 +48,90 @@
       "timeZone": "America/Montevideo"
     },
     {
+      "id": "redtickets-35160",
+      "title": "NAVIDAD - La Rinconada",
+      "area": "Piriápolis",
+      "venue": "La Rinconada",
+      "date": "2026-12-24",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/NAVIDAD--La-Rinconada/35160/",
+      "image": "https://files.redtickets.uy/imagenes/db11c18f-982a-4244-a007-34d1526edd66_Event_35160.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 1",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 600,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 Sector VIP (solo +25)",
+          "amount": 700,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2 Sector VIP (Solo +25)",
+          "amount": 900,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Preferencial General",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18
+    },
+    {
       "id": "navidat-2026",
       "title": "Navidat 2026",
       "area": "Maldonado",
@@ -149,6 +233,107 @@
       "timeZone": "America/Montevideo"
     },
     {
+      "id": "redtickets-35474",
+      "title": "After Navideño | Oceanía",
+      "area": "Punta del Este",
+      "venue": "Puerto de Punta del Este",
+      "date": "2026-12-25",
+      "time": "07:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/After-Navideno--Oceania/35474/",
+      "image": "https://files.redtickets.uy/imagenes/7837db62-64dd-4675-ad34-2ec0991e9540_Event_35474.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Primer Lote",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Segundo Lote",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Tercer Lote",
+          "amount": 70,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18
+    },
+    {
+      "id": "redtickets-34514",
+      "title": "OCEAN DAY CLUB",
+      "area": "Punta del Este",
+      "venue": "Barco Oceania Resto Pub",
+      "date": "2026-12-26",
+      "time": "16:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/OCEAN-DAY-CLUB/34514/",
+      "image": "https://files.redtickets.uy/imagenes/d8d35925-fec4-45dc-b02c-045c3f2c52c5_Event_34514.jpg",
+      "category": "Sunset",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Primera Tanda",
+          "amount": 80,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP Interior",
+          "amount": 208.34,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP Exterior",
+          "amount": 275,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
+    },
+    {
       "id": "mitic-2612",
       "title": "Mític 26/12",
       "area": "Punta del Este",
@@ -208,6 +393,117 @@
       ],
       "priceCheckedAt": "2026-12-24T00:59:47-03:00",
       "timeZone": "America/Montevideo"
+    },
+    {
+      "id": "redtickets-34760",
+      "title": "HANGO BY LOKA",
+      "area": "Punta del Este",
+      "venue": "Puerto Punta del Este",
+      "date": "2026-12-28",
+      "time": "16:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/HANGO-BY-LOKA/34760/",
+      "image": "https://files.redtickets.uy/imagenes/1a8c7538-8d5b-487e-8a5b-e081863af3da_Event_34760.jpg",
+      "category": "Sunset",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 2",
+          "amount": 27,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
+    },
+    {
+      "id": "redtickets-34789",
+      "title": "KEVINHO EN VIVO - PUNTA DEL ESTE",
+      "area": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este",
+      "date": "2026-12-28",
+      "time": "23:55",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/KEVINHO-EN-VIVO--PUNTA-DEL-ESTE/34789/",
+      "image": "https://files.redtickets.uy/imagenes/f213bf1d-29c7-470f-8bc9-5f3434318c46_Event_34789.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "General - Acceso",
+          "amount": 20,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "General - Acceso",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Acceso",
+          "amount": 80,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Acceso",
+          "amount": 100,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Ticket Parking",
+          "amount": 10,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "2x1 - Club El Pais",
+          "amount": 25,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 2,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
       "id": "blavicio-1st-chapter-at-open-park",
@@ -461,6 +757,122 @@
       "timeZone": "America/Montevideo"
     },
     {
+      "id": "redtickets-34409",
+      "title": "CUSTOM by Coco Club - PDE",
+      "area": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este",
+      "date": "2026-12-29",
+      "time": "23:55",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/CUSTOM-by-Coco-Club--PDE/34409/",
+      "image": "https://files.redtickets.uy/imagenes/e6bf8b1f-34af-48b6-8d01-4bd2695c4769_Event_34409.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "General - Tanda V",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "General - CHRISTMAS SALE 25% OFF",
+          "amount": 45,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Vip Standing III / +20",
+          "amount": 80,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Vip Standing +20 - CHRISTMAS SALE 25% OFF",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Backstage Open Bar / +22",
+          "amount": 150,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "General x2 - CHRISTMAS SALE",
+          "amount": 27.5,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 2,
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "General x3 - CHRISTMAS SALE",
+          "amount": 37,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 3,
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Ticket Parking",
+          "amount": 10,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "2x1 - Club El Pais",
+          "amount": 20,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 2,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
+    },
+    {
       "id": "entraste-palito-bombon",
       "title": "Palito Bombón",
       "area": "Punta del Este",
@@ -584,6 +996,188 @@
       ],
       "priceCheckedAt": "2026-12-24T00:59:47-03:00",
       "timeZone": "America/Montevideo"
+    },
+    {
+      "id": "redtickets-35165",
+      "title": "SUNSET - La Rinconada 30/12",
+      "area": "Piriápolis",
+      "venue": "La Rinconada",
+      "date": "2026-12-30",
+      "time": "19:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/SUNSET--La-Rinconada-3012/35165/",
+      "image": "https://files.redtickets.uy/imagenes/793797de-3b25-45b7-8e76-3f569ce00666_Event_35165.jpg",
+      "category": "Sunset",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 1",
+          "amount": 300,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Preferencial General",
+          "amount": 250,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18
+    },
+    {
+      "id": "redtickets-34109",
+      "title": "AÑO NUEVO EN EL MAR",
+      "area": "Punta del Este",
+      "venue": "Puerto de Punta del Este",
+      "date": "2026-12-31",
+      "time": "16:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/ANO-NUEVO-EN-EL-MAR/34109/",
+      "image": "https://files.redtickets.uy/imagenes/9581ac4f-c49f-41e0-a0ee-862d6af3340a_Event_34109.jpg",
+      "category": "Sunset",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Primer Lote: 31/12",
+          "amount": 80,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Segundo Lote: 31/12",
+          "amount": 100,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Tercer Lote: 31/12",
+          "amount": 150,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Primer Lote: 01/01",
+          "amount": 80,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Segundo Lote: 01/01",
+          "amount": 100,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Tercer Lote: 01/01",
+          "amount": 150,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Pack 2 fechas c/u ( primer lote )",
+          "amount": 70,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 2,
+          "groupPromo": false,
+          "multiDatePack": true,
+          "freeForAll": false
+        },
+        {
+          "name": "Pack 2 fechas c/u ( segundo lote )",
+          "amount": 90,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 2,
+          "groupPromo": false,
+          "multiDatePack": true,
+          "freeForAll": false
+        },
+        {
+          "name": "Pack 2 fechas c/u ( tercer lote )",
+          "amount": 140,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 2,
+          "groupPromo": false,
+          "multiDatePack": true,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18,
+      "dateRange": true,
+      "endDate": "2027-01-01",
+      "notes": "Dos fechas: 31 de diciembre y 1 de enero, de 16:00 a 20:00. La entrada individual corresponde a una fecha; hay packs para ambas jornadas."
     },
     {
       "id": "entraste-el-templo-nye-2027",
@@ -789,6 +1383,175 @@
       "timeZone": "America/Montevideo"
     },
     {
+      "id": "redtickets-35163",
+      "title": "AÑO NUEVO - La Rinconada",
+      "area": "Piriápolis",
+      "venue": "La Rinconada",
+      "date": "2026-12-31",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/ANO-NUEVO--La-Rinconada/35163/",
+      "image": "https://files.redtickets.uy/imagenes/25347308-e6c6-4170-b50b-955177a34ef1_Event_35163.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 1",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 800,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 1000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 4",
+          "amount": 1200,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 5",
+          "amount": 1400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 Sector VIP (solo +25)",
+          "amount": 900,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2 Sector VIP (Solo +25)",
+          "amount": 1400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3 Sector VIP (Solo +25)",
+          "amount": 1800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Preferencial General Lote 1",
+          "amount": 600,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Preferencial General Lote 2",
+          "amount": 900,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Preferencial General Lote 3",
+          "amount": 1200,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18
+    },
+    {
+      "id": "passline-after-hour-power-boat-edition-ano-nuevo-en-el-mar",
+      "title": "AFTER HOUR POWER BOAT EDITION - AÑO NUEVO EN EL MAR",
+      "area": "Punta del Este",
+      "venue": "Barco Oceanía · Puerto de Punta del Este",
+      "date": "2027-01-01",
+      "time": "06:00",
+      "timeZone": "America/Montevideo",
+      "source": "Passline",
+      "url": "https://www.passline.com/eventos/after-hour-power-boat-edition-ano-nuevo-en-el-mar",
+      "image": "https://www.passline.com/imagenes/eventos/after-hour-power-boat-edition-ano-nuevo-en-el-mar-585276-rec.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "General Early Bird",
+          "amount": 2440,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Ingreso general válido hasta las 07:30."
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18
+    },
+    {
       "id": "close-festa",
       "title": "CLOSE x FESTA - Open Park",
       "area": "Punta del Este",
@@ -824,6 +1587,112 @@
       "age": 15,
       "priceCheckedAt": "2026-12-24T01:06:26-03:00",
       "timeZone": "America/Montevideo"
+    },
+    {
+      "id": "redtickets-35634",
+      "title": "Fiesta Cachengue - La Rinconada",
+      "area": "Piriápolis",
+      "venue": "La Rinconada",
+      "date": "2027-01-01",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Fiesta-Cachengue--La-Rinconada/35634/",
+      "image": "https://files.redtickets.uy/imagenes/ed62e3d0-9bb8-4417-85f2-4fe0fe46c1eb_Event_35634.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 1",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 600,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 4",
+          "amount": 700,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 Sector VIP (solo +25)",
+          "amount": 700,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2 Sector VIP (Solo +25)",
+          "amount": 900,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3 Sector VIP (Solo +25)",
+          "amount": 1100,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Preferencial General",
+          "amount": 300,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18
     },
     {
       "id": "las-musas",
@@ -1131,6 +2000,173 @@
       ],
       "priceCheckedAt": "2026-12-24T00:59:47-03:00",
       "timeZone": "America/Montevideo"
+    },
+    {
+      "id": "redtickets-35639",
+      "title": "Primer Sábado Del Año - La Rinconada",
+      "area": "Piriápolis",
+      "venue": "La Rinconada",
+      "date": "2027-01-02",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Primer-Sabado-Del-Ano---La-Rinconada/35639/",
+      "image": "https://files.redtickets.uy/imagenes/debe8e91-f910-4e0c-9dde-b0f146437a66_Event_35639.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 1",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 600,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 4",
+          "amount": 1000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 Sector VIP (solo +25)",
+          "amount": 800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2 Sector VIP (Solo +25)",
+          "amount": 1100,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3 Sector VIP (Solo +25)",
+          "amount": 1400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 Preferencial General",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2 Preferencial General",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3 Preferencial General",
+          "amount": 600,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18
+    },
+    {
+      "id": "redtickets-35784",
+      "title": "Yacht Party",
+      "area": "Punta del Este",
+      "venue": "Puerto Punta del Este",
+      "date": "2027-01-03",
+      "time": "16:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Yacht-Party/35784/",
+      "image": "https://files.redtickets.uy/imagenes/5c07df5e-2f93-4460-9bae-4a03bc4fa21b_Event_0.jpg",
+      "category": "Sunset",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Pre Venta exclusive",
+          "amount": 22,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Primera Tanda",
+          "amount": 32,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
       "id": "entraste-arde-by-jw-2027",
@@ -1484,6 +2520,68 @@
       ],
       "age": 21,
       "timeZone": "America/Montevideo"
+    },
+    {
+      "id": "redtickets-35705",
+      "title": "Primer Fiesta PLUS 15 - La Rinconada",
+      "area": "Piriápolis",
+      "venue": "La Rinconada",
+      "date": "2027-01-05",
+      "time": "23:45",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Primer-Fiesta-PLUS-15---La-Rinconada/35705/",
+      "image": "https://files.redtickets.uy/imagenes/a5fe5357-cf06-4e04-94f0-28c643dbc752_Event_35705.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 1",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 600,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 4",
+          "amount": 1000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 15
     },
     {
       "id": "entraste-blavicio-5-de-enero",
@@ -1894,6 +2992,98 @@
       "timeZone": "America/Montevideo"
     },
     {
+      "id": "passline-sun-punta-del-este-2027",
+      "title": "SUN Punta Del Este 2027",
+      "area": "Punta del Este",
+      "venue": "Barco Oceanía · Puerto de Punta del Este",
+      "date": "2027-01-07",
+      "time": "17:00",
+      "timeZone": "America/Montevideo",
+      "source": "Passline",
+      "url": "https://www.passline.com/eventos/sun-punta-del-este-2027",
+      "image": "https://www.passline.com/imagenes/eventos/-826775-rec.jpg",
+      "category": "Sunset",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "EARLY BIRDS",
+          "amount": 2000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Acceso general al sunset del 7 de enero."
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18
+    },
+    {
+      "id": "redtickets-35747",
+      "title": "SUNSET - La Rinconada 7/01",
+      "area": "Piriápolis",
+      "venue": "La Rinconada",
+      "date": "2027-01-07",
+      "time": "19:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/SUNSET---La-Rinconada-701/35747/",
+      "image": "https://files.redtickets.uy/imagenes/9ef67e66-ee20-4766-85d4-d455b1a6a43d_Event_35747.jpg",
+      "category": "Sunset",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 1",
+          "amount": 300,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Preferencial",
+          "amount": 250,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18
+    },
+    {
       "id": "redtickets-35582",
       "title": "Adrian Berra - Concierto Íntimo",
       "area": "Manantiales",
@@ -2117,6 +3307,134 @@
         "La Barra"
       ],
       "notes": "Apto para todo público según RedTickets."
+    },
+    {
+      "id": "redtickets-35765",
+      "title": "La Penultima - La Rinconada 08/01",
+      "area": "Piriápolis",
+      "venue": "La Rinconada",
+      "date": "2027-01-08",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/La-Penultima---La-Rinconada-0801/35765/",
+      "image": "https://files.redtickets.uy/imagenes/fcc804b2-1d2a-4f9c-b7b7-7c81b8cdf3cc_Event_35765.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 1",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 600,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 4",
+          "amount": 1000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 Sector VIP (solo +25)",
+          "amount": 800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2 Sector VIP (Solo +25)",
+          "amount": 1100,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3 Sector VIP (Solo +25)",
+          "amount": 1400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 Preferencial General",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2 Preferencial General",
+          "amount": 500,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3 Preferencial General",
+          "amount": 600,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "age": 18
     },
     {
       "id": "entraste-key-presenta-chris-stassy",
@@ -3122,8 +4440,8 @@
       "discovered": 3,
       "priceChecked": 0,
       "lastSuccessAt": "2026-12-24T00:59:47-03:00",
-      "manualPriceCheckedAt": "2026-12-24T01:25:07-03:00",
-      "manualPriceChecked": 9
+      "manualPriceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "manualPriceChecked": 15
     },
     "Passline": {
       "attemptedAt": "2026-12-24T00:59:47-03:00",
@@ -3131,9 +4449,11 @@
       "checked": 5,
       "discovered": 0,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-24T00:59:47-03:00"
+      "lastSuccessAt": "2026-12-24T00:59:47-03:00",
+      "manualPriceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "manualPriceChecked": 2
     }
   },
-  "publishedAt": "2026-12-24T01:25:07-03:00",
+  "publishedAt": "2026-12-24T01:33:02-03:00",
   "timeZone": "America/Montevideo"
 }

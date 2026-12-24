@@ -44,3 +44,12 @@ test('la versión publicada coincide con los recursos que invalidan caché',()=>
   assert(read('./sw.js').includes('saliste-v'+build));
   assert(read('./.github/workflows/refresh-events.yml').includes('version.json'));
 });
+
+test('Piriápolis, fechas múltiples y promociones x2 no alteran el precio individual',()=>{
+ assert(AREAS.includes('Piriápolis'));
+ assert.equal(minTicket({tickets:[t('General x2',27.5,{currency:'USD'}),t('General',45,{currency:'USD'})]}).amount,45);
+ assert.equal(minTicket({tickets:[t('Pack 2 fechas c/u',70,{currency:'USD'}),t('Primer lote',80,{currency:'USD'})]}).amount,80);
+ assert.equal(groupPromos({tickets:[t('Pack 2 fechas',70)]}).length,0);
+ assert(matchPeriod({date:'2026-12-31',endDate:'2027-01-01',dateRange:true},'today','2027-01-01'));
+ assert(isSafeUrl('https://www.passline.com/imagenes/eventos/123-rec.jpg','image'));
+});

@@ -17,7 +17,7 @@ from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
 ZONE = ZoneInfo("America/Montevideo")
-AREAS = ["Balneario Buenos Aires", "José Ignacio", "Manantiales", "La Barra", "Punta del Este", "Maldonado"]
+AREAS = ["Balneario Buenos Aires", "José Ignacio", "Manantiales", "La Barra", "Punta del Este", "Piriápolis", "Maldonado"]
 SOURCES = {
     "Entraste": {"hosts": {"app.entraste.com"}, "root": "https://app.entraste.com/", "path": r"^/events/[^/]+/?$"},
     "RedTickets": {"hosts": {"redtickets.uy", "www.redtickets.uy", "boleteria.redtickets.uy"}, "root": "https://www.redtickets.uy/com.redtickets.wmain", "path": r"^/evento/[^/]+/\d+/?$"},
@@ -28,11 +28,11 @@ MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre n
 MONTHS += ["setiembre"]
 AGENT = "Saliste/1.0 (+https://github.com/Proviuy/saliste)"
 RESTRICTED = re.compile(r'\b(canje|puntos|santander|itau|cortesia|invitacion|codigo|cupon|socios?|clientes?|club el pais|la diaria|members?|millas|parking|estacionamiento|guardarropa|locker)\b', re.I)
-GROUP = re.compile(r'\b([2-9])\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+([2-9])\s+personas|\bmin(?:imo)?\.?\s*[:=]?\s*([2-9])', re.I)
+GROUP = re.compile(r'\b([2-9])\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+([2-9])\s+personas|\bmin(?:imo)?\.?\s*[:=]?\s*([2-9])|\b[x×]\s*([2-9])\b', re.I)
 MAX_LINKS = 100
 # RedTickets' public search UI separates the search text, city and category.
 # Category 0 means all categories, not just nightlife.
-RED_CITIES = ["Punta del Este", "Maldonado", "La Barra", "Manantiales", "Faro de José Ignacio", "Departamento de Maldonado", "Balneario Buenos Aires", "José Ignacio"]
+RED_CITIES = ["Punta del Este", "Maldonado", "La Barra", "Manantiales", "Faro de José Ignacio", "Departamento de Maldonado", "Balneario Buenos Aires", "José Ignacio", "Piriápolis"]
 
 def norm(s):
     return "".join(c for c in unicodedata.normalize("NFD", str(s or "").lower()) if not unicodedata.combining(c))
@@ -49,15 +49,16 @@ def parse_doc(text):
 
 def area_for(location):
     n = norm(location)
+    if "castillo de piria" in n:return "Piriápolis"
     # A department in an address does not prove the city; exclude other localities.
-    for other in ["punta ballena", "piriapolis", "san carlos", "solis", "pueblo eden", "el eden", "garzon", "montevideo", "canelones", "atlantida", "rocha", "la paloma", "carmelo", "paysandu", "salto", "sauce de portezuelo", "las flores", "santa monica", "el caracol", "sacromonte", "pan de azucar"]:
+    for other in ["punta ballena", "san carlos", "solis", "pueblo eden", "el eden", "garzon", "montevideo", "canelones", "atlantida", "rocha", "la paloma", "carmelo", "paysandu", "salto", "sauce de portezuelo", "las flores", "santa monica", "el caracol", "sacromonte", "pan de azucar"]:
         if re.search(r"\b"+other+r"\b", n):
             return None
     for area in AREAS[:-1]:
         if re.search(r"\b"+norm(area)+r"\b", n):
             return area
     # Confirmed venues also resolve abbreviated address labels.
-    for venue, area in [("open park","Punta del Este"),("soho","Punta del Este"),("huma rooftop","Punta del Este"),("narbona","Manantiales"),("lobos rugby","Maldonado"),("museo del mar","La Barra"),("casa trompo","Maldonado"),("casatrompo","Maldonado"),("agua verde","Maldonado"),("casa hamsa","Manantiales"),("atchugarry","Manantiales"),("roll and rock beach house","Punta del Este"),("roll & rock","Punta del Este"),("faro de jo","José Ignacio"),("centro de convenciones de punta","Punta del Este"),("lotus club","La Barra"),("oak club","La Barra"),("atlantico shopping","Maldonado"),("punta shopping","Punta del Este")]:
+    for venue, area in [("open park","Punta del Este"),("soho","Punta del Este"),("huma rooftop","Punta del Este"),("narbona","Manantiales"),("lobos rugby","Maldonado"),("museo del mar","La Barra"),("casa trompo","Maldonado"),("casatrompo","Maldonado"),("agua verde","Maldonado"),("casa hamsa","Manantiales"),("atchugarry","Manantiales"),("roll and rock beach house","Punta del Este"),("roll & rock","Punta del Este"),("faro de jo","José Ignacio"),("centro de convenciones de punta","Punta del Este"),("lotus club","La Barra"),("oak club","La Barra"),("atlantico shopping","Maldonado"),("punta shopping","Punta del Este"),("barco oceania","Punta del Este"),("la rinconada","Piriápolis"),("castillo de piria","Piriápolis"),("argentino hotel","Piriápolis")]:
         if venue in n:
             return area
     # A department name alone is not evidence of being in Maldonado city.
@@ -79,7 +80,7 @@ def canonical(url, source, base=None):
 def safe_image(url):
     try:
         p=urllib.parse.urlsplit(url)
-        return url if p.scheme=="https" and p.hostname in IMAGE_HOSTS else ""
+        return url if p.scheme=="https" and (p.hostname in IMAGE_HOSTS or p.hostname in {"www.passline.com","passline.com"} and p.path.startswith("/imagenes/eventos/")) else ""
     except (ValueError,TypeError): return ""
 
 def event_key(e):
@@ -110,9 +111,10 @@ def ticket(name, price, availability, description="", explicitly_free=False):
     amount,currency=price
     combined=norm(name+" "+description)
     group=GROUP.search(combined)
-    quantity=int(next((g for g in (group[1],group[3],group[4]) if g),2)) if group else 1
+    multi_date=bool(re.search(r"\b(?:pack|abono|combo)\b.*\b(?:fechas|noches|dias|jornadas)\b",combined))
+    quantity=int(next((g for g in (group[1],group[3],group[4],group[5]) if g),2)) if group else 1
     public=not RESTRICTED.search(combined) and (amount>0 or explicitly_free)
-    return {"name":name,"amount":amount,"currency":currency,"status":availability,"public":bool(public),"minQuantity":quantity,"groupPromo":bool(group and public),"freeForAll":amount==0 and explicitly_free and bool(public)}
+    return {"name":name,"amount":amount,"currency":currency,"status":availability,"public":bool(public),"minQuantity":quantity,"groupPromo":bool(group and public and not multi_date),"multiDatePack":multi_date,"freeForAll":amount==0 and explicitly_free and bool(public)}
 
 def json_events(doc):
     def walk(obj):
@@ -136,6 +138,15 @@ def dates_from_iso(s):
         if d.tzinfo is not None: d=d.astimezone(ZONE)
         return d.date().isoformat(), d.strftime("%H:%M") if "T" in s else ""
     except ValueError: return None
+
+def date_range(s):
+    m=re.fullmatch(r"\s*(\d{1,2}/\d{1,2}/\d{4})\s*[-–—]\s*(\d{1,2}/\d{1,2}/\d{4})\s*",s or "")
+    if not m:return None
+    try:
+        a,b=[dt.datetime.strptime(v,"%d/%m/%Y").date() for v in m.groups()]
+        if a<=b:return a.isoformat(),b.isoformat()
+    except ValueError:pass
+    return None
 
 def dates_from_text(s,today):
     n=norm(s)
@@ -226,6 +237,8 @@ def parse_red(doc,url,now,old,rendered=False):
     if not title or not location or not date_str: raise ValueError("Ficha RedTickets incompleta")
     if not area_for(location): return None
     start=dates_from_text(date_str,now.date())
+    span=date_range(date_str)
+    if not start and span:start=(span[0],"")
     # Multiple performances are visible even before the public date selector
     # is used. Keep the next actual date, not a guessed date or stale first show.
     date_options=[d for o in doc.xpath('//select[@id="comboDate"]/option') if (d:=dates_from_text(clean(o.text_content()),now.date()))]
@@ -253,8 +266,12 @@ def parse_red(doc,url,now,old,rendered=False):
             if t: tickets.append(t)
         if not tickets: tickets=None
     description=xtext(doc,'//*[@id="W0010MAINTABLE"]') or xtext(doc,'//meta[@property="og:description"]/@content')
-    e=make_event("RedTickets",url,title,location,location,*start,image,tickets,now,old,description)
+    e=make_event("RedTickets",url,title,location,location,*start,image,tickets,now,old,description,end_date=span[1] if span else (future_dates[-1] if len(future_dates)>1 else None))
+    if e and span:
+        e["dateRange"]=True
+        e["endDate"]=span[1]
     if e and len(future_dates)>1:
+        e["performanceDates"]=future_dates
         e["notes"]="Hay varias funciones disponibles; consultá las fechas, los horarios y los precios en la ticketera."
     return e
 
@@ -272,19 +289,27 @@ def parse_passline(doc,url,now,old):
         images=ld.get("image") or []
         image=images[0] if isinstance(images,list) and images else images if isinstance(images,str) else ""
     else:
-        h=doc.xpath('//h1[1]')
-        if not h: raise ValueError("Ficha Passline incompleta")
-        # Restrict to the event header (not related event cards or description).
-        header=h[0].getparent()
-        for _ in range(3):
-            text=clean(header.text_content())
-            if "Uruguay" in text and dates_from_text(text,now.date()): break
-            if header.getparent() is not None: header=header.getparent()
-        lines=[clean(t) for t in header.itertext() if clean(t)]
-        addresses=[t for t in lines if "uruguay" in norm(t) and area_for(t)]
-        if not addresses: return None
-        location=addresses[0]; venue=old.get("venue",location)
-        start=dates_from_text(clean(header.text_content()),now.date())
+        # The current public event page uses the address link beside the
+        # heading and a named date element, not a single combined header.
+        addr=doc.xpath('//a[i[contains(concat(" ",normalize-space(@class)," ")," icon-location ")]]')
+        date_text=xtext(doc,'//*[@id="li_fecha_inicio"]')
+        if addr and date_text:
+            location=clean(addr[0].text_content())
+            venue=xtext(addr[0],'.//strong[1]') or location
+            start=dates_from_text(date_text,now.date())
+        else:
+            h=doc.xpath('//h1[1]')
+            if not h: raise ValueError("Ficha Passline incompleta")
+            header=h[0].getparent()
+            for _ in range(3):
+                value=clean(header.text_content())
+                if "Uruguay" in value and dates_from_text(value,now.date()): break
+                if header.getparent() is not None: header=header.getparent()
+            lines=[clean(t) for t in header.itertext() if clean(t)]
+            addresses=[t for t in lines if "uruguay" in norm(t) and area_for(t)]
+            if not addresses: return None
+            location=addresses[0]; venue=old.get("venue",location)
+            start=dates_from_text(clean(header.text_content()),now.date())
         image=xtext(doc,'//meta[@property="og:image"]/@content')
     if not start or not area_for(location): return None
     rows=doc.xpath('//tr[td and (td//select or contains(translate(., "AGOTADO", "agotado"),"agotado"))]')
@@ -293,16 +318,23 @@ def parse_passline(doc,url,now,old):
         tickets=[]
         currency=None
         if ld and isinstance(ld.get("offers"),dict): currency=ld["offers"].get("priceCurrency")
+        # Only infer pesos for the official Uruguay storefront and a local event.
+        country=xtext(doc,'//a[contains(concat(" ",normalize-space(@class)," ")," cambiar ")]')
+        if not currency and norm(country)=="uruguay":currency="UYU"
         for row in rows:
             cells=row.xpath('./td')
             if len(cells)<2: continue
             name=clean(cells[0].text_content()); value=clean(cells[1].text_content())
-            avail=row.xpath('.//select[not(@disabled)]/option[not(@disabled) and number(@value)>0]')
+            opts=row.xpath('.//select[not(@disabled)]/option[not(@disabled)]')
+            avail=any(v.isdigit() and int(v)>0 for o in opts if (v:=o.get("value","").split("|")[0]))
             status="sold_out" if re.search(r'agotad|sold out',norm(row.text_content())) else "available" if avail else "unknown"
             # Passline sometimes uses an unqualified dollar sign. Don't infer its currency.
             t=ticket(name,explicit_price(value,default=currency if currency in {"USD","UYU"} else None),status,name)
             if t: tickets.append(t)
-    return make_event("Passline",url,title,location,venue,*start,image,tickets,now,old)
+    age=re.search(r"\(\+(\d{2})\)",title)
+    e=make_event("Passline",url,re.sub(r"\s*\(\+\d{2}\)\s*$","",title),location,venue,*start,image,tickets,now,old)
+    if e and age:e["age"]=int(age[1])
+    return e
 
 PARSERS={"Entraste":parse_entraste,"RedTickets":parse_red,"Passline":parse_passline}
 
@@ -385,7 +417,12 @@ def passline_listing(fetcher):
     home=SOURCES["Passline"]["root"]
     d=parse_doc(fetcher.get(home,"Passline"))
     direct=links(d,"Passline",home)
-    if direct: return direct
+    # If accessible on the same official site, collect the public events
+    # listing as well. Access-denied handling remains unchanged.
+    listing="https://home.passline.com/eventos.php"
+    if any(urllib.parse.urljoin(home,a)==listing for a in d.xpath('//a[@href]/@href')):
+        direct.extend(links(parse_doc(fetcher.get(listing,"Passline")),"Passline",listing))
+    if direct: return list(dict.fromkeys(direct))
     # The public country selector is a button, not a static hyperlink.
     # Use the official page normally, without login or anti-bot bypass.
     target=urllib.parse.urljoin(home,"home")
@@ -410,6 +447,24 @@ def passline_listing(fetcher):
 def red_city_url(city):
     return "https://www.redtickets.uy/busqueda?,,"+urllib.parse.quote(city,safe="")+",0"
 
+def red_city_links(fetcher,city):
+    root=red_city_url(city)
+    root_query=urllib.parse.unquote(urllib.parse.urlsplit(root).query)
+    queue=[root]; seen=set(); found=[]
+    while queue and len(seen)<12:
+        q=queue.pop(0)
+        if q in seen:continue
+        seen.add(q)
+        doc=parse_doc(fetcher.get(q,"RedTickets"))
+        found.extend(links(doc,"RedTickets",q))
+        for href in doc.xpath('//a[@href]/@href'):
+            p=urllib.parse.urlsplit(urllib.parse.urljoin(q,href))
+            query=urllib.parse.unquote(p.query)
+            if p.scheme=="https" and p.hostname in SOURCES["RedTickets"]["hosts"] and p.path=="/busqueda" and re.fullmatch(re.escape(root_query)+r",\d+",query):
+                page=urllib.parse.urlunsplit((p.scheme,p.netloc,p.path,p.query,""))
+                if page not in seen and page not in queue:queue.append(page)
+    return list(dict.fromkeys(found))
+
 def discover(fetcher,source):
     root=SOURCES[source]["root"]
     if source=="Passline": return passline_listing(fetcher)
@@ -420,8 +475,7 @@ def discover(fetcher,source):
     # The former text-search parameter missed concerts whose names did not
     # mention their city. Use the locality slot, leaving category unrestricted.
     for city in RED_CITIES:
-        q=red_city_url(city)
-        try: found.extend(links(parse_doc(fetcher.get(q,source)),source,q))
+        try: found.extend(red_city_links(fetcher,city))
         except AccessDenied: raise
         except Exception as e: print(f"RedTickets búsqueda {city}: {e}",file=sys.stderr)
     return list(dict.fromkeys(found))
