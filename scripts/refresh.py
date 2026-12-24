@@ -27,7 +27,8 @@ IMAGE_HOSTS = {"files.redtickets.uy", "imagenes.passline.com", "storage.googleap
 MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 MONTHS += ["setiembre"]
 AGENT = "Saliste/1.0 (+https://github.com/Proviuy/saliste)"
-SPECIAL = re.compile(r'\b(canje|puntos|santander|itau|cortesia|invitacion|codigo|cupon|socios|clientes|mesa|pack|combo|grupal|doble|duo|pareja|abono|multipass|backstage\s+mesa)\b|\b[2-9]\s*x\s*[1-9]|(?:para|ingreso de|incluye)\s+[2-9]\s+personas|\bmin(?:imo)?\.?\s*[:=]?\s*[2-9]', re.I)
+RESTRICTED = re.compile(r'\b(canje|puntos|santander|itau|cortesia|invitacion|codigo|cupon|socios?|clientes?|club el pais|parking|estacionamiento|guardarropa|locker)\b', re.I)
+GROUP = re.compile(r'\b([2-9])\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+([2-9])\s+personas|\bmin(?:imo)?\.?\s*[:=]?\s*([2-9])', re.I)
 MAX_LINKS = 100
 
 def norm(s):
@@ -102,9 +103,10 @@ def ticket(name, price, availability, description="", explicitly_free=False):
     if not price: return None
     amount,currency=price
     combined=norm(name+" "+description)
-    special=bool(SPECIAL.search(combined))
-    public=not special and (amount>0 or explicitly_free)
-    return {"name":name,"amount":amount,"currency":currency,"status":availability,"public":public,"minQuantity":1,"freeForAll":amount==0 and explicitly_free and public}
+    group=GROUP.search(combined)
+    quantity=int(next((g for g in (group[1],group[3],group[4]) if g),2)) if group else 1
+    public=not RESTRICTED.search(combined) and (amount>0 or explicitly_free)
+    return {"name":name,"amount":amount,"currency":currency,"status":availability,"public":bool(public),"minQuantity":quantity,"groupPromo":bool(group and public),"freeForAll":amount==0 and explicitly_free and bool(public)}
 
 def json_events(doc):
     def walk(obj):
@@ -150,7 +152,7 @@ def category(title, description=""):
         if re.search(pat,n): return c
     return "Fiesta" if re.search(r"fiesta|nye|navidad|bresh|blavicio|reggaeton|night|party|boliche",n) else "Otros"
 
-def make_event(source,url,title,location,venue,date,time_,image,tickets,now,old=None,description="",end_date=None):
+def make_event(source,url,title,location,venue,date,time_,image,tickets,now,old=None,description="",end_date=None,end_time=None):
     old=old or {}
     area=area_for(location)
     if not area or not title or not date: return None
@@ -159,7 +161,10 @@ def make_event(source,url,title,location,venue,date,time_,image,tickets,now,old=
     identity=event_key({"source":source,"url":url})
     if not identity: return None
     e={"id":old_id or source.lower()+"-"+identity[1],"title":clean(title),"area":old.get("area",area) if old.get("area")==area else area,"venue":old.get("venue") or clean(venue) or area,"date":date,"time":time_ or "", "source":source,"url":url,"image":safe_image(image) or safe_image(old.get("image","")),"category":old.get("category") or category(title,description),"checkedAt":old.get("checkedAt",now.date().isoformat()),"tickets":old.get("tickets") or []}
-    if end_date and end_date>=date: e["endDate"]=end_date
+    if end_date and end_date>=date:
+        e["endDate"]=end_date
+        if end_time: e["endAt"]=dt.datetime.fromisoformat(end_date+"T"+end_time).replace(tzinfo=ZONE).isoformat(timespec="seconds")
+    elif old.get("endAt") and old.get("date")==date: e["endAt"]=old["endAt"]
     if old.get("nearby") and old.get("area")==area: e["nearby"]=old["nearby"]
     if old.get("age"): e["age"]=old["age"]
     if old.get("nightDate") and old.get("date")==date: e["nightDate"]=old["nightDate"]
@@ -199,13 +204,15 @@ def parse_entraste(doc,url,now,old):
             status="sold_out" if re.search(r'agotad|sin stock|sold out',norm(badges)) else "available" if any(clean(b.text_content())=="+" for b in plus) else "unknown"
             t=ticket(name,price,status,desc,explicitly_free=bool(re.search(r'\bgratis\b|entrada libre|acceso libre',norm(xtext(row,'.//*[@data-testid="ticket-card-price"]')))))
             if t and name: tickets.append(t)
-    elif ld.get("offers",{}).get("availability","").endswith("SoldOut"):
+    elif isinstance(ld.get("offers"),dict) and ld["offers"].get("availability","").endswith("SoldOut"):
         tickets=[]
     images=ld.get("image") or []
     image=images[0] if isinstance(images,list) and images else images if isinstance(images,str) else ""
-    return make_event("Entraste",url,ld.get("name",""),location,venue,*start,image,tickets,now,old,ld.get("description",""),end[0] if end else None)
+    e=make_event("Entraste",url,ld.get("name",""),location,venue,*start,image,tickets,now,old,ld.get("description",""),end[0] if end else None,end[1] if end else None)
+    if e and isinstance(ld.get("offers"),dict) and ld["offers"].get("availability","").endswith("SoldOut"): e["availability"]="sold_out"
+    return e
 
-def parse_red(doc,url,now,old):
+def parse_red(doc,url,now,old,rendered=False):
     title=xtext(doc,'//meta[@property="og:title"]/@content')
     location=xtext(doc,'//*[contains(@id,"TXTADDRESS")]/text()')
     date_str=xtext(doc,'//*[contains(@id,"TXTDATELONG")]/text()')
@@ -214,9 +221,10 @@ def parse_red(doc,url,now,old):
     if not area_for(location): return None
     start=dates_from_text(date_str,now.date())
     if not start: return None
-    available=xtext(doc,'//input[contains(@id,"CTLSALEENABLED1")]/@value').lower()=="true"
+    sale=xtext(doc,'//input[contains(@id,"CTLSALEENABLED1")]/@value').lower()
+    available=sale=="true" or (rendered and sale!="false")
     # Only the single selected performance can be inferred unambiguously.
-    options=doc.xpath('//select[@id="comboTicket"]/option[not(@disabled) and @value!="0"]')
+    options=doc.xpath('//select[@id="comboTicket"]/option[@value and @value!="0" and @value!=""]')
     single=len(doc.xpath('//select[@id="comboDate"]/option'))==1 and len(doc.xpath('//select[@id="comboTime"]/option'))==1
     tickets=None
     if available and single and options:
@@ -224,11 +232,12 @@ def parse_red(doc,url,now,old):
         for o in options:
             text=clean(o.text_content()); price=explicit_price(text,default="UYU")
             if not price: continue
-            name=clean(re.sub(r'\(.*?\)$','',text))
-            status="sold_out" if re.search(r'agotad|sin stock|sold out',norm(text)) else "available"
+            name=clean(re.sub(r'\((?:US\$|USD|UYU|\$U|\$)\s*[\d.,]+\)', '',text,flags=re.I))
+            status="sold_out" if re.search(r'agotad|sin stock|sold out',norm(text)) else "upcoming" if re.search(r'proximamente|no disponible|a la venta desde|venta proxima|no habilitad',norm(text)) else "unknown" if o.get("disabled") is not None or o.get("aria-disabled")=="true" else "available"
             # A zero hidden in dropdown markup is not evidence of public free admission.
             t=ticket(name,price,status,text)
             if t: tickets.append(t)
+        if not tickets: tickets=None
     return make_event("RedTickets",url,title,location,location,*start,image,tickets,now,old)
 
 def parse_passline(doc,url,now,old):
@@ -282,6 +291,34 @@ class AccessDenied(Exception): pass
 class Fetcher:
     def __init__(self):
         self.robots={}; self.blocked=set()
+    def render_red(self,url):
+        if "RedTickets" in self.blocked: raise AccessDenied("Fuente detenida")
+        from playwright.sync_api import sync_playwright
+        if not getattr(self,"red_page",None):
+            self.red_pw=sync_playwright().start()
+            self.red_browser=self.red_pw.chromium.launch(headless=True)
+            self.red_page=self.red_browser.new_page(user_agent=AGENT)
+        page=self.red_page
+        response=page.goto(url,wait_until="domcontentloaded",timeout=20000)
+        if response and response.status in (401,403,429,503):
+            self.blocked.add("RedTickets"); raise AccessDenied(f"HTTP {response.status}")
+        if urllib.parse.urlsplit(page.url).hostname not in SOURCES["RedTickets"]["hosts"]: raise AccessDenied("Redirección fuera de fuente")
+        if re.search(r"security verification|just a moment|captcha",page.title()+" "+page.locator("body").inner_text()[:1200],re.I):
+            self.blocked.add("RedTickets"); raise AccessDenied("Verificación de seguridad")
+        # Wait until the public selector populates. If one date and time are shown,
+        # its options are the published tiers. Never select tickets or submit forms.
+        try:
+            page.locator('#comboTicket option[value]:not([value="0"]):not([value=""])').first.wait_for(state="attached",timeout=10000)
+        except Exception:
+            pass
+        if not page.locator('#comboTicket').count() or not page.locator('#comboTicket').is_visible():
+            # Some event pages open the selector with a public "Comprar" button.
+            # Do not click it: no order actions are needed for price collection.
+            return None
+        return parse_doc(page.content())
+    def close(self):
+        if getattr(self,"red_browser",None): self.red_browser.close()
+        if getattr(self,"red_pw",None): self.red_pw.stop()
     def get(self,url,source,robot=False):
         p=urllib.parse.urlsplit(url)
         if p.scheme!="https" or p.hostname not in SOURCES[source]["hosts"]: raise ValueError("URL fuera de la fuente")
@@ -371,11 +408,18 @@ def merge(data, source, updates, now):
         if v=="removed": events.pop(key,None)
         elif isinstance(v,dict): events[key]=v
     today=now.date().isoformat()
-    data["events"]=sorted([e for e in events.values() if (e.get("endDate") or e["date"])>=today],key=lambda e:(e["date"],e["time"],e["id"]))
+    def still_open(e):
+        if (e.get("endDate") or e["date"])<today: return False
+        if e.get("endAt"):
+            try: return dt.datetime.fromisoformat(e["endAt"])>now
+            except ValueError: pass
+        return True
+    data["events"]=sorted([e for e in events.values() if still_open(e)],key=lambda e:(e["date"],e["time"],e["id"]))
 
 def refresh(data,fetcher,now):
     data["updateMode"]="hourly"
     data["lastAttemptAt"]=now.isoformat(timespec="seconds")
+    data["publishedAt"]=data["lastAttemptAt"]
     status=data.setdefault("sources",{})
     successful=0
     for source in SOURCES:
@@ -401,6 +445,11 @@ def refresh(data,fetcher,now):
             try:
                 doc=parse_doc(fetcher.get(u,source))
                 e=PARSERS[source](doc,u,now,existing.get(key))
+                if source=="RedTickets" and (e is None or isinstance(e,dict) and e.get("priceCheckedAt")!=data["lastAttemptAt"]):
+                    rendered=fetcher.render_red(u)
+                    if rendered is not None:
+                        fresh=parse_red(rendered,u,now,existing.get(key),rendered=True)
+                        if fresh is not None: e=fresh
                 report["checked"]+=1
                 if e=="removed" or isinstance(e,dict): updates[key]=e
                 if isinstance(e,dict) and e.get("priceCheckedAt")==data["lastAttemptAt"]: report["priceChecked"]+=1
@@ -410,7 +459,7 @@ def refresh(data,fetcher,now):
                 print(f"{source}: {u}: {exc}",file=sys.stderr); errors+=1
         if report["checked"]:
             report["lastSuccessAt"]=data["lastAttemptAt"]; successful+=1
-        report["status"]="ok" if discovery and not errors and report["checked"] else "partial" if report["checked"] else "unavailable"
+        report["status"]="ok" if discovery and not errors and report["checked"] and report["priceChecked"] else "partial" if report["checked"] else "unavailable"
         status[source]=report
         merge(data,source,updates,now)
         print(source, report)
@@ -424,7 +473,9 @@ def main():
     a=arg.parse_args()
     data=json.loads(a.catalog.read_text())
     initial_count=len(data["events"])
-    result=refresh(data,Fetcher(),dt.datetime.now(ZONE))
+    fetcher=Fetcher()
+    try: result=refresh(data,fetcher,dt.datetime.now(ZONE))
+    finally: fetcher.close()
     print(f"{initial_count} eventos anteriores; {len(result['events'])} vigentes")
     if not a.dry_run:
         temp=a.catalog.with_suffix(".tmp")

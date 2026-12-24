@@ -4,17 +4,17 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    paths:
-      - '.github/workflows/refresh-events.yml'
-      - 'scripts/refresh.py'
-      - 'scripts/test_refresh.py'
+    branches: [main]
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: saliste-catalog
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.event_name != 'push'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -25,14 +25,14 @@ jobs:
       - name: Instalar herramientas de lectura pública
         run: |
           python -m pip install lxml==6.1.1 playwright==1.51.0
-          python -m playwright install --with-deps chromium || echo "Chromium no disponible; Passline puede quedar pendiente"
+          python -m playwright install --with-deps chromium || echo "Chromium no disponible; algunas fuentes pueden quedar pendientes"
       - name: Probar reglas de extracción
         run: python -m unittest discover -s scripts -p 'test_refresh.py' -v
       - name: Actualizar catálogo
         run: python scripts/refresh.py
       - name: Validar catálogo
         run: node --test catalog.test.mjs
-      - name: Publicar JSON
+      - name: Guardar JSON
         run: |
           git config user.name 'saliste[bot]'
           git config user.email 'saliste[bot]@users.noreply.github.com'
@@ -44,3 +44,31 @@ jobs:
           git commit -m "Actualizar cartelera"
           git pull --rebase origin main
           git push origin HEAD:main
+  deploy:
+    needs: refresh
+    if: always() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Preparar sitio estático
+        run: |
+          mkdir -p _site
+          cp index.html app.mjs catalog.mjs style.css events.json sw.js manifest.webmanifest .nojekyll _site/
+          cp -r assets _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publicar página
+        uses: actions/deploy-pages@v4
+        id: deployment

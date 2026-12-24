@@ -225,9 +225,10 @@
           "amount": 37,
           "currency": "USD",
           "status": "available",
-          "public": false,
-          "minQuantity": 1,
-          "freeForAll": false
+          "public": true,
+          "minQuantity": 3,
+          "freeForAll": false,
+          "groupPromo": true
         },
         {
           "name": "GENERAL TANDA 5",
@@ -306,9 +307,10 @@
           "amount": 30,
           "currency": "USD",
           "status": "sold_out",
-          "public": false,
-          "minQuantity": 1,
-          "freeForAll": false
+          "public": true,
+          "minQuantity": 3,
+          "freeForAll": false,
+          "groupPromo": true
         }
       ],
       "endDate": "2026-12-29",
@@ -516,9 +518,10 @@
           "amount": 45,
           "currency": "USD",
           "status": "available",
-          "public": false,
-          "minQuantity": 1,
-          "freeForAll": false
+          "public": true,
+          "minQuantity": 2,
+          "freeForAll": false,
+          "groupPromo": true
         },
         {
           "name": "Preventa 3",
@@ -791,11 +794,29 @@
       "image": "https://files.redtickets.uy/imagenes/32d7ef07-4c69-40db-b4ee-854327e51b1d_Event_35476.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-24",
-      "tickets": [],
+      "tickets": [
+        {
+          "name": "General - Lote 3",
+          "amount": 32,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "VIP - Lote 3",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
       "nearby": [
         "La Barra"
       ],
-      "age": 15
+      "age": 15,
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
       "id": "las-musas",
@@ -809,7 +830,17 @@
       "image": "https://files.redtickets.uy/imagenes/79f1d5a0-25cf-44af-ae54-13a47bcb93b4_Event_35739.jpg",
       "category": "Bienestar",
       "checkedAt": "2026-12-24",
-      "tickets": []
+      "tickets": [
+        {
+          "name": "Entrada",
+          "amount": 32,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
       "id": "music-on-pde-2027",
@@ -1001,9 +1032,10 @@
           "amount": 49,
           "currency": "USD",
           "status": "available",
-          "public": false,
-          "minQuantity": 1,
-          "freeForAll": false
+          "public": true,
+          "minQuantity": 2,
+          "freeForAll": false,
+          "groupPromo": true
         },
         {
           "name": "PREVENTA 4 H+25 M+23",
@@ -1114,7 +1146,33 @@
       "source": "RedTickets",
       "url": "https://redtickets.uy/evento/404-SUMMER-EDITION/35509/",
       "checkedAt": "2026-12-24",
-      "tickets": null
+      "tickets": [
+        {
+          "name": "Preventa 1",
+          "amount": 300,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 2",
+          "amount": 350,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 3",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
       "id": "miss-monique-pde-2027",
@@ -1492,7 +1550,57 @@
       "image": "https://files.redtickets.uy/imagenes/730891af-81a0-484f-8670-0501485b7d1a_Event_35079.jpg",
       "category": "Concierto",
       "checkedAt": "2026-12-24",
-      "tickets": []
+      "tickets": [
+        {
+          "name": "Campo General - Early Bird",
+          "amount": 40,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Campo VIP - Early Bird",
+          "amount": 70,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Campo General - Tanda 1",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Campo VIP - Tanda 1",
+          "amount": 80,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "2x1 - Club El Pais",
+          "amount": 25,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 2
+        },
+        {
+          "name": "Ticket Parking",
+          "amount": 10,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
       "id": "cafe-misterio-2027",
@@ -1663,9 +1771,10 @@
           "amount": 30,
           "currency": "USD",
           "status": "available",
-          "public": false,
-          "minQuantity": 1,
-          "freeForAll": false
+          "public": true,
+          "minQuantity": 2,
+          "freeForAll": false,
+          "groupPromo": true
         },
         {
           "name": "Vip Lote 1 +23",
@@ -1681,18 +1790,20 @@
           "amount": 200,
           "currency": "USD",
           "status": "available",
-          "public": false,
-          "minQuantity": 1,
-          "freeForAll": false
+          "public": true,
+          "minQuantity": 2,
+          "freeForAll": false,
+          "groupPromo": true
         },
         {
           "name": "Mesa VIP Lateral – Ubicación Preferencial",
           "amount": 150,
           "currency": "USD",
           "status": "available",
-          "public": false,
-          "minQuantity": 1,
-          "freeForAll": false
+          "public": true,
+          "minQuantity": 2,
+          "freeForAll": false,
+          "groupPromo": true
         },
         {
           "name": "CANJE SANTANDER GENERAL",
@@ -1895,7 +2006,17 @@
       "image": "https://files.redtickets.uy/imagenes/f64eef6e-8958-4647-b93b-53f223530d61_Event_29282.jpg",
       "category": "Teatro",
       "checkedAt": "2026-12-24",
-      "tickets": []
+      "tickets": [
+        {
+          "name": "General",
+          "amount": 1450,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
       "id": "entraste-key-presenta-argy",
@@ -2444,11 +2565,13 @@
     },
     "RedTickets": {
       "attemptedAt": "2026-12-24T00:59:47-03:00",
-      "status": "ok",
+      "status": "partial",
       "checked": 8,
       "discovered": 3,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-24T00:59:47-03:00"
+      "lastSuccessAt": "2026-12-24T00:59:47-03:00",
+      "manualPriceCheckedAt": "2026-12-24T01:06:26-03:00",
+      "manualPriceChecked": 5
     },
     "Passline": {
       "attemptedAt": "2026-12-24T00:59:47-03:00",
@@ -2458,5 +2581,6 @@
       "priceChecked": 0,
       "lastSuccessAt": "2026-12-24T00:59:47-03:00"
     }
-  }
+  },
+  "publishedAt": "2026-12-24T01:06:26-03:00"
 }

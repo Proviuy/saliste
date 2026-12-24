@@ -7,19 +7,27 @@ export function localDay(date=new Date()) {
 }
 export function addDays(day,n){const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 export function normalize(s=''){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+const restricted=/\b(canje|puntos|santander|itau|invitacion|codigo|cupon|socios?|clientes?|club el pais|cortesia|parking|estacionamiento|guardarropa|locker|consumicion extra|after party add.on)\b/;
+const groupPattern=/\b[2-9]\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+[2-9]\s+personas/;
+const ticketText=t=>normalize([t.name,t.condition,t.description].filter(Boolean).join(' '));
+export function isGroupTicket(t){return t.groupPromo===true||(t.minQuantity??1)>1||groupPattern.test(ticketText(t))}
+export function groupPromos(e){
+  return (e.tickets||[]).filter(t=>t.status==='available'&&isGroupTicket(t)&&!restricted.test(ticketText(t)));
+}
+export function eventSoldOut(e){
+  if(e.availability==='sold_out')return true;
+  const publicTickets=(e.tickets||[]).filter(t=>!restricted.test(ticketText(t))&&(t.public===true||isGroupTicket(t)));
+  return publicTickets.length>0&&publicTickets.every(t=>t.status==='sold_out');
+}
 export function minTicket(event) {
   if(!Array.isArray(event.tickets))return null;
-  const eligible=event.tickets.filter(t=>{
-    const text=normalize([t.name,t.condition,t.description].filter(Boolean).join(' '));
-    const special=/(\bcanje\b|\bpuntos\b|santander|itau|\bcortesia\b|\binvitacion\b|\bcodigo\b|\bcupon\b|\bclientes?\b|\bexclusiv[oa]s? para socios\b|\bmesa\b|\bpack\b|\bcombo\b|\bgrupal\b|\bdoble\b|\bpareja\b|\bduo\b|\bpara [2-9] personas\b|[2345]\s*x\s*[1234])/.test(text);
-    return t.status==='available'&&t.public===true&&!special&&Number.isFinite(t.amount)&&t.amount>=0&&['UYU','USD'].includes(t.currency)&&(t.minQuantity??1)===1&&(t.amount!==0||t.freeForAll===true);
-  });
+  const eligible=event.tickets.filter(t=>t.status==='available'&&t.public===true&&!restricted.test(ticketText(t))&&!isGroupTicket(t)&&Number.isFinite(t.amount)&&t.amount>=0&&['UYU','USD'].includes(t.currency)&&(t.amount!==0||t.freeForAll===true));
   // Never compare numbers in different currencies without an exchange rate.
   const currencies=new Set(eligible.map(t=>t.currency));
   if(currencies.size>1)return null;
   return eligible.sort((a,b)=>a.amount-b.amount)[0]||null;
 }
-export function isUpcoming(event,day=localDay()){return (event.endDate||event.date)>=day}
+export function isUpcoming(event,day=localDay()){if(event.endAt&&day===localDay()&&Date.parse(event.endAt)<=Date.now())return false;return (event.endDate||event.date)>=day}
 export function eventDay(event){return event.nightDate||event.date}
 export function matchPeriod(event,period,day=localDay(),custom=''){
   const dates=[eventDay(event),event.date];

@@ -13,7 +13,7 @@ class TestRefresh(unittest.TestCase):
         doc=parse_doc('<html><script type="application/ld+json">'+json.dumps(ld)+'</script>'+card('General','UYU 1200.00')+card('Puntos Santander','UYU 0.00 GRATIS',True,'Canje')+card('Preventa','UYU 500.00',False,'Agotado')+card('Combo para 2 personas','UYU 700.00')+'</html>')
         result=parse_entraste(doc,url,NOW,{})
         self.assertEqual(result["area"],"Punta del Este"); self.assertEqual(result["nightDate"],"2027-01-01")
-        valid=[t["amount"] for t in result["tickets"] if t["public"] and t["status"]=="available"]
+        valid=[t["amount"] for t in result["tickets"] if t["public"] and t["status"]=="available" and t["minQuantity"]==1]
         self.assertEqual(valid,[1200])
     def test_unknown_currency_and_free(self):
         self.assertIsNone(explicit_price("$8.400.-"))
@@ -28,6 +28,13 @@ class TestRefresh(unittest.TestCase):
         doc=parse_doc('''<html><meta property="og:title" content="Fiesta"><meta property="og:image" content="https://files.redtickets.uy/x.jpg"><span id="W0010TXTADDRESS">Open Park, Punta del Este</span><span id="W0010TXTDATELONG">Viernes 1 de Enero - 23:59 hs</span><input id="W0010CTLSALEENABLED1" value="true"><select id="comboDate"><option>1 de Enero</option></select><select id="comboTime"><option>23:59</option></select><select id="comboTicket"><option value="0">Elegir</option><option value="22">General (US$ 32)</option><option value="23">VIP (US$ 50)</option></select></html>''')
         e=parse_red(doc,"https://redtickets.uy/evento/Fiesta/123/",NOW,{})
         self.assertEqual(e["date"],"2027-01-01"); self.assertEqual(e["tickets"][0]["amount"],32)
+    def test_red_future_soldout_group_and_parking(self):
+        doc=parse_doc('<html><meta property="og:title" content="Festival"><span id="W0010TXTADDRESS">Punta del Este</span><span id="W0010TXTDATELONG">6 de Enero - 21 hs</span><select id="comboDate"><option>6 de Enero</option></select><select id="comboTime"><option>21:00</option></select><select id="comboTicket"><option value="1">Preventa (US$ 40) Agotado</option><option value="2">General (US$ 50)</option><option value="3">VIP (US$ 30) Próximamente</option><option value="4">Ticket Parking (US$ 10)</option><option value="5">3x2 General (US$ 20)</option><option value="6">2x1 Club El Pais (US$ 25)</option></select></html>')
+        e=parse_red(doc,"https://redtickets.uy/evento/Festival/123/",NOW,{},rendered=True)
+        available=[t["amount"] for t in e["tickets"] if t["public"] and t["status"]=="available" and t["minQuantity"]==1]
+        self.assertEqual(available,[50])
+        self.assertTrue(e["tickets"][4]["groupPromo"])
+        self.assertFalse(e["tickets"][5]["groupPromo"])
     def test_merge_preserves_failed_source_and_id(self):
         old={"source":"Entraste","url":"https://app.entraste.com/events/demo","id":"old","date":"2027-01-02","time":"00:00","tickets":[{"amount":1000}]}
         data={"events":[old]}

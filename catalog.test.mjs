@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {minTicket,localDay,getEvents,matchPeriod,AREAS,isSafeUrl} from './catalog.mjs';
+import {minTicket,localDay,getEvents,matchPeriod,AREAS,isSafeUrl,groupPromos,eventSoldOut} from './catalog.mjs';
 const t=(name,amount,options={})=>({name,amount,currency:'UYU',status:'available',public:true,minQuantity:1,...options});
 test('ignora agotadas, puntos, códigos, packs y canjes',()=>{const e={tickets:[t('Primera tanda',20,{status:'sold_out'}),t('Canje Santander',0),t('Cortesía',0),t('Promo 2x1',10,{minQuantity:2}),t('Entrada con código',15),t('Entrada general',900),t('VIP',1200)]};assert.equal(minTicket(e).amount,900)});
 test('cero no significa gratis salvo validación pública explícita',()=>{assert.equal(minTicket({tickets:[t('Sin verificar',0)]}),null);assert.equal(minTicket({tickets:[t('Acceso libre',0,{freeForAll:true})]}).amount,0)});
@@ -9,3 +9,5 @@ test('no compara importes de monedas distintas sin cotización',()=>{assert.equa
 test('fecha local Uruguay se calcula independientemente del dispositivo',()=>{assert.equal(localDay(new Date('2026-12-25T01:00:00Z')),'2026-12-24')});
 test('fiesta que cruza medianoche aparece ambos días',()=>{const e={date:'2027-01-01',nightDate:'2026-12-31'};assert.equal(matchPeriod(e,'today','2026-12-31'),true);assert.equal(matchPeriod(e,'today','2027-01-01'),true)});
 test('catálogo válido y URLs oficiales',()=>{const data=JSON.parse(readFileSync(new URL('./events.json',import.meta.url),'utf8'));assert.equal(data.schemaVersion,1);assert(Array.isArray(data.events));assert.equal(new Set(data.events.map(e=>e.id)).size,data.events.length);for(const e of data.events){assert(AREAS.includes(e.area));assert(isSafeUrl(e.url));assert(!e.image||isSafeUrl(e.image,'image'));assert(e.checkedAt);assert.match(e.date,/^\d{4}-\d{2}-\d{2}$/);assert(e.tickets==null||Array.isArray(e.tickets));}});
+test('promos públicas sobre el flyer, sin canjes, parking, promociones agotadas ni futuras',()=>{const e={tickets:[t('3x2 General',200,{minQuantity:3}),t('2x1 agotado',100,{status:'sold_out'}),t('2x1 Club El Pais',80),t('Pack Santander',0),t('3x2 futura',90,{status:'upcoming'}),t('Ticket Parking',10),t('General',400)]};assert.equal(groupPromos(e).length,1);assert.equal(minTicket(e).amount,400)});
+test('agotado solo si todas las entradas públicas están agotadas',()=>{assert(eventSoldOut({tickets:[t('General',100,{status:'sold_out'})]}));assert(!eventSoldOut({tickets:[t('General',100,{status:'sold_out'}),t('VIP',200,{status:'available'})]}));assert(!eventSoldOut({tickets:[]}))});
