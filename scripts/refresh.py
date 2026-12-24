@@ -125,8 +125,9 @@ def dates_from_iso(s):
     if not isinstance(s,str): return None
     try:
         d=dt.datetime.fromisoformat(s.replace("Z","+00:00"))
-        # Entraste's public displayed time matches the published ISO wall clock.
-        # Retain the wall clock and use a nightDate for after-midnight nightlife.
+        # Timestamp offsets describe an instant, not Uruguay's wall-clock time.
+        # A date-only value or a timestamp without an offset is already local.
+        if d.tzinfo is not None: d=d.astimezone(ZONE)
         return d.date().isoformat(), d.strftime("%H:%M") if "T" in s else ""
     except ValueError: return None
 
@@ -160,15 +161,14 @@ def make_event(source,url,title,location,venue,date,time_,image,tickets,now,old=
     old_id=old.get("id")
     identity=event_key({"source":source,"url":url})
     if not identity: return None
-    e={"id":old_id or source.lower()+"-"+identity[1],"title":clean(title),"area":old.get("area",area) if old.get("area")==area else area,"venue":old.get("venue") or clean(venue) or area,"date":date,"time":time_ or "", "source":source,"url":url,"image":safe_image(image) or safe_image(old.get("image","")),"category":old.get("category") or category(title,description),"checkedAt":old.get("checkedAt",now.date().isoformat()),"tickets":old.get("tickets") or []}
+    e={"id":old_id or source.lower()+"-"+identity[1],"title":clean(title),"area":old.get("area",area) if old.get("area")==area else area,"venue":old.get("venue") or clean(venue) or area,"date":date,"time":time_ or "", "timeZone":"America/Montevideo", "source":source,"url":url,"image":safe_image(image) or safe_image(old.get("image","")),"category":old.get("category") or category(title,description),"checkedAt":old.get("checkedAt",now.date().isoformat()),"tickets":old.get("tickets") or []}
     if end_date and end_date>=date:
         e["endDate"]=end_date
         if end_time: e["endAt"]=dt.datetime.fromisoformat(end_date+"T"+end_time).replace(tzinfo=ZONE).isoformat(timespec="seconds")
     elif old.get("endAt") and old.get("date")==date: e["endAt"]=old["endAt"]
     if old.get("nearby") and old.get("area")==area: e["nearby"]=old["nearby"]
     if old.get("age"): e["age"]=old["age"]
-    if old.get("nightDate") and old.get("date")==date: e["nightDate"]=old["nightDate"]
-    elif time_ and "00:00"<=time_<"06:00" and e["category"] in {"Fiesta","Electrónica"}:
+    if time_ and "00:00"<=time_<"06:00" and e["category"] in {"Fiesta","Electrónica"}:
         e["nightDate"]=(dt.date.fromisoformat(date)-dt.timedelta(days=1)).isoformat()
     if tickets is not None:
         e["tickets"]=tickets
@@ -416,7 +416,31 @@ def merge(data, source, updates, now):
         return True
     data["events"]=sorted([e for e in events.values() if still_open(e)],key=lambda e:(e["date"],e["time"],e["id"]))
 
+def migrate_local_times(data):
+    """Migrate legacy Entraste ISO (UTC wall clock) records once, including cached records."""
+    for e in data["events"]:
+        if e.get("timeZone")=="America/Montevideo": continue
+        if e.get("source")=="Entraste" and e.get("time"):
+            original_date=e["date"]
+            start=dates_from_iso(original_date+"T"+e["time"]+":00Z")
+            if start:
+                e["date"],e["time"]=start
+                e.pop("nightDate",None)
+                if "00:00"<=e["time"]<"06:00" and e.get("category") in {"Fiesta","Electrónica"}:
+                    e["nightDate"]=(dt.date.fromisoformat(e["date"])-dt.timedelta(days=1)).isoformat()
+                if e.get("endAt"):
+                    end=dt.datetime.fromisoformat(e["endAt"]).replace(tzinfo=dt.timezone.utc).astimezone(ZONE)
+                    e["endAt"]=end.isoformat(timespec="seconds")
+                    e["endDate"]=end.date().isoformat()
+                elif e.get("endDate")==original_date:
+                    e["endDate"]=e["date"]
+        e["timeZone"]="America/Montevideo"
+    data["timeZone"]="America/Montevideo"
+    data["events"].sort(key=lambda e:(e["date"],e.get("time",""),e["id"]))
+    return data
+
 def refresh(data,fetcher,now):
+    migrate_local_times(data)
     data["updateMode"]="hourly"
     data["lastAttemptAt"]=now.isoformat(timespec="seconds")
     data["publishedAt"]=data["lastAttemptAt"]

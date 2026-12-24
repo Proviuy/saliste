@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {minTicket,localDay,getEvents,matchPeriod,AREAS,isSafeUrl,groupPromos,eventSoldOut} from './catalog.mjs';
+import {minTicket,localDay,getEvents,matchPeriod,AREAS,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState} from './catalog.mjs';
 const t=(name,amount,options={})=>({name,amount,currency:'UYU',status:'available',public:true,minQuantity:1,...options});
 test('ignora agotadas, puntos, códigos, packs y canjes',()=>{const e={tickets:[t('Primera tanda',20,{status:'sold_out'}),t('Canje Santander',0),t('Cortesía',0),t('Promo 2x1',10,{minQuantity:2}),t('Entrada con código',15),t('Entrada general',900),t('VIP',1200)]};assert.equal(minTicket(e).amount,900)});
 test('cero no significa gratis salvo validación pública explícita',()=>{assert.equal(minTicket({tickets:[t('Sin verificar',0)]}),null);assert.equal(minTicket({tickets:[t('Acceso libre',0,{freeForAll:true})]}).amount,0)});
@@ -11,3 +11,36 @@ test('fiesta que cruza medianoche aparece ambos días',()=>{const e={date:'2027-
 test('catálogo válido y URLs oficiales',()=>{const data=JSON.parse(readFileSync(new URL('./events.json',import.meta.url),'utf8'));assert.equal(data.schemaVersion,1);assert(Array.isArray(data.events));assert.equal(new Set(data.events.map(e=>e.id)).size,data.events.length);for(const e of data.events){assert(AREAS.includes(e.area));assert(isSafeUrl(e.url));assert(!e.image||isSafeUrl(e.image,'image'));assert(e.checkedAt);assert.match(e.date,/^\d{4}-\d{2}-\d{2}$/);assert(e.tickets==null||Array.isArray(e.tickets));}});
 test('promos públicas sobre el flyer, sin canjes, parking, promociones agotadas ni futuras',()=>{const e={tickets:[t('3x2 General',200,{minQuantity:3}),t('2x1 agotado',100,{status:'sold_out'}),t('2x1 Club El Pais',80),t('Pack Santander',0),t('3x2 futura',90,{status:'upcoming'}),t('Ticket Parking',10),t('General',400)]};assert.equal(groupPromos(e).length,1);assert.equal(minTicket(e).amount,400)});
 test('agotado solo si todas las entradas públicas están agotadas',()=>{assert(eventSoldOut({tickets:[t('General',100,{status:'sold_out'})]}));assert(!eventSoldOut({tickets:[t('General',100,{status:'sold_out'}),t('VIP',200,{status:'available'})]}));assert(!eventSoldOut({tickets:[]}))});
+
+test('normaliza cache anterior de Entraste sin doble conversión ni modificar RedTickets',()=>{
+ const old={events:[{id:'a',source:'Entraste',date:'2027-01-02',time:'02:59',nightDate:'2027-01-01',category:'Fiesta'},{id:'b',source:'RedTickets',date:'2027-01-02',time:'23:59'}]};
+ const normalized=normalizeCatalogTimes(old);
+ assert.equal(normalized.events[0].date,'2027-01-01');
+ assert.equal(normalized.events[0].time,'23:59');
+ assert.equal(normalized.events[0].nightDate,undefined);
+ assert.equal(normalized.events[1].time,'23:59');
+ assert.deepEqual(normalizeCatalogTimes(normalized),normalized);
+});
+test('avisos al abrir: no avisa primera vez ni por cambios de precio, conserva nuevos hasta descartar',()=>{
+ const events=[{id:'a'},{id:'b'}];
+ const initial=newEventState(null,events,'2026-12-24T01:00:00-03:00');
+ assert.deepEqual(initial.pending,[]);
+ const updated=newEventState(initial,[{id:'a',price:20},{id:'b'},{id:'c'}],'2026-12-24T02:00:00-03:00');
+ assert.deepEqual(updated.pending,['c']);
+ assert.deepEqual(newEventState(updated,[{id:'a'},{id:'b'},{id:'c'}],'2026-12-24T03:00:00-03:00').pending,['c']);
+ const dismissed={...updated,pending:[]};
+ assert.deepEqual(newEventState(dismissed,[{id:'a'},{id:'c'}],'2026-12-24T03:00:00-03:00').pending,[]);
+ assert.deepEqual(newEventState(dismissed,events,'2026-12-24T00:00:00-03:00'),dismissed);
+});
+test('la versión publicada coincide con los recursos que invalidan caché',()=>{
+  const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+  const build=JSON.parse(read('./version.json')).build;
+  assert(Number.isInteger(build));
+  assert(read('./index.html').includes('app.mjs?v='+build));
+  assert(read('./index.html').includes('style.css?v='+build));
+  assert(read('./app.mjs').includes('APP_BUILD='+build+';'));
+  assert(read('./app.mjs').includes('catalog.mjs?v='+build));
+  assert(read('./app.mjs').includes('sw.js?v='+build));
+  assert(read('./sw.js').includes('saliste-v'+build));
+  assert(read('./.github/workflows/refresh-events.yml').includes('version.json'));
+});

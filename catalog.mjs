@@ -47,6 +47,7 @@ export function getEvents(events,state,day=localDay()){
   return events.filter(event=>{
     if(!isUpcoming(event,day))return false;
     if(state.onlyFavorites&&!state.favorites.has(event.id))return false;
+    if(state.newOnly&&!state.newIds?.has(event.id))return false;
     if(state.area!=='all'&&event.area!==state.area&&!event.nearby?.includes(state.area))return false;
     if(state.category!=='all'&&state.category!==event.category)return false;
     if(state.source!=='all'&&state.source!==event.source)return false;
@@ -64,7 +65,7 @@ export function getEvents(events,state,day=localDay()){
       const av=x?.currency===c?x.amount:Infinity,bv=y?.currency===c?y.amount:Infinity;
       if(av!==bv)return av-bv;
     }
-    return (eventDay(a)+a.time).localeCompare(eventDay(b)+b.time)||a.title.localeCompare(b.title,'es');
+    return (a.date+a.time).localeCompare(b.date+b.time)||a.title.localeCompare(b.title,'es');
   });
 }
 export function priceText(ticket){if(!ticket)return 'Consultar precio';if(ticket.amount===0)return 'Gratis';return (ticket.currency==='USD'?'US$ ':'$ ')+new Intl.NumberFormat('es-UY',{maximumFractionDigits:2}).format(ticket.amount)}
@@ -73,4 +74,41 @@ export function isSafeUrl(raw,kind='ticket'){
   try{const u=new URL(raw);if(u.protocol!=='https:')return false;
     const allowed=kind==='image'?['files.redtickets.uy','imagenes.passline.com','storage.googleapis.com','app.entraste.com']:['redtickets.uy','www.redtickets.uy','boleteria.redtickets.uy','www.passline.com','passline.com','app.entraste.com'];return allowed.includes(u.hostname)
   }catch{return false}
+}
+
+// Cached v4 catalogs used Entraste UTC wall-clock values. Normalize without
+// changing IDs; newer catalogs carry an explicit local time zone per event.
+export function normalizeCatalogTimes(data) {
+  const events=data.events.map(e=>{
+    if(e.timeZone===TZ)return e;
+    const local={...e,timeZone:TZ};
+    if(e.source==='Entraste'&&/^\d{2}:\d{2}$/.test(e.time||'')){
+      const instant=new Date(e.date+'T'+e.time+':00Z');
+      if(!Number.isNaN(instant.getTime())){
+        local.date=localDay(instant);
+        local.time=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(instant);
+        delete local.nightDate;
+        if(local.time<'06:00'&&['Fiesta','Electrónica'].includes(e.category))local.nightDate=addDays(local.date,-1);
+        if(e.endAt){
+          const end=new Date(e.endAt.slice(0,19)+'Z');
+          if(!Number.isNaN(end.getTime())){local.endAt=end.toISOString();local.endDate=localDay(end)}
+        }else if(e.endDate===e.date)local.endDate=local.date;
+      }
+    }
+    return local;
+  });
+  return {...data,timeZone:TZ,events};
+}
+// A first visit establishes a baseline. Only unfamiliar event IDs from a
+// newer catalog produce an alert, not ticket/price changes or time corrections.
+export function newEventState(previous,events,stamp){
+  const ids=events.map(e=>e.id);
+  const currentIds=new Set(ids);
+  const prior=previous&&Array.isArray(previous.known)&&Array.isArray(previous.pending)?previous:null;
+  if(!prior)return {known:ids,pending:[],stamp};
+  if(prior.stamp&&stamp<prior.stamp)return prior;
+  const known=new Set(prior.known);
+  const pending=new Set(prior.pending.filter(id=>currentIds.has(id)));
+  for(const id of ids)if(!known.has(id)){known.add(id);pending.add(id)}
+  return {known:[...known],pending:[...pending],stamp};
 }

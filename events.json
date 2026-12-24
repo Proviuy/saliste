@@ -8,8 +8,8 @@
       "title": "NAVIDAD EN SOHO",
       "area": "Punta del Este",
       "venue": "Soho · Puerto",
-      "date": "2026-12-25",
-      "time": "02:59",
+      "date": "2026-12-24",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/navidad-en-soho",
       "image": "https://storage.googleapis.com/entraste-media/1797272191_b5b46514050c2ff7.webp",
@@ -44,8 +44,8 @@
           "freeForAll": false
         }
       ],
-      "nightDate": "2026-12-24",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "navidat-2026",
@@ -53,7 +53,7 @@
       "area": "Maldonado",
       "venue": "Lobos Rugby Club",
       "date": "2026-12-25",
-      "time": "04:00",
+      "time": "01:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/navidat-2026",
       "image": "https://storage.googleapis.com/entraste-media/1793124826_8f3f0929b8b46b72.webp",
@@ -144,16 +144,17 @@
       ],
       "endDate": "2026-12-25",
       "age": 18,
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
       "nightDate": "2026-12-24",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "mitic-2612",
       "title": "Mític 26/12",
       "area": "Punta del Este",
       "venue": "Soho · Puerto",
-      "date": "2026-12-27",
-      "time": "02:59",
+      "date": "2026-12-26",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/mitic-2612",
       "image": "https://storage.googleapis.com/entraste-media/1797387234_f4783721b6df14d7.webp",
@@ -179,16 +180,16 @@
           "freeForAll": false
         }
       ],
-      "nightDate": "2026-12-26",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-roots",
       "title": "ROOTS",
       "area": "Punta del Este",
       "venue": "Punta del Este",
-      "date": "2026-12-28",
-      "time": "02:59",
+      "date": "2026-12-27",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/roots",
       "image": "https://storage.googleapis.com/entraste-media/1794320108_26e0bcdc0bca69b4.webp",
@@ -205,15 +206,16 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "blavicio-1st-chapter-at-open-park",
       "title": "BLAVICIO 1ST CHAPTER - AT OPEN PARK",
       "area": "Punta del Este",
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "date": "2026-12-29",
-      "time": "02:59",
+      "date": "2026-12-28",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1789581406_a06c9a40431445d6.webp",
@@ -313,21 +315,21 @@
           "groupPromo": true
         }
       ],
-      "endDate": "2026-12-29",
+      "endDate": "2026-12-28",
       "nearby": [
         "La Barra"
       ],
       "age": 18,
-      "nightDate": "2026-12-28",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-gispy-life-2812",
       "title": "Gispy Life 28.12",
       "area": "Punta del Este",
       "venue": "Punta del Este",
-      "date": "2026-12-29",
-      "time": "02:59",
+      "date": "2026-12-28",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/gispy-life-2812",
       "image": "https://storage.googleapis.com/entraste-media/1797858179_ba6c322fef894b01.webp",
@@ -353,15 +355,16 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "solomun-pde-2026",
       "title": "Solomun PDE 2026",
       "area": "Punta del Este",
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "date": "2026-12-30",
-      "time": "01:00",
+      "date": "2026-12-29",
+      "time": "22:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/solomun-pde-2026",
       "image": "https://storage.googleapis.com/entraste-media/1791828447_8535f02ad7e54e2a.webp",
@@ -450,20 +453,20 @@
           "freeForAll": false
         }
       ],
-      "endDate": "2026-12-30",
+      "endDate": "2026-12-29",
       "nearby": [
         "La Barra"
       ],
-      "nightDate": "2026-12-29",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-palito-bombon",
       "title": "Palito Bombón",
       "area": "Punta del Este",
       "venue": "104",
-      "date": "2026-12-30",
-      "time": "02:59",
+      "date": "2026-12-29",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/palito-bombon",
       "image": "https://storage.googleapis.com/entraste-media/1791986372_a0b070ef1c6d96b9.webp",
@@ -498,7 +501,8 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "corona-sunset",
@@ -506,7 +510,7 @@
       "area": "Punta del Este",
       "venue": "Ruta 104, km 3,5",
       "date": "2026-12-30",
-      "time": "21:00",
+      "time": "18:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/corona-sunset",
       "image": "https://storage.googleapis.com/entraste-media/1791815979_b91bb3dcdbcf83a0.webp",
@@ -578,15 +582,16 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-el-templo-nye-2027",
       "title": "El Templo - NYE 2027",
       "area": "Punta del Este",
       "venue": "El Bosque",
-      "date": "2027-01-01",
-      "time": "02:59",
+      "date": "2026-12-31",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/el-templo-nye-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790701530_34bdb77faf84d4e3.webp",
@@ -603,16 +608,16 @@
           "freeForAll": false
         }
       ],
-      "nightDate": "2026-12-31",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-fantasy-nye-2027",
       "title": "FANTASY NYE - 2027",
       "area": "Punta del Este",
       "venue": "Open Park",
-      "date": "2027-01-01",
-      "time": "02:59",
+      "date": "2026-12-31",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/fantasy-nye-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790265568_48d3306fbbec606a.webp",
@@ -674,16 +679,16 @@
           "freeForAll": false
         }
       ],
-      "nightDate": "2026-12-31",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-sensation-new-years-eve",
       "title": "SENSATION - NEW YEARS EVE",
       "area": "Punta del Este",
       "venue": "104",
-      "date": "2027-01-01",
-      "time": "02:59",
+      "date": "2026-12-31",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/sensation-new-years-eve",
       "image": "https://storage.googleapis.com/entraste-media/1789780756_757bce0717518f8c.webp",
@@ -736,15 +741,16 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "nye-en-soho",
       "title": "NYE EN SOHO",
       "area": "Punta del Este",
       "venue": "Soho · Puerto",
-      "date": "2027-01-01",
-      "time": "02:59",
+      "date": "2026-12-31",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/nye-en-soho",
       "image": "https://storage.googleapis.com/entraste-media/1797007646_1f80cd4540b235ac.webp",
@@ -779,8 +785,8 @@
           "freeForAll": false
         }
       ],
-      "nightDate": "2026-12-31",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "close-festa",
@@ -816,7 +822,8 @@
         "La Barra"
       ],
       "age": 15,
-      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "las-musas",
@@ -840,15 +847,16 @@
           "minQuantity": 1
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "music-on-pde-2027",
       "title": "Music On PDE 2027",
       "area": "Punta del Este",
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "date": "2027-01-03",
-      "time": "02:00",
+      "date": "2027-01-02",
+      "time": "23:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/music-on-pde-2027",
       "image": "https://storage.googleapis.com/entraste-media/1794491835_800ffcb1e4ecc098.webp",
@@ -964,20 +972,20 @@
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-03",
+      "endDate": "2027-01-02",
       "nearby": [
         "La Barra"
       ],
-      "nightDate": "2027-01-02",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-lovers",
       "title": "Lovers",
       "area": "Punta del Este",
       "venue": "104",
-      "date": "2027-01-03",
-      "time": "02:59",
+      "date": "2027-01-02",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/lovers",
       "image": "https://storage.googleapis.com/entraste-media/1791825909_303762ffbbe80aea.webp",
@@ -1012,15 +1020,16 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
       "title": "Volve mi Negra PDE 02.01",
       "area": "Punta del Este",
       "venue": "El Bosque",
-      "date": "2027-01-03",
-      "time": "02:59",
+      "date": "2027-01-02",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/volve-mi-negra-pde-0201",
       "image": "https://storage.googleapis.com/entraste-media/1791118838_50b7320532bc8258.webp",
@@ -1065,15 +1074,16 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-arde-by-jw-2027",
       "title": "Arde By JW 2027",
       "area": "Punta del Este",
       "venue": "Open Park",
-      "date": "2027-01-04",
-      "time": "02:59",
+      "date": "2027-01-03",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/arde-by-jw-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790775319_98ff978895b252a9.webp",
@@ -1108,7 +1118,8 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -1132,55 +1143,16 @@
           "minQuantity": 1
         }
       ],
-      "age": 21
-    },
-    {
-      "id": "404-summer",
-      "title": "404 Summer Edition",
-      "date": "2027-01-04",
-      "time": "23:55",
-      "area": "Punta del Este",
-      "venue": "Club Puerto · Rambla Artigas 652",
-      "category": "Fiesta",
-      "image": "https://files.redtickets.uy/imagenes/8effc397-8f96-4e87-b2de-ccb183415a9e_Event_35509.jpg",
-      "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/404-SUMMER-EDITION/35509/",
-      "checkedAt": "2026-12-24",
-      "tickets": [
-        {
-          "name": "Preventa 1",
-          "amount": 300,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1
-        },
-        {
-          "name": "Preventa 2",
-          "amount": 350,
-          "currency": "UYU",
-          "status": "upcoming",
-          "public": true,
-          "minQuantity": 1
-        },
-        {
-          "name": "Preventa 3",
-          "amount": 400,
-          "currency": "UYU",
-          "status": "upcoming",
-          "public": true,
-          "minQuantity": 1
-        }
-      ],
-      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
+      "age": 21,
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "miss-monique-pde-2027",
       "title": "Miss Monique PDE 2027",
       "area": "Punta del Este",
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "date": "2027-01-05",
-      "time": "02:00",
+      "date": "2027-01-04",
+      "time": "23:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/miss-monique-pde-2027",
       "image": "https://storage.googleapis.com/entraste-media/1791308412_229dc1613d879d16.webp",
@@ -1323,20 +1295,61 @@
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-05",
+      "endDate": "2027-01-04",
       "nearby": [
         "La Barra"
       ],
-      "nightDate": "2027-01-04",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
+    },
+    {
+      "id": "404-summer",
+      "title": "404 Summer Edition",
+      "date": "2027-01-04",
+      "time": "23:55",
+      "area": "Punta del Este",
+      "venue": "Club Puerto · Rambla Artigas 652",
+      "category": "Fiesta",
+      "image": "https://files.redtickets.uy/imagenes/8effc397-8f96-4e87-b2de-ccb183415a9e_Event_35509.jpg",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/404-SUMMER-EDITION/35509/",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Preventa 1",
+          "amount": 300,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 2",
+          "amount": 350,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1
+        },
+        {
+          "name": "Preventa 3",
+          "amount": 400,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-pixel",
       "title": "Pixel",
       "area": "Punta del Este",
       "venue": "104",
-      "date": "2027-01-05",
-      "time": "02:59",
+      "date": "2027-01-04",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/pixel",
       "image": "https://storage.googleapis.com/entraste-media/1795543393_b29da94fdb907bc1.webp",
@@ -1389,7 +1402,8 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "sunset-en-el-mar-by-oceania",
@@ -1413,15 +1427,16 @@
           "minQuantity": 1
         }
       ],
-      "age": 21
+      "age": 21,
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-blavicio-5-de-enero",
       "title": "BLAVICIO AT OPEN PARK 05.01",
       "area": "Punta del Este",
       "venue": "Punta del Este",
-      "date": "2027-01-06",
-      "time": "02:59",
+      "date": "2027-01-05",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/blavicio-5-de-enero",
       "image": "https://storage.googleapis.com/entraste-media/1788821295_85175fa6e664dbb6.webp",
@@ -1510,9 +1525,9 @@
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-06",
-      "nightDate": "2027-01-05",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "endDate": "2027-01-05",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "bob-moses",
@@ -1536,7 +1551,52 @@
           "minQuantity": 1
         }
       ],
-      "age": 21
+      "age": 21,
+      "timeZone": "America/Montevideo"
+    },
+    {
+      "id": "cafe-misterio-2027",
+      "title": "Cafe Misterio 2027",
+      "area": "Manantiales",
+      "venue": "Narbona · Camino de la Vid",
+      "date": "2027-01-06",
+      "time": "21:00",
+      "source": "Entraste",
+      "url": "https://app.entraste.com/events/cafe-misterio-2027",
+      "image": "https://storage.googleapis.com/entraste-media/1795541831_dbc52458cc011d9b.webp",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Lote 2",
+          "amount": 100,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 + Consumo 50 USD",
+          "amount": 130,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "freeForAll": false
+        },
+        {
+          "name": "Canje Itau - Acceso General",
+          "amount": 0,
+          "currency": "USD",
+          "status": "available",
+          "public": false,
+          "minQuantity": 1,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "festival-bum-bum",
@@ -1600,59 +1660,16 @@
           "minQuantity": 1
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
-    },
-    {
-      "id": "cafe-misterio-2027",
-      "title": "Cafe Misterio 2027",
-      "area": "Manantiales",
-      "venue": "Narbona · Camino de la Vid",
-      "date": "2027-01-07",
-      "time": "00:00",
-      "source": "Entraste",
-      "url": "https://app.entraste.com/events/cafe-misterio-2027",
-      "image": "https://storage.googleapis.com/entraste-media/1795541831_dbc52458cc011d9b.webp",
-      "category": "Fiesta",
-      "checkedAt": "2026-12-24",
-      "tickets": [
-        {
-          "name": "Lote 2",
-          "amount": 100,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "freeForAll": false
-        },
-        {
-          "name": "Lote 1 + Consumo 50 USD",
-          "amount": 130,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "freeForAll": false
-        },
-        {
-          "name": "Canje Itau - Acceso General",
-          "amount": 0,
-          "currency": "USD",
-          "status": "available",
-          "public": false,
-          "minQuantity": 1,
-          "freeForAll": false
-        }
-      ],
-      "nightDate": "2027-01-06",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "spaces-is-a-dream-2027",
       "title": "Space is a Dream 2027",
       "area": "Punta del Este",
       "venue": "Agua Verde",
-      "date": "2027-01-07",
-      "time": "01:00",
+      "date": "2027-01-06",
+      "time": "22:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/spaces-is-a-dream-2027",
       "image": "https://storage.googleapis.com/entraste-media/1794577655_13649bc0da9f6f42.webp",
@@ -1741,16 +1758,16 @@
           "freeForAll": false
         }
       ],
-      "nightDate": "2027-01-06",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "bresh-pde",
       "title": "BRESH OPEN PARK - 6 DE ENERO",
       "area": "Punta del Este",
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
-      "date": "2027-01-07",
-      "time": "02:59",
+      "date": "2027-01-06",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/bresh-pde",
       "image": "https://storage.googleapis.com/entraste-media/1793045263_b2bae08d47015c33.webp",
@@ -1818,8 +1835,8 @@
       "nearby": [
         "La Barra"
       ],
-      "nightDate": "2027-01-06",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "801-my-tribe-closing-you-are-my-tribe",
@@ -1867,15 +1884,16 @@
           "minQuantity": 1
         }
       ],
-      "age": 21
+      "age": 21,
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-key-presenta-chris-stassy",
       "title": "Key Presenta CHRIS STASSY",
       "area": "Punta del Este",
       "venue": "Open Park",
-      "date": "2027-01-10",
-      "time": "02:00",
+      "date": "2027-01-09",
+      "time": "23:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/key-presenta-chris-stassy",
       "image": "https://storage.googleapis.com/entraste-media/1790019498_a5879e0afb7d7899.webp",
@@ -1991,8 +2009,9 @@
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-10",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "endDate": "2027-01-09",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "casi-presente",
@@ -2016,15 +2035,16 @@
           "minQuantity": 1
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-key-presenta-argy",
       "title": "Key Presenta Argy",
       "area": "Punta del Este",
       "venue": "Open Park",
-      "date": "2027-01-16",
-      "time": "02:00",
+      "date": "2027-01-15",
+      "time": "23:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/key-presenta-argy",
       "image": "https://storage.googleapis.com/entraste-media/1790691261_c64d77a9d0cb7fd3.webp",
@@ -2131,16 +2151,17 @@
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-16",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "endDate": "2027-01-15",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-blavicio-3rd-chapter-at-open-park",
       "title": "BLAVICIO 3rd CHAPTER - AT OPEN PARK",
       "area": "Punta del Este",
       "venue": "Punta del Este",
-      "date": "2027-01-17",
-      "time": "02:59",
+      "date": "2027-01-16",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/blavicio-3rd-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1793639213_430b67f6635f3125.webp",
@@ -2220,9 +2241,9 @@
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-17",
-      "nightDate": "2027-01-16",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "endDate": "2027-01-16",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "la-tm-pde-en-oak",
@@ -2238,15 +2259,16 @@
       "checkedAt": "2026-12-24",
       "tickets": null,
       "age": 30,
-      "notes": "La página de Passline figura en Argentina y muestra $80.000 sin moneda inequívoca; consultá la moneda y el precio en la ticketera."
+      "notes": "La página de Passline figura en Argentina y muestra $80.000 sin moneda inequívoca; consultá la moneda y el precio en la ticketera.",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-blavicio-4st-chapter-at-open-park",
       "title": "BLAVICIO 4ST CHAPTER - AT OPEN PARK",
       "area": "Punta del Este",
       "venue": "Punta del Este",
-      "date": "2027-01-24",
-      "time": "02:59",
+      "date": "2027-01-23",
+      "time": "23:59",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/blavicio-4st-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1798035862_347b0a7383a57a2f.webp",
@@ -2290,16 +2312,16 @@
           "freeForAll": false
         }
       ],
-      "nightDate": "2027-01-23",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-key-mood-wmassano-more",
       "title": "Key Mood w/Massano & more",
       "area": "Punta del Este",
       "venue": "Open Park",
-      "date": "2027-01-31",
-      "time": "02:00",
+      "date": "2027-01-30",
+      "time": "23:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/key-mood-wmassano-more",
       "image": "https://storage.googleapis.com/entraste-media/1793643251_c9478f477464efbc.webp",
@@ -2433,16 +2455,17 @@
           "freeForAll": false
         }
       ],
-      "endDate": "2027-01-31",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "endDate": "2027-01-30",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     },
     {
       "id": "entraste-key-presenta-the-martinez-brothers-seth-troxler",
       "title": "Key Presenta The Martínez Brothers & Seth Troxler PDE",
       "area": "Punta del Este",
       "venue": "Open Park",
-      "date": "2027-02-07",
-      "time": "02:00",
+      "date": "2027-02-06",
+      "time": "23:00",
       "source": "Entraste",
       "url": "https://app.entraste.com/events/key-presenta-the-martinez-brothers-seth-troxler",
       "image": "https://storage.googleapis.com/entraste-media/1796821095_ab05aa8df89a7c21.webp",
@@ -2549,8 +2572,9 @@
           "freeForAll": false
         }
       ],
-      "endDate": "2027-02-07",
-      "priceCheckedAt": "2026-12-24T00:59:47-03:00"
+      "endDate": "2027-02-06",
+      "priceCheckedAt": "2026-12-24T00:59:47-03:00",
+      "timeZone": "America/Montevideo"
     }
   ],
   "lastAttemptAt": "2026-12-24T00:59:47-03:00",
@@ -2582,5 +2606,6 @@
       "lastSuccessAt": "2026-12-24T00:59:47-03:00"
     }
   },
-  "publishedAt": "2026-12-24T01:06:26-03:00"
+  "publishedAt": "2026-12-24T01:06:26-03:00",
+  "timeZone": "America/Montevideo"
 }

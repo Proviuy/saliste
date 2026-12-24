@@ -9,8 +9,8 @@
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=4">
-<script type="module" src="app.mjs?v=4"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script type="module" src="app.mjs?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#main">Ir a eventos</a>
@@ -25,6 +25,12 @@
   </div>
 </header>
 <main id="main" class="main">
+  <section id="newEventsNotice" class="new-events-notice" aria-label="Nuevos eventos" hidden>
+    <span class="notice-icon" data-icon="bell"></span>
+    <div class="notice-text"><strong id="newEventsTitle" role="status"></strong><span>Desde tu última visita a Saliste.</span></div>
+    <button class="primary" id="showNewEvents" type="button">Ver nuevos</button>
+    <button class="icon-btn" id="dismissNewEvents" type="button" aria-label="Descartar aviso"><span data-icon="x"></span></button>
+  </section>
   <section id="hero" class="hero">
     <div class="hero-copy">
       <span class="hero-kicker"><span data-icon="map"></span> Maldonado y la costa</span>
@@ -71,7 +77,17 @@
   <div class="sources"><a href="https://redtickets.uy" target="_blank" rel="noopener">RedTickets ↗</a><a href="https://home.passline.com" target="_blank" rel="noopener">Passline ↗</a><a href="https://app.entraste.com" target="_blank" rel="noopener">Entraste ↗</a></div>
   <p>Información pública de Punta del Este, Maldonado, La Barra, Manantiales, Balneario Buenos Aires y José Ignacio. Saliste intenta revisar las fuentes públicas cada hora. Si una fuente no responde o un precio no puede confirmarse, se conserva la última información verificada. No es disponibilidad en tiempo real.</p>
   <h3>Instalar en el celular</h3><p><strong>iPhone:</strong> abrí la página en Safari, tocá Compartir y elegí Agregar a pantalla de inicio.</p><p><strong>Android:</strong> abrí la página en Chrome, tocá el menú ⋮ y elegí Instalar aplicación o Agregar a pantalla principal.</p><button class="primary" id="installBtn" hidden>Instalar Saliste</button>
+  <h3>Avisos de eventos nuevos</h3><p>Al abrir Saliste o mientras esté en uso, vas a ver un aviso si hay eventos nuevos desde tu última visita. No se envían notificaciones cuando la app está cerrada.</p>
   <p class="tiny">Saliste no vende entradas ni está afiliada a las plataformas. Los flyers pertenecen a sus respectivos organizadores; se muestran desde las fuentes originales. Los precios no incluyen necesariamente gastos de servicio.</p>
+</dialog>
+<dialog id="updateDialog" class="modal update-modal" aria-labelledby="updateTitle" aria-describedby="updateMessage">
+  <span class="update-symbol" data-icon="refresh"></span>
+  <h2 id="updateTitle">¡Hay una nueva versión!</h2>
+  <p id="updateMessage">Actualizá Saliste para tener las últimas mejoras.</p>
+  <div class="update-actions">
+    <button class="primary" id="applyUpdate" type="button">Actualizar ahora</button>
+    <button class="secondary" id="laterUpdate" type="button">Más tarde</button>
+  </div>
 </dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <noscript>Activá JavaScript para explorar la cartelera de Saliste.</noscript>

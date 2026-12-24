@@ -1,5 +1,7 @@
-import {AREAS,localDay,addDays,minTicket,eventDay,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut} from './catalog.mjs?v=4';
+import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState} from './catalog.mjs?v=5';
 const $=id=>document.getElementById(id);
+const APP_BUILD=5;
+const timeoutSignal=ms=>{if(typeof AbortSignal.timeout==='function')return AbortSignal.timeout(ms);const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
 const icons={
  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
@@ -14,6 +16,8 @@ const icons={
  sort:'<path d="M4 7h12M4 12h9M4 17h6m10-12v14m-3-3 3 3 3-3"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  arrow:'<path d="M7 17 17 7M7 7h10v10"/>',
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-9 12a3 3 0 0 0 6 0"/>',
+ refresh:'<path d="M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5"/>',
  share:'<path d="M12 15V3m-4 4 4-4 4 4M5 13v7h14v-7"/>'
 };
 const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[n]||'')+'</svg>';
@@ -22,7 +26,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let catalog={events:[],updatedAt:null},dataError=false;
 let favorites;
 try{favorites=new Set(JSON.parse(localStorage.getItem('saliste-favorites')||'[]'))}catch{favorites=new Set()}
-const state={query:'',area:'all',period:'all',customDate:'',category:'all',source:'all',currency:'all',sort:'date',onlyFavorites:false,favorites};
+const state={query:'',area:'all',period:'all',customDate:'',category:'all',source:'all',currency:'all',sort:'date',onlyFavorites:false,newOnly:false,newIds:new Set(),favorites};
 const monthAbbr=date=>new Date(date+'T12:00:00Z').toLocaleDateString('es-UY',{month:'short',timeZone:'UTC'}).replace('.','');
 const prettyDay=date=>new Date(date+'T12:00:00Z').toLocaleDateString('es-UY',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replaceAll('.','');
 const fullDay=date=>new Date(date+'T12:00:00Z').toLocaleDateString('es-UY',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
@@ -35,13 +39,13 @@ function bindImageFallback(root=document){root.querySelectorAll('img.event-flyer
 function priceMarkup(event){const ticket=minTicket(event);if(!ticket)return eventSoldOut(event)?'<span class="price-label">Disponibilidad</span><span class="price-value sold-out">Agotadas</span>':'<span class="price-label">Precio</span><span class="price-value unknown">Consultar precio</span>';return '<span class="price-label">'+esc(checkedLabel(event.checkedAt,undefined,event.priceCheckedAt))+'</span><span class="price-value">'+esc(priceText(ticket))+(ticket.amount>0&&ticket.currency==='UYU'?' <span class="currency">UYU</span>':'')+'</span>'+(ticket.condition?'<span class="price-note">'+esc(ticket.condition)+'</span>':'')}
 function promoMarkup(e){const promos=groupPromos(e);return promos.length?'<span class="promo-badge">'+icon('tag')+' Promos grupales disponibles</span>':''}
 function card(e){
-  const day=eventDay(e),saved=favorites.has(e.id);
-  const dateLabel=e.nightDate&&e.nightDate!==e.date?prettyDay(e.nightDate)+' → '+prettyDay(e.date):prettyDay(e.date)+' · '+(e.time||'Horario a confirmar');
+  const day=e.date,saved=favorites.has(e.id);
+  const dateLabel=prettyDay(e.date)+' · '+(e.time||'Horario a confirmar');
   return '<article class="event-card"><button type="button" class="poster" data-detail="'+esc(e.id)+'" aria-label="Ver flyer y detalles de '+esc(e.title)+'">'+posterMarkup(e)+'<span class="date-badge"><strong>'+Number(day.slice(-2))+'</strong><small>'+esc(monthAbbr(day))+'</small></span>'+promoMarkup(e)+'</button><button type="button" class="fav '+(saved?'saved':'')+'" data-fav="'+esc(e.id)+'" aria-pressed="'+saved+'" aria-label="'+(saved?'Quitar de favoritos':'Guardar en favoritos')+'">'+icon('heart')+'</button><div class="event-body"><div class="meta-row"><span>'+esc(e.category)+'</span>'+(e.age?'<span class="age">+'+esc(e.age)+'</span>':'')+'<span class="source">'+esc(e.source)+'</span></div><h3 class="event-title"><button type="button" data-detail="'+esc(e.id)+'" class="title-btn">'+esc(e.title)+'</button></h3><div class="event-meta">'+icon('calendar')+'<span>'+esc(dateLabel)+'</span></div><div class="event-meta">'+icon('map')+'<span class="location-text">'+esc(e.venue)+' · '+esc(e.area)+'</span></div><div class="price-block"><div>'+priceMarkup(e)+'</div><a class="ticket-link" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Entradas '+icon('arrow')+'</a></div></div></article>';
 }
 function render(){
  const events=getEvents(catalog.events,state);
- $('resultsTitle').textContent=state.onlyFavorites?'Tus favoritos':'Próximos eventos';
+ $('resultsTitle').textContent=state.onlyFavorites?'Tus favoritos':state.newOnly?'Eventos nuevos':'Próximos eventos';
  $('counter').textContent=events.length+' '+(events.length===1?'evento':'eventos')+(state.area!=='all'?' en '+state.area:'');
  $('grid').innerHTML=events.map(card).join('');
  bindImageFallback($('grid'));
@@ -64,20 +68,20 @@ function toggleFavorite(id){
 function renderDetail(id){
  const e=catalog.events.find(e=>e.id===id);if(!e)return;
  const ticket=minTicket(e),saved=favorites.has(id),img=safeImage(e),promos=groupPromos(e);
- const detailDate=e.nightDate&&e.nightDate!==e.date?fullDay(e.nightDate)+' → '+prettyDay(e.date):fullDay(e.date);
+ const detailDate=fullDay(e.date);
  const priceNote=ticket?('Entrada individual pública: '+ticket.name+'. '+(ticket.condition?ticket.condition+'. ':'')+'Última revisión: '+(e.priceCheckedAt?new Date(e.priceCheckedAt).toLocaleString('es-UY',{timeZone:'America/Montevideo'}):e.checkedAt.split('-').reverse().join('/'))+'. Puede variar y no necesariamente incluye cargos.'):(eventSoldOut(e)?'Las entradas públicas verificadas figuran agotadas. Consultá la ticketera por si se liberan cupos.':'No pudimos confirmar un precio individual disponible. Consultá directamente en la ticketera.');
- $('eventDetail').innerHTML='<div class="detail-layout"><div class="detail-image">'+(img?'<img class="event-flyer" src="'+esc(img)+'" alt="Flyer oficial de '+esc(e.title)+'" referrerpolicy="no-referrer">':'<span>Flyer no disponible</span>')+'</div><div class="detail-info"><div class="meta-row"><span>'+esc(e.category)+'</span><span>'+esc(e.source)+'</span></div><h2 id="detailTitle">'+esc(e.title)+'</h2><div class="event-meta">'+icon('calendar')+'<span>'+esc(detailDate)+(e.time?' · '+esc(e.time)+' (hora publicada)':'')+'</span></div><div class="event-meta">'+icon('map')+'<span>'+esc(e.venue)+' · '+esc(e.area)+'</span></div>'+(e.age?'<div class="event-meta"><span>Edad mínima indicada: +'+esc(e.age)+'</span></div>':'')+(e.notes?'<p class="fineprint">'+esc(e.notes)+'</p>':'')+'<div class="price-panel">'+priceMarkup(e)+'<p>'+esc(priceNote)+'</p></div>'+(promos.length?'<div class="promo-detail"><strong>'+icon('tag')+' Promociones grupales disponibles</strong><ul>'+promos.map(t=>'<li>'+esc(t.name)+'</li>').join('')+'</ul><small>Consultá las condiciones y el precio total en la ticketera.</small></div>':'')+'<div class="detail-actions"><a class="primary" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Comprar en '+esc(e.source)+' '+icon('arrow')+'</a><a class="secondary" href="'+esc(mapsUrl(e))+'" target="_blank" rel="noopener noreferrer">'+icon('map')+' Ubicación</a><button class="secondary" type="button" data-fav="'+esc(e.id)+'" aria-pressed="'+saved+'">'+icon('heart')+' '+(saved?'Guardado':'Guardar')+'</button><button class="secondary" type="button" data-share="'+esc(e.id)+'">'+icon('share')+' Compartir</button></div><p class="fineprint">Confirmá fecha, ubicación, edad mínima y disponibilidad en la plataforma oficial antes de comprar.</p></div></div>';
+ $('eventDetail').innerHTML='<div class="detail-layout"><div class="detail-image">'+(img?'<img class="event-flyer" src="'+esc(img)+'" alt="Flyer oficial de '+esc(e.title)+'" referrerpolicy="no-referrer">':'<span>Flyer no disponible</span>')+'</div><div class="detail-info"><div class="meta-row"><span>'+esc(e.category)+'</span><span>'+esc(e.source)+'</span></div><h2 id="detailTitle">'+esc(e.title)+'</h2><div class="event-meta">'+icon('calendar')+'<span>'+esc(detailDate)+(e.time?' · '+esc(e.time)+' (hora de Uruguay)':'')+'</span></div><div class="event-meta">'+icon('map')+'<span>'+esc(e.venue)+' · '+esc(e.area)+'</span></div>'+(e.age?'<div class="event-meta"><span>Edad mínima indicada: +'+esc(e.age)+'</span></div>':'')+(e.notes?'<p class="fineprint">'+esc(e.notes)+'</p>':'')+'<div class="price-panel">'+priceMarkup(e)+'<p>'+esc(priceNote)+'</p></div>'+(promos.length?'<div class="promo-detail"><strong>'+icon('tag')+' Promociones grupales disponibles</strong><ul>'+promos.map(t=>'<li>'+esc(t.name)+'</li>').join('')+'</ul><small>Consultá las condiciones y el precio total en la ticketera.</small></div>':'')+'<div class="detail-actions"><a class="primary" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Comprar en '+esc(e.source)+' '+icon('arrow')+'</a><a class="secondary" href="'+esc(mapsUrl(e))+'" target="_blank" rel="noopener noreferrer">'+icon('map')+' Ubicación</a><button class="secondary" type="button" data-fav="'+esc(e.id)+'" aria-pressed="'+saved+'">'+icon('heart')+' '+(saved?'Guardado':'Guardar')+'</button><button class="secondary" type="button" data-share="'+esc(e.id)+'">'+icon('share')+' Compartir</button></div><p class="fineprint">Confirmá fecha, ubicación, edad mínima y disponibilidad en la plataforma oficial antes de comprar.</p></div></div>';
  bindImageFallback($('eventDetail'));
 }
 function openDetail(id){if(!catalog.events.some(e=>e.id===id))return;detailId=id;renderDetail(id);if(!$('eventDialog').open)$('eventDialog').showModal();document.body.classList.add('dialog-open');}
-function reset({explore=false}={}){state.query='';state.area='all';state.period='all';state.customDate='';state.category='all';state.source='all';state.currency='all';state.sort='date';if(explore)state.onlyFavorites=false;$('search').value='';$('customDate').value='';$('category').value='all';$('source').value='all';$('currency').value='all';$('sort').value='date';render();}
+function reset({explore=false}={}){state.query='';state.area='all';state.period='all';state.customDate='';state.category='all';state.source='all';state.currency='all';state.sort='date';if(explore){state.onlyFavorites=false;state.newOnly=false;}$('search').value='';$('customDate').value='';$('category').value='all';$('source').value='all';$('currency').value='all';$('sort').value='date';render();}
 $('locs').innerHTML=['all',...AREAS].map(a=>'<button type="button" class="chip" data-area="'+esc(a)+'" aria-pressed="false">'+esc(a==='all'?'Todas las zonas':a)+'</button>').join('');
 $('search').addEventListener('input',e=>{state.query=e.target.value;render()});$('clearSearch').onclick=()=>{$('search').value='';state.query='';render();$('search').focus()};
 $('customDate').min=addDays(localDay(),-1);$('customDate').addEventListener('change',e=>{state.customDate=e.target.value;state.period=e.target.value?'date':'all';render()});
 for(const name of ['category','source','currency','sort']) $(name).addEventListener('change',e=>{state[name]=e.target.value;render()});
 $('reset').onclick=()=>reset();$('emptyReset').onclick=()=>{if(dataError){location.reload();return}reset({explore:true})};
 $('home').onclick=()=>{reset({explore:true});window.scrollTo({top:0,behavior:'smooth'})};
-$('exploreBtn').onclick=()=>{state.onlyFavorites=false;render()};$('favoritesBtn').onclick=()=>{reset();state.onlyFavorites=true;render();$('resultsTitle').scrollIntoView({block:'start',behavior:'smooth'})};
+$('exploreBtn').onclick=()=>{state.onlyFavorites=false;state.newOnly=false;render()};$('favoritesBtn').onclick=()=>{reset();state.onlyFavorites=true;state.newOnly=false;render();$('resultsTitle').scrollIntoView({block:'start',behavior:'smooth'})};
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.area){state.area=b.dataset.area;render()}
@@ -95,7 +99,7 @@ window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;installP
 let catalogLoaded=false,refreshing=false;
 const liveCatalog='https://raw.githubusercontent.com/Proviuy/saliste/main/events.json';
 async function readCatalog(url){
- const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(12000)});
+ const r=await fetch(url,{cache:'no-cache',signal:timeoutSignal(12000)});
  if(!r.ok)throw Error(r.status);
  const d=await r.json();
  if(d.schemaVersion!==1||!Array.isArray(d.events)||!d.updatedAt)throw Error('Invalid data');
@@ -109,7 +113,7 @@ async function refreshCatalog(){
   try{saved=JSON.parse(localStorage.getItem('saliste-live-catalog')||'null')}catch{}
   const [live,local]=await Promise.allSettled([readCatalog(liveCatalog+'?minute='+Math.floor(Date.now()/60000)),readCatalog('events.json')]);
   const candidates=[live.status==='fulfilled'?live.value:null,local.status==='fulfilled'?local.value:null,saved,catalogLoaded?catalog:null].filter(d=>d?.schemaVersion===1&&Array.isArray(d.events)&&d.updatedAt);
-  const data=candidates.sort((a,b)=>catalogTimestamp(b).localeCompare(catalogTimestamp(a)))[0];
+  const data=candidates.sort((a,b)=>catalogTimestamp(b).localeCompare(catalogTimestamp(a))||(b.timeZone==='America/Montevideo')-(a.timeZone==='America/Montevideo'))[0];
   if(!data)throw Error('No hay catálogo disponible');
   if(live.status==='fulfilled'&&data===live.value){try{localStorage.setItem('saliste-live-catalog',JSON.stringify(data))}catch{}}
   if(catalogLoaded&&catalogTimestamp(data)===catalogTimestamp(catalog))return;
@@ -117,7 +121,8 @@ async function refreshCatalog(){
   const firstLoad=!catalogLoaded;
   catalogLoaded=true;dataError=false;
  if(!Array.isArray(data.events))throw Error('Invalid data');
- catalog={...data,events:data.events.filter(e=>e.id&&e.title&&AREAS.includes(e.area)&&isSafeUrl(e.url))};
+ catalog=normalizeCatalogTimes({...data,events:data.events.filter(e=>e.id&&e.title&&AREAS.includes(e.area)&&isSafeUrl(e.url))});
+ updateNewEvents(catalog);
  const categories=[...new Set(catalog.events.map(e=>e.category))].sort((a,b)=>a.localeCompare(b,'es'));
  $('category').innerHTML='<option value="all">Todas las categorías</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
  if(categories.includes(selectedCategory))$('category').value=selectedCategory;else state.category='all';
@@ -138,4 +143,72 @@ async function refreshCatalog(){
 refreshCatalog();
 setInterval(()=>{if(!document.hidden)refreshCatalog()},5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCatalog()});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=4').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=5',{updateViaCache:'none'}).catch(()=>{});
+let seenEvents=null;
+try{seenEvents=JSON.parse(localStorage.getItem('saliste-seen-events')||'null')}catch{}
+function storeSeen(){
+  try{localStorage.setItem('saliste-seen-events',JSON.stringify(seenEvents))}catch{}
+}
+function updateNewEvents(data){
+  const upcoming=getEvents(data.events,{query:'',area:'all',category:'all',source:'all',currency:'all',period:'all',sort:'date'});
+  seenEvents=newEventState(seenEvents,upcoming,catalogTimestamp(data));
+  storeSeen();
+  const available=new Set(upcoming.map(e=>e.id));
+  state.newIds=new Set(seenEvents.pending.filter(id=>available.has(id)));
+  showNotice();
+}
+function showNotice(){
+  const n=state.newIds.size;
+  $('newEventsNotice').hidden=!n;
+  $('newEventsTitle').textContent=n===1?'¡Hay un evento nuevo!':'¡Hay '+n+' eventos nuevos!';
+  if(!n)state.newOnly=false;
+}
+$('showNewEvents').onclick=()=>{
+  reset({explore:true});
+  state.newOnly=true;render();
+  $('resultsTitle').scrollIntoView({block:'start',behavior:'smooth'});
+};
+$('dismissNewEvents').onclick=()=>{
+  if(seenEvents){seenEvents.pending=[];storeSeen()}
+  state.newIds.clear();showNotice();render();
+};
+let latestBuild=null,remindAfter=0,checkingVersion=false;
+function showUpdate(){
+  if(!latestBuild||latestBuild.build<=APP_BUILD||Date.now()<remindAfter||document.hidden)return;
+  if(document.querySelector('dialog[open]'))return;
+  $('updateMessage').textContent='Actualizá Saliste para tener las últimas mejoras.'+(latestBuild.message?' '+latestBuild.message:'');
+  $('updateDialog').showModal();document.body.classList.add('dialog-open');
+}
+async function checkVersion(){
+  if(document.hidden||checkingVersion)return;
+  checkingVersion=true;
+  try{
+    const r=await fetch('version.json?check='+Date.now(),{cache:'no-store',signal:timeoutSignal(10000)});
+    if(!r.ok)return;
+    const info=await r.json();
+    if(Number.isInteger(info.build)&&info.build>APP_BUILD){latestBuild=info;showUpdate()}
+  }catch{}finally{checkingVersion=false}
+}
+$('laterUpdate').onclick=()=>$('updateDialog').close();
+$('updateDialog').addEventListener('close',()=>{
+  remindAfter=Date.now()+10*60*1000;
+  document.body.classList.remove('dialog-open');
+});
+$('applyUpdate').onclick=async()=>{
+  if(!latestBuild)return;
+  const b=$('applyUpdate');b.disabled=true;b.textContent='Actualizando…';
+  try{
+    if('serviceWorker' in navigator){
+      const reg=await navigator.serviceWorker.getRegistration();
+      if(reg){await reg.update().catch(()=>{});reg.waiting?.postMessage({type:'SKIP_WAITING'})}
+    }
+  }catch{}
+  const url=new URL(location.href);
+  url.searchParams.set('v',String(latestBuild.build));
+  location.replace(url.href);
+};
+for(const id of ['eventDialog','aboutDialog'])$(id).addEventListener('close',showUpdate);
+setInterval(checkVersion,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});
+window.addEventListener('focus',checkVersion);
+checkVersion();
