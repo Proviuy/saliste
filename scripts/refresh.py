@@ -27,9 +27,12 @@ IMAGE_HOSTS = {"files.redtickets.uy", "imagenes.passline.com", "storage.googleap
 MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 MONTHS += ["setiembre"]
 AGENT = "Saliste/1.0 (+https://github.com/Proviuy/saliste)"
-RESTRICTED = re.compile(r'\b(canje|puntos|santander|itau|cortesia|invitacion|codigo|cupon|socios?|clientes?|club el pais|parking|estacionamiento|guardarropa|locker)\b', re.I)
+RESTRICTED = re.compile(r'\b(canje|puntos|santander|itau|cortesia|invitacion|codigo|cupon|socios?|clientes?|club el pais|la diaria|members?|millas|parking|estacionamiento|guardarropa|locker)\b', re.I)
 GROUP = re.compile(r'\b([2-9])\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+([2-9])\s+personas|\bmin(?:imo)?\.?\s*[:=]?\s*([2-9])', re.I)
 MAX_LINKS = 100
+# RedTickets' public search UI separates the search text, city and category.
+# Category 0 means all categories, not just nightlife.
+RED_CITIES = ["Punta del Este", "Maldonado", "La Barra", "Manantiales", "Faro de José Ignacio", "Departamento de Maldonado", "Balneario Buenos Aires", "José Ignacio"]
 
 def norm(s):
     return "".join(c for c in unicodedata.normalize("NFD", str(s or "").lower()) if not unicodedata.combining(c))
@@ -47,16 +50,19 @@ def parse_doc(text):
 def area_for(location):
     n = norm(location)
     # A department in an address does not prove the city; exclude other localities.
-    for other in ["punta ballena", "piriapolis", "san carlos", "solis", "pueblo eden", "garzon", "montevideo", "canelones", "atlantida", "rocha", "la paloma", "carmelo", "paysandu", "salto"]:
+    for other in ["punta ballena", "piriapolis", "san carlos", "solis", "pueblo eden", "el eden", "garzon", "montevideo", "canelones", "atlantida", "rocha", "la paloma", "carmelo", "paysandu", "salto", "sauce de portezuelo", "las flores", "santa monica", "el caracol", "sacromonte", "pan de azucar"]:
         if re.search(r"\b"+other+r"\b", n):
             return None
-    for area in AREAS:
+    for area in AREAS[:-1]:
         if re.search(r"\b"+norm(area)+r"\b", n):
             return area
-    # Local venue aliases confirmed in the initial catalog.
-    for venue, area in [("open park","Punta del Este"),("soho","Punta del Este"),("huma rooftop","Punta del Este"),("narbona","Manantiales"),("lobos rugby","Maldonado"),("museo del mar","La Barra"),("casa trompo","Maldonado"),("agua verde","Maldonado")]:
+    # Confirmed venues also resolve abbreviated address labels.
+    for venue, area in [("open park","Punta del Este"),("soho","Punta del Este"),("huma rooftop","Punta del Este"),("narbona","Manantiales"),("lobos rugby","Maldonado"),("museo del mar","La Barra"),("casa trompo","Maldonado"),("casatrompo","Maldonado"),("agua verde","Maldonado"),("casa hamsa","Manantiales"),("atchugarry","Manantiales"),("roll and rock beach house","Punta del Este"),("roll & rock","Punta del Este"),("faro de jo","José Ignacio"),("centro de convenciones de punta","Punta del Este"),("lotus club","La Barra"),("oak club","La Barra"),("atlantico shopping","Maldonado"),("punta shopping","Punta del Este")]:
         if venue in n:
             return area
+    # A department name alone is not evidence of being in Maldonado city.
+    n=re.sub(r"\b(?:departamento|depto\.?) de maldonado\b", "", n)
+    if re.search(r"\bmaldonado\b",n): return "Maldonado"
     return None
 
 def canonical(url, source, base=None):
@@ -149,7 +155,7 @@ def dates_from_text(s,today):
 
 def category(title, description=""):
     n=norm(title+" "+description)
-    for pat,c in [(r"meditacion|yoga|sound healing","Bienestar"),(r"teatro|stand.up|comedia","Teatro"),(r"sunset|atardecer","Sunset"),(r"solomun|techno|electronica|house|dj set|live set","Electrónica"),(r"concierto|recital|en vivo","Concierto")]:
+    for pat,c in [(r"meditacion|yoga|sound healing","Bienestar"),(r"teatro|stand.up|comedia","Teatro"),(r"sunset|atardecer","Sunset"),(r"solomun|techno|electronica|house|dj set|live set","Electrónica"),(r"concierto|recital|en vivo|orquesta|show musical|musica en directo|cantautor","Concierto")]:
         if re.search(pat,n): return c
     return "Fiesta" if re.search(r"fiesta|nye|navidad|bresh|blavicio|reggaeton|night|party|boliche",n) else "Otros"
 
@@ -220,7 +226,15 @@ def parse_red(doc,url,now,old,rendered=False):
     if not title or not location or not date_str: raise ValueError("Ficha RedTickets incompleta")
     if not area_for(location): return None
     start=dates_from_text(date_str,now.date())
+    # Multiple performances are visible even before the public date selector
+    # is used. Keep the next actual date, not a guessed date or stale first show.
+    date_options=[d for o in doc.xpath('//select[@id="comboDate"]/option') if (d:=dates_from_text(clean(o.text_content()),now.date()))]
+    future_dates=sorted({d[0] for d in date_options if d[0]>=now.date().isoformat()})
+    if future_dates and (not start or start[0]!=future_dates[0]):
+        start=(future_dates[0],"")
     if not start: return None
+    time_options=[clean(o.text_content()) for o in doc.xpath('//select[@id="comboTime"]/option') if re.fullmatch(r"\d{2}:\d{2}",clean(o.text_content()))]
+    if not start[1] and len(future_dates)<=1 and len(time_options)==1: start=(start[0],time_options[0])
     sale=xtext(doc,'//input[contains(@id,"CTLSALEENABLED1")]/@value').lower()
     available=sale=="true" or (rendered and sale!="false")
     # Only the single selected performance can be inferred unambiguously.
@@ -238,9 +252,14 @@ def parse_red(doc,url,now,old,rendered=False):
             t=ticket(name,price,status,text)
             if t: tickets.append(t)
         if not tickets: tickets=None
-    return make_event("RedTickets",url,title,location,location,*start,image,tickets,now,old)
+    description=xtext(doc,'//*[@id="W0010MAINTABLE"]') or xtext(doc,'//meta[@property="og:description"]/@content')
+    e=make_event("RedTickets",url,title,location,location,*start,image,tickets,now,old,description)
+    if e and len(future_dates)>1:
+        e["notes"]="Hay varias funciones disponibles; consultá las fechas, los horarios y los precios en la ticketera."
+    return e
 
 def parse_passline(doc,url,now,old):
+    old=old or {}
     title=xtext(doc,'//h1[1]') or xtext(doc,'//meta[@property="og:title"]/@content')
     # Prefer structured public location if present; otherwise the address immediately near the title.
     ld=next(json_events(doc),None)
@@ -388,18 +407,23 @@ def passline_listing(fetcher):
             return links(parse_doc(page.content()),"Passline",page.url)
         finally: browser.close()
 
+def red_city_url(city):
+    return "https://www.redtickets.uy/busqueda?,,"+urllib.parse.quote(city,safe="")+",0"
+
 def discover(fetcher,source):
     root=SOURCES[source]["root"]
     if source=="Passline": return passline_listing(fetcher)
     doc=parse_doc(fetcher.get(root,source))
     if source=="Entraste": return links(doc,source,root)
     found=links(doc,source,root,filter_location=True)
-    # The public search route is generated by the ticketera's search field.
-    for area in AREAS:
-        q="https://www.redtickets.uy/busqueda?,"+urllib.parse.quote(area)+",0,0"
+    # Verified against the public UI: /busqueda?,,Maldonado,0.
+    # The former text-search parameter missed concerts whose names did not
+    # mention their city. Use the locality slot, leaving category unrestricted.
+    for city in RED_CITIES:
+        q=red_city_url(city)
         try: found.extend(links(parse_doc(fetcher.get(q,source)),source,q))
         except AccessDenied: raise
-        except Exception as e: print(f"RedTickets búsqueda {area}: {e}",file=sys.stderr)
+        except Exception as e: print(f"RedTickets búsqueda {city}: {e}",file=sys.stderr)
     return list(dict.fromkeys(found))
 
 def merge(data, source, updates, now):
@@ -439,6 +463,22 @@ def migrate_local_times(data):
     data["events"].sort(key=lambda e:(e["date"],e.get("time",""),e["id"]))
     return data
 
+def refresh_urls(existing,candidates,now):
+    """Keep refreshes bounded while reserving room for unfamiliar event URLs."""
+    known=list(dict.fromkeys(e["url"] for e in existing.values()))
+    new=list(dict.fromkeys(u for u in candidates if u not in set(known)))
+    if len(known)+len(new)<=MAX_LINKS:return known+new
+    new_budget=min(len(new),max(MAX_LINKS//3,MAX_LINKS-len(known)))
+    known_budget=MAX_LINKS-new_budget
+    if len(known)<known_budget:new_budget=min(len(new),MAX_LINKS-len(known))
+    slot=int(now.timestamp())//3600
+    def rotated(items,budget):
+        if budget>=len(items):return items
+        if not budget:return []
+        start=(slot*budget)%len(items)
+        return (items[start:]+items[:start])[:budget]
+    return rotated(known,known_budget)+rotated(new,new_budget)
+
 def refresh(data,fetcher,now):
     migrate_local_times(data)
     data["updateMode"]="hourly"
@@ -460,7 +500,7 @@ def refresh(data,fetcher,now):
             print(f"{source}: listado no disponible: {e}",file=sys.stderr)
             errors+=1
             if isinstance(e,AccessDenied): fetcher.blocked.add(source)
-        urls=list(dict.fromkeys([e["url"] for e in existing.values()]+candidates))[:MAX_LINKS]
+        urls=refresh_urls(existing,candidates,now)
         updates={}
         for u in urls:
             if source in fetcher.blocked: break
@@ -469,7 +509,7 @@ def refresh(data,fetcher,now):
             try:
                 doc=parse_doc(fetcher.get(u,source))
                 e=PARSERS[source](doc,u,now,existing.get(key))
-                if source=="RedTickets" and (e is None or isinstance(e,dict) and e.get("priceCheckedAt")!=data["lastAttemptAt"]):
+                if source=="RedTickets" and isinstance(e,dict) and e.get("priceCheckedAt")!=data["lastAttemptAt"]:
                     rendered=fetcher.render_red(u)
                     if rendered is not None:
                         fresh=parse_red(rendered,u,now,existing.get(key),rendered=True)

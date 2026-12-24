@@ -851,6 +851,61 @@
       "timeZone": "America/Montevideo"
     },
     {
+      "id": "redtickets-35654",
+      "title": "MOOD - NEW YEAR",
+      "area": "La Barra",
+      "venue": "Lotus Club",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/MOOD--NEW-YEAR/35654/",
+      "image": "https://files.redtickets.uy/imagenes/34a53d19-ef7b-4112-82bf-27916e433667_Event_35654.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Ticket General - Lote 2",
+          "amount": 700,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Ticket VIP - Lote 2",
+          "amount": 900,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "age": 12,
+      "notes": "Matinée para personas de 12 a 15 años según la ticketera."
+    },
+    {
+      "id": "redtickets-33070",
+      "title": "Fran Burghi con Only Frans en CasaTrompo",
+      "area": "Maldonado",
+      "venue": "Casa Trompo Club de Teatro",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Fran-Burghi-con-Only-Frans-en-CasaTrompo/33070/",
+      "image": "https://files.redtickets.uy/imagenes/d9d3ec62-51ff-4ca0-80f6-f53ac2b5a616_Event_33070.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-24",
+      "tickets": [],
+      "notes": "Funciones publicadas: 2, 9, 16 y 23 de enero. Consultá los precios y horarios por fecha en la ticketera."
+    },
+    {
       "id": "music-on-pde-2027",
       "title": "Music On PDE 2027",
       "area": "Punta del Este",
@@ -1839,6 +1894,121 @@
       "timeZone": "America/Montevideo"
     },
     {
+      "id": "redtickets-35582",
+      "title": "Adrian Berra - Concierto Íntimo",
+      "area": "Manantiales",
+      "venue": "Casa Hamsa Yoga Hostel",
+      "date": "2027-01-07",
+      "time": "20:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Adrian-Berra--Concierto-Intimo/35582/",
+      "image": "https://files.redtickets.uy/imagenes/c37b884f-14fb-405f-906a-3d318d3d234d_Event_35582.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Adrian Berra - Concierto Íntimo",
+          "amount": 1800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
+    },
+    {
+      "id": "redtickets-35740",
+      "title": "Matrimonio por conveniencia - Maldonado",
+      "area": "Maldonado",
+      "venue": "Teatro de la Casa de la Cultura",
+      "date": "2027-01-07",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Matrimonio-por-conveniencia--Maldonado/35740/",
+      "image": "https://files.redtickets.uy/imagenes/4f449f72-665a-449e-955f-a55a1eff3da1_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "General",
+          "amount": 750,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
+    },
+    {
+      "id": "redtickets-35314",
+      "title": "EL CLUB DE LA CUMBIA - Open Park",
+      "area": "Punta del Este",
+      "venue": "Open Park",
+      "date": "2027-01-07",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/EL-CLUB-DE-LA-CUMBIA--Open-Park/35314/",
+      "image": "https://files.redtickets.uy/imagenes/f7f07897-21cc-4369-b7a4-dee375e9d217_Event_35314.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Campo Tanda 1",
+          "amount": 1490,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Tanda 2",
+          "amount": 1690,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Tanda 3",
+          "amount": 1890,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Campo Tanda 4",
+          "amount": 2290,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "age": 18,
+      "nearby": [
+        "La Barra"
+      ]
+    },
+    {
       "id": "801-my-tribe-closing-you-are-my-tribe",
       "title": "MY TRIBE Closing",
       "date": "2027-01-08",
@@ -1886,6 +2056,67 @@
       ],
       "age": 21,
       "timeZone": "America/Montevideo"
+    },
+    {
+      "id": "redtickets-34772",
+      "title": "K4OS - Open Park",
+      "area": "Punta del Este",
+      "venue": "Open Park",
+      "date": "2027-01-08",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/K4OS--Open-Park/34772/",
+      "image": "https://files.redtickets.uy/imagenes/6fd7a1d3-4cf5-4c0c-80fa-12df38e255a9_Event_34772.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Campo general Tanda 1",
+          "amount": 2620,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP Standing",
+          "amount": 6120,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "2x1 La Diaria - Campo general c/u",
+          "amount": 1370,
+          "currency": "UYU",
+          "status": "available",
+          "public": false,
+          "minQuantity": 2,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "PROMO 4x3 - Campo general c/u",
+          "amount": 1995,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 4,
+          "groupPromo": true,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "nearby": [
+        "La Barra"
+      ],
+      "notes": "Apto para todo público según RedTickets."
     },
     {
       "id": "entraste-key-presenta-chris-stassy",
@@ -2012,6 +2243,67 @@
       "endDate": "2027-01-09",
       "priceCheckedAt": "2026-12-24T00:59:47-03:00",
       "timeZone": "America/Montevideo"
+    },
+    {
+      "id": "redtickets-34875",
+      "title": "Jorge Drexler - Taracá - Open Park",
+      "area": "Punta del Este",
+      "venue": "Open Park",
+      "date": "2027-01-10",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Jorge-Drexler--Taraca--Open-Park/34875/",
+      "image": "https://files.redtickets.uy/imagenes/fbf833e2-5a99-4f6b-a66b-a615f0878940_Event_34875.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "CAMPO GENERAL TANDA 1",
+          "amount": 2520,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "CAMPO VIP",
+          "amount": 6120,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "2x1 Club El País - CAMPO GENERAL c/u",
+          "amount": 1320,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": false,
+          "minQuantity": 2,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "2x1 La Diaria - CAMPO GENERAL c/u",
+          "amount": 1320,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": false,
+          "minQuantity": 2,
+          "groupPromo": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "nearby": [
+        "La Barra"
+      ],
+      "notes": "Apto para todo público según RedTickets."
     },
     {
       "id": "casi-presente",
@@ -2156,6 +2448,75 @@
       "timeZone": "America/Montevideo"
     },
     {
+      "id": "redtickets-35595",
+      "title": "SASHA - OAK Club - La Barra",
+      "area": "La Barra",
+      "venue": "OAK Club (Lotus)",
+      "date": "2027-01-16",
+      "time": "23:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/SASHA--OAK-Club--La-Barra/35595/",
+      "image": "https://files.redtickets.uy/imagenes/f529ba95-8860-42e4-beaa-ed878cf95e2d_Event_35595.jpg",
+      "category": "Electrónica",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Members",
+          "amount": 35,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": false,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "General | Lote 1",
+          "amount": 58,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP Backstage | Lote 1",
+          "amount": 115,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "General | Lote 2",
+          "amount": 81,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP Backstage - Lote 2",
+          "amount": 138,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "age": 21,
+      "notes": "La ticketera muestra precios en USD y un lote con signo $ sin indicar USD; verificá la moneda antes de comprar."
+    },
+    {
       "id": "entraste-blavicio-3rd-chapter-at-open-park",
       "title": "BLAVICIO 3rd CHAPTER - AT OPEN PARK",
       "area": "Punta del Este",
@@ -2244,6 +2605,65 @@
       "endDate": "2027-01-16",
       "priceCheckedAt": "2026-12-24T00:59:47-03:00",
       "timeZone": "America/Montevideo"
+    },
+    {
+      "id": "redtickets-35545",
+      "title": "PlayMe Summer 2027",
+      "area": "Punta del Este",
+      "venue": "Roll & Rock Beach House",
+      "date": "2027-01-23",
+      "time": "20:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/PlayMe-Summer-2027/35545/",
+      "image": "https://files.redtickets.uy/imagenes/f36a13f0-cc43-442b-9dc7-26562d40fbf0_Event_35545.jpg",
+      "category": "Electrónica",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "Early birds (ingreso válido hasta 23hs)",
+          "amount": 1300,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Early Birds - PASE LIBRE (Acceso toda la noche)",
+          "amount": 1500,
+          "currency": "UYU",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "General - Tanda 1 | Ingreso hasta las 23:00 hs.",
+          "amount": 1500,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false,
+          "condition": "Ingreso hasta las 23:00"
+        },
+        {
+          "name": "General - Tanda 1 | (Acceso toda la noche)",
+          "amount": 1700,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "age": 18
     },
     {
       "id": "la-tm-pde-en-oak",
@@ -2460,6 +2880,114 @@
       "timeZone": "America/Montevideo"
     },
     {
+      "id": "redtickets-35644",
+      "title": "Placido Domingo en el MACA",
+      "area": "Manantiales",
+      "venue": "MACA",
+      "date": "2027-02-06",
+      "time": "20:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Placido-Domingo-en-el-MACA/35644/",
+      "image": "https://files.redtickets.uy/imagenes/2f7d1d58-b05f-400f-9bfd-4b35d36effb8_Event_35644.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "VIP PLATINUM Pref.",
+          "amount": 15590,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP PLATINUM",
+          "amount": 14090,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP ORO Pref.",
+          "amount": 12590,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP ORO",
+          "amount": 11090,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP PLATA Pref.",
+          "amount": 9590,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP PLATA",
+          "amount": 8090,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "GENERAL Pref.",
+          "amount": 6590,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "GENERAL",
+          "amount": 5090,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        },
+        {
+          "name": "2x1 Club El País GENERAL c/u",
+          "amount": 2590,
+          "currency": "UYU",
+          "status": "available",
+          "public": false,
+          "minQuantity": 2,
+          "groupPromo": false,
+          "freeForAll": false
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "notes": "Apto para todo público según RedTickets."
+    },
+    {
       "id": "entraste-key-presenta-the-martinez-brothers-seth-troxler",
       "title": "Key Presenta The Martínez Brothers & Seth Troxler PDE",
       "area": "Punta del Este",
@@ -2594,8 +3122,8 @@
       "discovered": 3,
       "priceChecked": 0,
       "lastSuccessAt": "2026-12-24T00:59:47-03:00",
-      "manualPriceCheckedAt": "2026-12-24T01:06:26-03:00",
-      "manualPriceChecked": 5
+      "manualPriceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "manualPriceChecked": 9
     },
     "Passline": {
       "attemptedAt": "2026-12-24T00:59:47-03:00",
@@ -2606,6 +3134,6 @@
       "lastSuccessAt": "2026-12-24T00:59:47-03:00"
     }
   },
-  "publishedAt": "2026-12-24T01:06:26-03:00",
+  "publishedAt": "2026-12-24T01:25:07-03:00",
   "timeZone": "America/Montevideo"
 }

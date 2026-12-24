@@ -1,6 +1,6 @@
-import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState} from './catalog.mjs?v=5';
+import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState} from './catalog.mjs?v=6';
 const $=id=>document.getElementById(id);
-const APP_BUILD=5;
+const APP_BUILD=6;
 const timeoutSignal=ms=>{if(typeof AbortSignal.timeout==='function')return AbortSignal.timeout(ms);const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
 const icons={
  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
@@ -143,7 +143,7 @@ async function refreshCatalog(){
 refreshCatalog();
 setInterval(()=>{if(!document.hidden)refreshCatalog()},5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCatalog()});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=5',{updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=6',{updateViaCache:'none'}).catch(()=>{});
 let seenEvents=null;
 try{seenEvents=JSON.parse(localStorage.getItem('saliste-seen-events')||'null')}catch{}
 function storeSeen(){

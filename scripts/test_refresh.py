@@ -53,6 +53,36 @@ class TestRefresh(unittest.TestCase):
         data={"events":[old]}
         merge(data,"Entraste",{},NOW)
         self.assertEqual(data["events"],[old])
+    def test_red_city_filter_all_categories(self):
+        class Fake:
+            def __init__(self): self.urls=[]
+            def get(self,url,source):
+                self.urls.append(url)
+                if url==red_city_url("Maldonado"):
+                    return '<article><a href="/evento/K4OS--Open-Park/34772/">K4OS</a></article>'
+                return '<html></html>'
+        fake=Fake()
+        self.assertEqual(red_city_url("Maldonado"),"https://www.redtickets.uy/busqueda?,,Maldonado,0")
+        self.assertIn("https://redtickets.uy/evento/K4OS--Open-Park/34772/",discover(fake,"RedTickets"))
+        self.assertEqual(area_for("Open Park - Maldonado"),"Punta del Este")
+        self.assertIsNone(area_for("Castillo Pittamiglio Las Flores, Maldonado"))
+        self.assertIsNone(area_for("Departamento de Maldonado"))
+    def test_red_single_time_from_selector(self):
+        doc=parse_doc('<meta property="og:title" content="Matrimonio por conveniencia"><span id="W0010TXTADDRESS">Teatro Casa de la Cultura de Maldonado</span><span id="W0010TXTDATELONG">07 de enero</span><select id="comboDate"><option>07 de enero</option></select><select id="comboTime"><option>21:30</option></select><select id="comboTicket"><option value="1">General ($ 750)</option></select>')
+        event=parse_red(doc,"https://redtickets.uy/evento/Teatro/123/",NOW,{},rendered=True)
+        self.assertEqual((event["date"],event["time"]),("2027-01-07","21:30"))
+    def test_red_multidate_next_function(self):
+        doc=parse_doc('<meta property="og:title" content="Teatro"><span id="W0010TXTADDRESS">Casa Trompo, Maldonado</span><span id="W0010TXTDATELONG">2 de Enero - 21 hs &amp; 1 más</span><select id="comboDate"><option>2 de Enero</option><option>9 de Enero</option></select>')
+        event=parse_red(doc,"https://redtickets.uy/evento/Teatro/123/",dt.datetime(2027,1,5,tzinfo=ZONE),{})
+        self.assertEqual((event["date"],event["time"]),("2027-01-09",""))
+    def test_refresh_budget_preserves_discovery(self):
+        existing={i:{"url":f"known-{i}"} for i in range(120)}
+        candidates=[f"new-{i}" for i in range(100)]
+        a=refresh_urls(existing,candidates,NOW)
+        b=refresh_urls(existing,candidates,NOW+dt.timedelta(hours=1))
+        self.assertEqual(len(a),MAX_LINKS)
+        self.assertTrue(any(u.startswith("new-") for u in a))
+        self.assertNotEqual(a,b)
     def test_discovery_links(self):
         doc=parse_doc('<a href="/events/a">A</a><a href="/events/a">A</a><a href="https://fake.example/events/a">Fake</a>')
         self.assertEqual(links(doc,"Entraste","https://app.entraste.com/"),["https://app.entraste.com/events/a"])

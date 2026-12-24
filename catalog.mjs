@@ -7,7 +7,7 @@ export function localDay(date=new Date()) {
 }
 export function addDays(day,n){const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 export function normalize(s=''){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
-const restricted=/\b(canje|puntos|santander|itau|invitacion|codigo|cupon|socios?|clientes?|club el pais|cortesia|parking|estacionamiento|guardarropa|locker|consumicion extra|after party add.on)\b/;
+const restricted=/\b(canje|puntos|santander|itau|invitacion|codigo|cupon|socios?|clientes?|club el pais|la diaria|members?|millas|cortesia|parking|estacionamiento|guardarropa|locker|consumicion extra|after party add.on)\b/;
 const groupPattern=/\b[2-9]\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+[2-9]\s+personas/;
 const ticketText=t=>normalize([t.name,t.condition,t.description].filter(Boolean).join(' '));
 export function isGroupTicket(t){return t.groupPromo===true||(t.minQuantity??1)>1||groupPattern.test(ticketText(t))}
