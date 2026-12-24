@@ -106,4 +106,67 @@ class TestRefresh(unittest.TestCase):
     def test_discovery_links(self):
         doc=parse_doc('<a href="/events/a">A</a><a href="/events/a">A</a><a href="https://fake.example/events/a">Fake</a>')
         self.assertEqual(links(doc,"Entraste","https://app.entraste.com/"),["https://app.entraste.com/events/a"])
+
+    def test_nearby_geography_san_vicente(self):
+        # Reference point for San Vicente; no real event is fabricated.
+        point=(-34.87661,-54.76581)
+        self.assertEqual(location_area("Chacra sin nombre",point),("Balneario Buenos Aires",True))
+        self.assertEqual(location_area("San Vicente, Maldonado",point),("Balneario Buenos Aires",True))
+        self.assertEqual(location_area("San Vicente, Maldonado"),("Balneario Buenos Aires",True))
+        self.assertEqual(location_area("Departamento de Maldonado",point),("Balneario Buenos Aires",True))
+        self.assertEqual(location_area("Chacra sin mapa"),(None,False))
+        self.assertEqual(location_area("Campo",(-34.87,-54.71)),("José Ignacio",True))
+        self.assertEqual(location_area("Chacra",(-34.84,-55.30)),("Piriápolis",True))
+        self.assertEqual(location_area("Chacra",(-34.90,-56.16)),(None,False))
+        self.assertEqual(location_area("Chacra",(-34.30,-54.77)),(None,False))
+    def test_red_map_q_and_unnamed_venue(self):
+        doc=parse_doc('<meta property="og:title" content="Fiesta de prueba"><span id="W0010TXTADDRESS">Chacra en el campo</span><span id="W0010TXTDATELONG">1 de Enero - 23:59 hs</span><iframe src="https://www.google.com/maps/embed/v1/place?key=demo&amp;q=-34.87661%20,%20-54.76581&amp;zoom=16"></iframe>')
+        e=parse_red(doc,"https://redtickets.uy/evento/Demo/123/",NOW,{})
+        self.assertEqual(e["area"],"Balneario Buenos Aires")
+        self.assertTrue(e["locationApproximate"])
+        self.assertEqual(e["venue"],"Chacra en el campo")
+        self.assertEqual(e["coordinates"],{"lat":-34.87661,"lon":-54.76581})
+        self.assertNotIn("key",json.dumps(e))
+        doc2=parse_doc('<meta property="og:title" content="Demo"><span id="W0010TXTDATELONG">01 de Enero</span><iframe src="https://www.google.com/maps/embed/v1/place?q=-34.87661,-54.76581"></iframe>')
+        self.assertEqual(parse_red(doc2,"https://redtickets.uy/evento/Demo/124/",NOW,{})["area"],"Balneario Buenos Aires")
+    def test_entraste_and_passline_geolocation(self):
+        ld={"@type":"Event","name":"Demo","startDate":"2027-01-02T02:59:00Z","location":{"name":"Chacra","geo":{"latitude":"-34.87661","longitude":"-54.76581"},"address":{"addressCountry":"UY"}}}
+        doc=parse_doc('<script type="application/ld+json">'+json.dumps(ld)+'</script>')
+        for source,url in [("Entraste","https://app.entraste.com/events/demo"),("Passline","https://www.passline.com/eventos/demo")]:
+            e=PARSERS[source](doc,url,NOW,{})
+            self.assertEqual(e["area"],"Balneario Buenos Aires")
+            self.assertTrue(e["locationApproximate"])
+        doc=parse_doc('<h1>Demo</h1><li id="li_fecha_inicio">1 de Enero 2027 - 23:59 hs</li><a href="https://www.google.com/maps/search/?api=1&amp;query=-34.87661,-54.76581"><i class="icon-location"></i><strong>Chacra</strong></a>')
+        e=parse_passline(doc,"https://www.passline.com/eventos/demo",NOW,{})
+        self.assertEqual(e["area"],"Balneario Buenos Aires")
+    def test_map_marker_validation(self):
+        self.assertEqual(map_coordinates("https://www.google.com/maps/place/Chacra/data=!3d-34.87661!4d-54.76581"),(-34.87661,-54.76581))
+        self.assertIsNone(map_coordinates("https://www.google.com/maps/@-34.87661,-54.76581,15z"))
+        self.assertIsNone(map_coordinates("https://fake.example/maps?q=-34.87661,-54.76581"))
+        self.assertIsNone(map_coordinates("https://www.google.com/maps?q=Chacra"))
+        self.assertIsNone(coordinates("NaN",0))
+        self.assertIsNone(event_coordinates(parse_doc('<iframe src="https://www.google.com/maps?q=-34.87,-54.76"></iframe><iframe src="https://www.google.com/maps?q=-34.84,-55.27"></iframe>')))
+    def test_red_broad_category_pagination(self):
+        class Fake:
+            def __init__(self):self.visited=[]
+            def get(self,url,source):
+                self.visited.append(url)
+                if url.endswith(",,,9"):
+                    return '<article><a href="/evento/Unknown/123/">Lugar sin nombre</a></article><a href="/busqueda?,,,9,1">Siguiente</a>'
+                if url.endswith(",,,9,1"):
+                    return '<article><a href="/evento/Field/124/">Carpa junto a ruta 10</a></article>'
+                return '<html></html>'
+        fake=Fake()
+        candidates=discover(fake,"RedTickets",NOW)
+        self.assertIn("https://redtickets.uy/evento/Unknown/123/",candidates)
+        self.assertIn("https://redtickets.uy/evento/Field/124/",candidates)
+        self.assertTrue(any(u.endswith(",,,9,1") for u in fake.visited))
+    def test_red_discovery_keeps_unknown_venues(self):
+        class Fake:
+            def get(self,url,source):
+                if url==SOURCES["RedTickets"]["root"]:return '<article><a href="/evento/Chacra/123/">Chacra sin nombre</a></article>'
+                return '<html></html>'
+        self.assertIn("https://redtickets.uy/evento/Chacra/123/",discover(Fake(),"RedTickets"))
+        self.assertIn("San Vicente",RED_CITIES)
+
 if __name__=="__main__": unittest.main()

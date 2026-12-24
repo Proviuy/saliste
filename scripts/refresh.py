@@ -3,6 +3,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import re
 import sys
 import time
@@ -32,7 +33,27 @@ GROUP = re.compile(r'\b([2-9])\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|parej
 MAX_LINKS = 100
 # RedTickets' public search UI separates the search text, city and category.
 # Category 0 means all categories, not just nightlife.
-RED_CITIES = ["Punta del Este", "Maldonado", "La Barra", "Manantiales", "Faro de José Ignacio", "Departamento de Maldonado", "Balneario Buenos Aires", "José Ignacio", "Piriápolis"]
+RED_CITIES = ["Punta del Este", "Maldonado", "La Barra", "Manantiales", "Faro de José Ignacio", "Departamento de Maldonado", "Balneario Buenos Aires", "José Ignacio", "Piriápolis",
+              "San Vicente", "Santa Mónica", "Edén Rock", "La Juanita", "Punta Ballena", "San Carlos", "Punta Colorada", "Playa Hermosa", "Punta Negra", "Las Flores", "Sauce de Portezuelo", "ESTACION LAS FLORES, MALDONADO", "Estación Las Flores", "El Caracol"]
+# Public RedTickets category values, confirmed in the public filter menu.
+RED_BROAD_CATEGORIES = (9, 30, 3, 7) # Fiestas, Festivales, Música, Especiales
+RED_BROAD_BUDGET = 24
+# Reference points (town centres, not administrative borders). GeoNames /
+# OpenStreetMap via Mapcarta. A 10 km straight-line radius covers rural venues
+# between neighboring coastal towns, without incorporating distant cities.
+AREA_CENTERS = {
+    "Punta del Este": (-34.9632, -54.9440), # https://mapcarta.com/es/Punta_del_Este
+    "Maldonado": (-34.9087, -54.9583), # https://mapcarta.com/es/Maldonado
+    "La Barra": (-34.91459, -54.86141), # https://mapcarta.com/es/19230002
+    "Manantiales": (-34.90591, -54.82386), # https://mapcarta.com/es/19229418
+    "Balneario Buenos Aires": (-34.88840, -54.79311), # https://www.geonames.org/10098425
+    "José Ignacio": (-34.84482, -54.63769), # https://mapcarta.com/es/19230136
+    "Piriápolis": (-34.86287, -55.27471), # https://www.geonames.org/3441074
+}
+NEARBY_RADIUS_KM = 10
+# Only use this known geographic reference for an explicit local address,
+# never as the coordinates of an unnamed venue.
+KNOWN_NEARBY = {"san vicente": (-34.87661, -54.76581)} # https://mapcarta.com/es/N1978309901
 
 def norm(s):
     return "".join(c for c in unicodedata.normalize("NFD", str(s or "").lower()) if not unicodedata.combining(c))
@@ -51,7 +72,7 @@ def area_for(location):
     n = norm(location)
     if "castillo de piria" in n:return "Piriápolis"
     # A department in an address does not prove the city; exclude other localities.
-    for other in ["punta ballena", "san carlos", "solis", "pueblo eden", "el eden", "garzon", "montevideo", "canelones", "atlantida", "rocha", "la paloma", "carmelo", "paysandu", "salto", "sauce de portezuelo", "las flores", "santa monica", "el caracol", "sacromonte", "pan de azucar"]:
+    for other in ["punta ballena", "san carlos", "solis", "pueblo eden", "el eden", "garzon", "montevideo", "canelones", "atlantida", "rocha", "la paloma", "carmelo", "paysandu", "salto", "sauce de portezuelo", "las flores", "santa monica", "el caracol", "sacromonte", "pan de azucar", "san vicente", "eden rock", "la juanita", "banados de jose ignacio", "punta colorada", "playa hermosa", "punta negra"]:
         if re.search(r"\b"+other+r"\b", n):
             return None
     for area in AREAS[:-1]:
@@ -65,6 +86,86 @@ def area_for(location):
     n=re.sub(r"\b(?:departamento|depto\.?) de maldonado\b", "", n)
     if re.search(r"\bmaldonado\b",n): return "Maldonado"
     return None
+
+def coordinates(lat, lon):
+    """Accept actual numeric coordinates, never addresses or a map API key."""
+    try:
+        if isinstance(lat,bool) or isinstance(lon,bool):return None
+        lat,lon=float(lat),float(lon)
+        if math.isfinite(lat) and math.isfinite(lon) and -90<=lat<=90 and -180<=lon<=180 and (lat,lon)!=(0,0):
+            return (lat,lon)
+    except (ValueError,TypeError): pass
+    return None
+
+def coordinate_pair(value):
+    m=re.fullmatch(r"\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*",str(value or ""))
+    return coordinates(*m.groups()) if m else None
+
+def map_coordinates(url):
+    """Read an explicit map marker from publicly published map URLs, offline.
+    A Google Maps @lat,lng viewport is not necessarily a location marker.
+    Shortened URLs, plain addresses and viewport centres are intentionally ignored.
+    """
+    try:
+        p=urllib.parse.urlsplit(url)
+        if p.scheme not in {"https","http"}:return None
+        query=urllib.parse.parse_qs(p.query)
+        if p.hostname in {"www.google.com","maps.google.com","google.com","www.google.com.uy","maps.google.com.uy"} and (p.path.startswith("/maps") or p.hostname.startswith("maps.")):
+            for key in ("q","query"):
+                if key in query and (point:=coordinate_pair(query[key][0])):return point
+            # Google Maps place embeds share an explicit !3d latitude !4d longitude.
+            match=re.search(r"!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)",urllib.parse.unquote(url))
+            return coordinates(*match.groups()) if match else None
+        if p.hostname in {"www.openstreetmap.org","openstreetmap.org"}:
+            return coordinates(query.get("mlat",[None])[0],query.get("mlon",[None])[0])
+    except (TypeError,ValueError):pass
+    return None
+
+def event_coordinates(doc, location=None, address_link=None):
+    # Structured event Place.geo is authoritative. Otherwise prefer the
+    # event's address link, map embeds, then unambiguous public map links.
+    if isinstance(location,dict):
+        for item in [location.get("geo"),location]:
+            if isinstance(item,dict):
+                point=coordinates(item.get("latitude",item.get("lat")),item.get("longitude",item.get("lng",item.get("lon"))))
+                if point:return point
+        if isinstance(location.get("hasMap"),str):
+            point=map_coordinates(location["hasMap"])
+            if point:return point
+    if address_link is not None:
+        point=map_coordinates(address_link.get("href",""))
+        if point:return point
+    for urls in (doc.xpath('//iframe/@src|//iframe/@data-src'),doc.xpath('//a[@href]/@href')):
+        points=list(dict.fromkeys(p for u in urls if (p:=map_coordinates(u))))
+        if points:
+            # Multiple distinct map pins can describe unrelated locations.
+            if all(distance_km(points[0],p)<=0.25 for p in points[1:]):return points[0]
+            return None
+    return None
+
+def distance_km(a,b):
+    lat1,lon1,lat2,lon2=map(math.radians,(*a,*b))
+    h=math.sin((lat2-lat1)/2)**2+math.cos(lat1)*math.cos(lat2)*math.sin((lon2-lon1)/2)**2
+    return 6371.0088*2*math.asin(min(1,math.sqrt(h)))
+
+def location_area(location,point=None):
+    """Return locality, approximate classification flag; do not geocode guesses."""
+    named=area_for(location)
+    n=norm(location)
+    if point is not None:
+        distances={area:distance_km(point,center) for area,center in AREA_CENTERS.items()}
+        closest=min(distances,key=distances.get)
+        if distances[closest]>NEARBY_RADIUS_KM:return None,False
+        # Preserve a specific known location within range. "Maldonado" often
+        # merely means the department, so prefer the nearest point for it.
+        if named and named!="Maldonado" and distances[named]<=NEARBY_RADIUS_KM:return named,False
+        return closest,named!=closest
+    if named:return named,False
+    if re.search(r"\b(?:maldonado|uruguay)\b",n):
+        for alias,center in KNOWN_NEARBY.items():
+            if re.search(r"\b"+re.escape(alias)+r"\b",n):
+                return min(AREA_CENTERS,key=lambda area:distance_km(center,AREA_CENTERS[area])),True
+    return None,False
 
 def canonical(url, source, base=None):
     try:
@@ -170,15 +271,18 @@ def category(title, description=""):
         if re.search(pat,n): return c
     return "Fiesta" if re.search(r"fiesta|nye|navidad|bresh|blavicio|reggaeton|night|party|boliche",n) else "Otros"
 
-def make_event(source,url,title,location,venue,date,time_,image,tickets,now,old=None,description="",end_date=None,end_time=None):
+def make_event(source,url,title,location,venue,date,time_,image,tickets,now,old=None,description="",end_date=None,end_time=None,point=None):
     old=old or {}
-    area=area_for(location)
+    area,approximate=location_area(location,point)
     if not area or not title or not date: return None
-    if old.get("area") and (area=="Maldonado" or area==old.get("area")): area=old["area"]
+    if point is None and not approximate and old.get("area") and (area=="Maldonado" or area==old.get("area")): area=old["area"]
     old_id=old.get("id")
     identity=event_key({"source":source,"url":url})
     if not identity: return None
-    e={"id":old_id or source.lower()+"-"+identity[1],"title":clean(title),"area":old.get("area",area) if old.get("area")==area else area,"venue":old.get("venue") or clean(venue) or area,"date":date,"time":time_ or "", "timeZone":"America/Montevideo", "source":source,"url":url,"image":safe_image(image) or safe_image(old.get("image","")),"category":old.get("category") or category(title,description),"checkedAt":old.get("checkedAt",now.date().isoformat()),"tickets":old.get("tickets") or []}
+    e={"id":old_id or source.lower()+"-"+identity[1],"title":clean(title),"area":old.get("area",area) if old.get("area")==area else area,"venue":(clean(venue) if approximate else old.get("venue") or clean(venue)) or clean(location) or "Ubicación publicada en el mapa","date":date,"time":time_ or "", "timeZone":"America/Montevideo", "source":source,"url":url,"image":safe_image(image) or safe_image(old.get("image","")),"category":old.get("category") or category(title,description),"checkedAt":old.get("checkedAt",now.date().isoformat()),"tickets":old.get("tickets") or []}
+    if point is not None:
+        e["coordinates"]={"lat":point[0],"lon":point[1]}
+    if approximate:e["locationApproximate"]=True
     if end_date and end_date>=date:
         e["endDate"]=end_date
         if end_time: e["endAt"]=dt.datetime.fromisoformat(end_date+"T"+end_time).replace(tzinfo=ZONE).isoformat(timespec="seconds")
@@ -205,7 +309,8 @@ def parse_entraste(doc,url,now,old):
     if addr.get("addressCountry") not in (None,"UY","Uruguay"): return None
     venue=loc.get("name","")
     location=" ".join(str(x) for x in (addr.get("addressLocality",""),addr.get("streetAddress",""),venue))
-    if not area_for(location): return None
+    point=event_coordinates(doc,loc)
+    if not location_area(location,point)[0]: return None
     start=dates_from_iso(ld.get("startDate")); end=dates_from_iso(ld.get("endDate"))
     if not start: raise ValueError("Fecha no reconocida")
     rows=doc.xpath('//*[@data-testid="ticket-card-grid"]')
@@ -225,7 +330,7 @@ def parse_entraste(doc,url,now,old):
         tickets=[]
     images=ld.get("image") or []
     image=images[0] if isinstance(images,list) and images else images if isinstance(images,str) else ""
-    e=make_event("Entraste",url,ld.get("name",""),location,venue,*start,image,tickets,now,old,ld.get("description",""),end[0] if end else None,end[1] if end else None)
+    e=make_event("Entraste",url,ld.get("name",""),location,venue,*start,image,tickets,now,old,ld.get("description",""),end[0] if end else None,end[1] if end else None,point=point)
     if e and isinstance(ld.get("offers"),dict) and ld["offers"].get("availability","").endswith("SoldOut"): e["availability"]="sold_out"
     return e
 
@@ -234,8 +339,9 @@ def parse_red(doc,url,now,old,rendered=False):
     location=xtext(doc,'//*[contains(@id,"TXTADDRESS")]/text()')
     date_str=xtext(doc,'//*[contains(@id,"TXTDATELONG")]/text()')
     image=xtext(doc,'//meta[@property="og:image"]/@content')
-    if not title or not location or not date_str: raise ValueError("Ficha RedTickets incompleta")
-    if not area_for(location): return None
+    point=event_coordinates(doc)
+    if not title or not date_str or (not location and point is None): raise ValueError("Ficha RedTickets incompleta")
+    if not location_area(location,point)[0]: return None
     start=dates_from_text(date_str,now.date())
     span=date_range(date_str)
     if not start and span:start=(span[0],"")
@@ -266,7 +372,7 @@ def parse_red(doc,url,now,old,rendered=False):
             if t: tickets.append(t)
         if not tickets: tickets=None
     description=xtext(doc,'//*[@id="W0010MAINTABLE"]') or xtext(doc,'//meta[@property="og:description"]/@content')
-    e=make_event("RedTickets",url,title,location,location,*start,image,tickets,now,old,description,end_date=span[1] if span else (future_dates[-1] if len(future_dates)>1 else None))
+    e=make_event("RedTickets",url,title,location,location,*start,image,tickets,now,old,description,end_date=span[1] if span else (future_dates[-1] if len(future_dates)>1 else None),point=point)
     if e and span:
         e["dateRange"]=True
         e["endDate"]=span[1]
@@ -280,11 +386,13 @@ def parse_passline(doc,url,now,old):
     title=xtext(doc,'//h1[1]') or xtext(doc,'//meta[@property="og:title"]/@content')
     # Prefer structured public location if present; otherwise the address immediately near the title.
     ld=next(json_events(doc),None)
+    point=None
     if ld:
         loc=ld.get("location") or {}; addr=loc.get("address") or {}
         if not isinstance(addr,dict): addr={"streetAddress":addr}
         if addr.get("addressCountry") not in (None,"UY","Uruguay"): return None
         venue=loc.get("name",""); location=" ".join(str(v) for v in addr.values())+" "+venue
+        point=event_coordinates(doc,loc)
         start=dates_from_iso(ld.get("startDate")); title=ld.get("name",title)
         images=ld.get("image") or []
         image=images[0] if isinstance(images,list) and images else images if isinstance(images,str) else ""
@@ -294,6 +402,7 @@ def parse_passline(doc,url,now,old):
         addr=doc.xpath('//a[i[contains(concat(" ",normalize-space(@class)," ")," icon-location ")]]')
         date_text=xtext(doc,'//*[@id="li_fecha_inicio"]')
         if addr and date_text:
+            point=event_coordinates(doc,address_link=addr[0])
             location=clean(addr[0].text_content())
             venue=xtext(addr[0],'.//strong[1]') or location
             start=dates_from_text(date_text,now.date())
@@ -306,12 +415,13 @@ def parse_passline(doc,url,now,old):
                 if "Uruguay" in value and dates_from_text(value,now.date()): break
                 if header.getparent() is not None: header=header.getparent()
             lines=[clean(t) for t in header.itertext() if clean(t)]
-            addresses=[t for t in lines if "uruguay" in norm(t) and area_for(t)]
+            point=event_coordinates(doc)
+            addresses=[t for t in lines if "uruguay" in norm(t) and location_area(t,point)[0]]
             if not addresses: return None
             location=addresses[0]; venue=old.get("venue",location)
             start=dates_from_text(clean(header.text_content()),now.date())
         image=xtext(doc,'//meta[@property="og:image"]/@content')
-    if not start or not area_for(location): return None
+    if not start or not location_area(location,point)[0]: return None
     rows=doc.xpath('//tr[td and (td//select or contains(translate(., "AGOTADO", "agotado"),"agotado"))]')
     tickets=None
     if rows:
@@ -332,7 +442,7 @@ def parse_passline(doc,url,now,old):
             t=ticket(name,explicit_price(value,default=currency if currency in {"USD","UYU"} else None),status,name)
             if t: tickets.append(t)
     age=re.search(r"\(\+(\d{2})\)",title)
-    e=make_event("Passline",url,re.sub(r"\s*\(\+\d{2}\)\s*$","",title),location,venue,*start,image,tickets,now,old)
+    e=make_event("Passline",url,re.sub(r"\s*\(\+\d{2}\)\s*$","",title),location,venue,*start,image,tickets,now,old,point=point)
     if e and age:e["age"]=int(age[1])
     return e
 
@@ -342,7 +452,7 @@ class AccessDenied(Exception): pass
 class Fetcher:
     def __init__(self):
         self.robots={}; self.blocked=set()
-    def render_red(self,url):
+    def render_red(self,url,location_only=False):
         if "RedTickets" in self.blocked: raise AccessDenied("Fuente detenida")
         from playwright.sync_api import sync_playwright
         if not getattr(self,"red_page",None):
@@ -356,6 +466,11 @@ class Fetcher:
         if urllib.parse.urlsplit(page.url).hostname not in SOURCES["RedTickets"]["hosts"]: raise AccessDenied("Redirección fuera de fuente")
         if re.search(r"security verification|just a moment|captcha",page.title()+" "+page.locator("body").inner_text()[:1200],re.I):
             self.blocked.add("RedTickets"); raise AccessDenied("Verificación de seguridad")
+        if location_only:
+            try:
+                page.locator('iframe[src*="google.com/maps"],iframe[src*="openstreetmap.org"]').first.wait_for(state="attached",timeout=4000)
+            except Exception:pass
+            return parse_doc(page.content())
         # Wait until the public selector populates. If one date and time are shown,
         # its options are the published tiers. Never select tickets or submit forms.
         try:
@@ -401,7 +516,7 @@ class Fetcher:
 
 def links(doc,source,base,filter_location=False):
     found=[]
-    for a in doc.xpath('//a[@href]'):
+    for a in doc.xpath('.//a[@href]'):
         url=canonical(a.get("href"),source,base)
         if not url: continue
         if filter_location:
@@ -448,24 +563,32 @@ def red_city_url(city):
     return "https://www.redtickets.uy/busqueda?,,"+urllib.parse.quote(city,safe="")+",0"
 
 def red_city_links(fetcher,city):
-    root=red_city_url(city)
+    return red_search_links(fetcher,red_city_url(city))[0]
+
+def red_search_links(fetcher,root):
     root_query=urllib.parse.unquote(urllib.parse.urlsplit(root).query)
-    queue=[root]; seen=set(); found=[]
+    queue=[root]; seen=set(); found=[]; likely=[]
     while queue and len(seen)<12:
         q=queue.pop(0)
         if q in seen:continue
         seen.add(q)
         doc=parse_doc(fetcher.get(q,"RedTickets"))
         found.extend(links(doc,"RedTickets",q))
+        for article in doc.xpath('//article'):
+            label=norm(article.text_content())
+            # Prioritize possible local rural venues, but never use hints
+            # as evidence of their geographic location.
+            if area_for(label) or re.search(r"\b(chacra|carpa|campo|san vicente|santa monica|eden rock|ruta 10|ruta 104|ruta 9|balneario|punta ballena|punta colorada)\b",label):
+                likely.extend(links(article,"RedTickets",q))
         for href in doc.xpath('//a[@href]/@href'):
             p=urllib.parse.urlsplit(urllib.parse.urljoin(q,href))
             query=urllib.parse.unquote(p.query)
             if p.scheme=="https" and p.hostname in SOURCES["RedTickets"]["hosts"] and p.path=="/busqueda" and re.fullmatch(re.escape(root_query)+r",\d+",query):
                 page=urllib.parse.urlunsplit((p.scheme,p.netloc,p.path,p.query,""))
                 if page not in seen and page not in queue:queue.append(page)
-    return list(dict.fromkeys(found))
+    return list(dict.fromkeys(found)),list(dict.fromkeys(likely))
 
-def discover(fetcher,source):
+def discover(fetcher,source,now=None):
     root=SOURCES[source]["root"]
     if source=="Passline": return passline_listing(fetcher)
     doc=parse_doc(fetcher.get(root,source))
@@ -478,6 +601,26 @@ def discover(fetcher,source):
         try: found.extend(red_city_links(fetcher,city))
         except AccessDenied: raise
         except Exception as e: print(f"RedTickets búsqueda {city}: {e}",file=sys.stderr)
+    # Never discard an unfamiliar venue based only on its card text. The
+    # event detail may have a map even when the list has no recognized city.
+    found.extend(links(doc,source,root))
+    # The official category filter works without a selected city. Scan its
+    # published pages as an additional discovery route. Only a rotating
+    # bounded slice of unfamiliar national listings is probed each hour.
+    broad=[]
+    for category_id in RED_BROAD_CATEGORIES:
+        try:
+            category_links,likely=red_search_links(fetcher,"https://www.redtickets.uy/busqueda?,,,"+str(category_id))
+            found.extend(likely)
+            broad.extend(category_links)
+        except AccessDenied: raise
+        except Exception as e: print(f"RedTickets categoría {category_id}: {e}",file=sys.stderr)
+    existing=set(found)
+    broad=list(dict.fromkeys(u for u in broad if u not in existing))
+    if broad:
+        slot=int((now or dt.datetime.now(ZONE)).timestamp())//3600
+        start=(slot*RED_BROAD_BUDGET)%len(broad)
+        found.extend((broad[start:]+broad[:start])[:RED_BROAD_BUDGET])
     return list(dict.fromkeys(found))
 
 def merge(data, source, updates, now):
@@ -547,7 +690,7 @@ def refresh(data,fetcher,now):
         existing={event_key(e):e for e in data["events"] if e["source"]==source and (e.get("endDate") or e["date"])>=now.date().isoformat()}
         candidates=[]; discovery=False; errors=0
         try:
-            candidates=discover(fetcher,source)
+            candidates=discover(fetcher,source,now)
             report["discovered"]=len(candidates)
             discovery=bool(candidates)
         except Exception as e:
@@ -555,7 +698,7 @@ def refresh(data,fetcher,now):
             errors+=1
             if isinstance(e,AccessDenied): fetcher.blocked.add(source)
         urls=refresh_urls(existing,candidates,now)
-        updates={}
+        updates={}; map_render_budget=8
         for u in urls:
             if source in fetcher.blocked: break
             key=event_key({"source":source,"url":u})
@@ -563,11 +706,24 @@ def refresh(data,fetcher,now):
             try:
                 doc=parse_doc(fetcher.get(u,source))
                 e=PARSERS[source](doc,u,now,existing.get(key))
+                if source=="RedTickets" and e is None and map_render_budget and event_coordinates(doc) is None:
+                    # Map widgets can populate only after the normal event page loads.
+                    # Limit additional browser reads to plausible local addresses.
+                    address=norm(xtext(doc,'//*[contains(@id,"TXTADDRESS")]/text()'))
+                    if re.search(r"\b(maldonado|san vicente|santa monica|eden rock|ruta 10|ruta 104|chacra|carpa|campo|punta ballena|punta colorada)\b",address):
+                        map_render_budget-=1
+                        rendered=fetcher.render_red(u,location_only=True)
+                        if rendered is not None:e=parse_red(rendered,u,now,existing.get(key),rendered=True)
                 if source=="RedTickets" and isinstance(e,dict) and e.get("priceCheckedAt")!=data["lastAttemptAt"]:
                     rendered=fetcher.render_red(u)
                     if rendered is not None:
                         fresh=parse_red(rendered,u,now,existing.get(key),rendered=True)
-                        if fresh is not None: e=fresh
+                        if isinstance(fresh,dict):
+                            if e.get("coordinates") and not fresh.get("coordinates"):
+                                for field in ("area","venue","coordinates","locationApproximate"):
+                                    if field in e:fresh[field]=e[field]
+                            e=fresh
+                        elif fresh is not None:e=fresh
                 report["checked"]+=1
                 if e=="removed" or isinstance(e,dict): updates[key]=e
                 if isinstance(e,dict) and e.get("priceCheckedAt")==data["lastAttemptAt"]: report["priceChecked"]+=1

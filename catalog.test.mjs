@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {minTicket,localDay,getEvents,matchPeriod,AREAS,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState} from './catalog.mjs';
+import {minTicket,localDay,getEvents,matchPeriod,AREAS,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState,areaLabel,mapsUrl} from './catalog.mjs';
 const t=(name,amount,options={})=>({name,amount,currency:'UYU',status:'available',public:true,minQuantity:1,...options});
 test('ignora agotadas, puntos, códigos, packs y canjes',()=>{const e={tickets:[t('Primera tanda',20,{status:'sold_out'}),t('Canje Santander',0),t('Cortesía',0),t('Promo 2x1',10,{minQuantity:2}),t('Entrada con código',15),t('Entrada general',900),t('VIP',1200)]};assert.equal(minTicket(e).amount,900)});
 test('cero no significa gratis salvo validación pública explícita',()=>{assert.equal(minTicket({tickets:[t('Sin verificar',0)]}),null);assert.equal(minTicket({tickets:[t('Acceso libre',0,{freeForAll:true})]}).amount,0)});
@@ -52,4 +52,14 @@ test('Piriápolis, fechas múltiples y promociones x2 no alteran el precio indiv
  assert.equal(groupPromos({tickets:[t('Pack 2 fechas',70)]}).length,0);
  assert(matchPeriod({date:'2026-12-31',endDate:'2027-01-01',dateRange:true},'today','2027-01-01'));
  assert(isSafeUrl('https://www.passline.com/imagenes/eventos/123-rec.jpg','image'));
+});
+
+test('chacra cercana aparece en el filtro de la localidad y abre su pin real',()=>{
+  const e={id:'demo',title:'Fiesta de prueba',venue:'Chacra sin nombre',area:'Balneario Buenos Aires',date:'2027-01-01',locationApproximate:true,coordinates:{lat:-34.87661,lon:-54.76581},tickets:[]};
+  const state={query:'',area:'Balneario Buenos Aires',period:'all',category:'all',source:'all',currency:'all',sort:'date'};
+  assert.equal(getEvents([e],state,'2026-12-24').length,1);
+  assert.equal(areaLabel(e),'Cerca de Balneario Buenos Aires');
+  assert.equal(new URL(mapsUrl(e)).searchParams.get('query'),'-34.87661,-54.76581');
+  assert.equal(areaLabel({...e,locationApproximate:false}),'Balneario Buenos Aires');
+  assert.match(new URL(mapsUrl({...e,coordinates:null})).searchParams.get('query'),/Chacra sin nombre/);
 });

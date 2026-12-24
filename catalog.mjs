@@ -1,6 +1,13 @@
 export const AREAS=['Punta del Este','Maldonado','La Barra','Manantiales','Balneario Buenos Aires','José Ignacio','Piriápolis'];
 export const SOURCES=['Entraste','Passline','RedTickets'];
 export const TZ='America/Montevideo';
+export const areaLabel=e=>e.locationApproximate===true?'Cerca de '+e.area:e.area;
+export function mapsUrl(e){
+  const {lat,lon}=e.coordinates||{};
+  const valid=Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180&&(lat!==0||lon!==0);
+  const query=valid?lat+','+lon:e.venue+', '+e.area+', Maldonado, Uruguay';
+  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query);
+}
 export function localDay(date=new Date()) {
   const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).map(p=>[p.type,p.value]));
   return parts.year+'-'+parts.month+'-'+parts.day;
