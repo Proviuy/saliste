@@ -95,6 +95,36 @@ class TestRefresh(unittest.TestCase):
         self.assertEqual((e["area"],e["date"],e["time"]),("Punta del Este","2027-01-07","17:00"))
         self.assertEqual((e["tickets"][0]["amount"],e["tickets"][0]["currency"],e["tickets"][0]["status"]),(2000,"UYU","available"))
         self.assertTrue(e["image"])
+    def test_passline_venue_and_producer_discovery(self):
+        known="https://www.passline.com/eventos/sun"
+        pink="https://www.passline.com/eventos/pnk-plop-on-sea-fiesta-en-el-yate"
+        producer="https://www.passline.com/productora/example"
+        class Fake:
+            def __init__(self):self.visited=[]
+            def get(self,url,source):
+                self.visited.append(url)
+                if url==known:return '<a href="/productora/example">Más eventos</a><a href="https://fake.example/venue/bad">Bad</a>'
+                if url==PASSLINE_LISTINGS[0]:return '<html><a href="/eventos/pnk-plop-on-sea-fiesta-en-el-yate">P!NK + PLOP!</a></html>'
+                if url==producer:return '<html><a href="/eventos/other">Another</a></html>'
+                return '<html></html>'
+        f=Fake()
+        urls=discover(f,"Passline",NOW,[known])
+        self.assertIn(pink,urls)
+        self.assertIn("https://www.passline.com/eventos/other",urls)
+        self.assertNotIn(SOURCES["Passline"]["root"],f.visited)
+        self.assertNotIn("https://fake.example/venue/bad",f.visited)
+        passline_read(f,known)
+        self.assertEqual(f.visited.count(known),1)
+    def test_passline_unreadable_price_preserves_verified_ticket(self):
+        doc=parse_doc('<h1>Fiesta</h1><li id="li_fecha_inicio">8 de Enero 2027 - 23:00 hrs.</li><a><i class="icon-location"></i>Punta del Este</a><table><tr><td>General</td><td>$1.800.-</td><td><select><option value="1|12">1</option></select></td></tr></table>')
+        old={"tickets":[{"amount":1800,"currency":"UYU","status":"available"}],"priceCheckedAt":"2026-12-24T09:00:00-03:00"}
+        e=parse_passline(doc,"https://www.passline.com/eventos/demo",NOW,old)
+        self.assertEqual(e["tickets"],old["tickets"])
+        self.assertEqual(e["priceCheckedAt"],old["priceCheckedAt"])
+    def test_passline_stops_on_access_denial(self):
+        class Fake:
+            def get(self,url,source):raise AccessDenied("robots")
+        with self.assertRaises(AccessDenied):discover(Fake(),"Passline",NOW)
     def test_refresh_budget_preserves_discovery(self):
         existing={i:{"url":f"known-{i}"} for i in range(120)}
         candidates=[f"new-{i}" for i in range(100)]

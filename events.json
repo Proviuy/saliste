@@ -3667,6 +3667,48 @@
       "notes": "Apto para todo público según RedTickets."
     },
     {
+      "id": "passline-pnk-plop-on-sea-fiesta-en-el-yate",
+      "title": "P!NK + PLOP! ON SEA - Fiesta en el yate 🛥️💘",
+      "area": "Punta del Este",
+      "venue": "Puerto de Punta del Este (Barco)",
+      "date": "2027-01-08",
+      "time": "23:00",
+      "timeZone": "America/Montevideo",
+      "source": "Passline",
+      "url": "https://www.passline.com/eventos/pnk-plop-on-sea-fiesta-en-el-yate",
+      "image": "https://www.passline.com/imagenes/eventos/pnk-plop-on-sea-fiesta-en-el-yate-589477-rec.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "General",
+          "amount": 1800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Acceso al piso inferior, con barra de tragos y baños."
+        },
+        {
+          "name": "VIP",
+          "amount": 2200,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Acceso a ambos pisos del barco."
+        }
+      ],
+      "priceCheckedAt": "2026-12-24T09:53:26-03:00",
+      "age": 18
+    },
+    {
       "id": "redtickets-35765",
       "title": "La Penultima - La Rinconada 08/01",
       "area": "Piriápolis",
@@ -4949,6 +4991,6 @@
       "lastSuccessAt": "2026-12-24T08:53:56-03:00"
     }
   },
-  "publishedAt": "2026-12-24T08:53:56-03:00",
+  "publishedAt": "2026-12-24T09:53:26-03:00",
   "timeZone": "America/Montevideo"
 }

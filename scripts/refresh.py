@@ -31,6 +31,14 @@ AGENT = "Saliste/1.0 (+https://github.com/Proviuy/saliste)"
 RESTRICTED = re.compile(r'\b(canje|puntos|santander|itau|cortesia|invitacion|codigo|cupon|socios?|clientes?|club el pais|la diaria|members?|millas|parking|estacionamiento|guardarropa|locker)\b', re.I)
 GROUP = re.compile(r'\b([2-9])\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+([2-9])\s+personas|\bmin(?:imo)?\.?\s*[:=]?\s*([2-9])|\b[x×]\s*([2-9])\b', re.I)
 MAX_LINKS = 100
+# Public venue catalogues linked by official Passline event pages.
+PASSLINE_LISTINGS = (
+    "https://www.passline.com/venue/puerto-de-punta-del-este-barco",
+    "https://www.passline.com/venue/huma-rooftop-bar-lounge",
+    "https://www.passline.com/venue/narbona",
+)
+PASSLINE_LIST_BUDGET = 24
+PASSLINE_KNOWN_BUDGET = 16
 # RedTickets' public search UI separates the search text, city and category.
 # Category 0 means all categories, not just nightlife.
 RED_CITIES = ["Punta del Este", "Maldonado", "La Barra", "Manantiales", "Faro de José Ignacio", "Departamento de Maldonado", "Balneario Buenos Aires", "José Ignacio", "Piriápolis",
@@ -441,6 +449,7 @@ def parse_passline(doc,url,now,old):
             # Passline sometimes uses an unqualified dollar sign. Don't infer its currency.
             t=ticket(name,explicit_price(value,default=currency if currency in {"USD","UYU"} else None),status,name)
             if t: tickets.append(t)
+        if not tickets: tickets=None  # Unreadable prices are not evidence of sold-out tickets.
     age=re.search(r"\(\+(\d{2})\)",title)
     e=make_event("Passline",url,re.sub(r"\s*\(\+\d{2}\)\s*$","",title),location,venue,*start,image,tickets,now,old,point=point)
     if e and age:e["age"]=int(age[1])
@@ -527,37 +536,62 @@ def links(doc,source,base,filter_location=False):
         if url not in found: found.append(url)
     return found
 
-def passline_listing(fetcher):
-    # Only access public catalogue pages. Stop on challenge or robots denial.
-    home=SOURCES["Passline"]["root"]
-    d=parse_doc(fetcher.get(home,"Passline"))
-    direct=links(d,"Passline",home)
-    # If accessible on the same official site, collect the public events
-    # listing as well. Access-denied handling remains unchanged.
-    listing="https://home.passline.com/eventos.php"
-    if any(urllib.parse.urljoin(home,a)==listing for a in d.xpath('//a[@href]/@href')):
-        direct.extend(links(parse_doc(fetcher.get(listing,"Passline")),"Passline",listing))
-    if direct: return list(dict.fromkeys(direct))
-    # The public country selector is a button, not a static hyperlink.
-    # Use the official page normally, without login or anti-bot bypass.
-    target=urllib.parse.urljoin(home,"home")
-    fetcher.get(target,"Passline") # honor robots and stop if security verification
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        browser=p.chromium.launch(headless=True)
+def passline_read(fetcher,url):
+    # Reuse public event pages already read during discovery in this refresh.
+    if not hasattr(fetcher,"passline_docs"): fetcher.passline_docs={}
+    if url not in fetcher.passline_docs:
+        fetcher.passline_docs[url]=parse_doc(fetcher.get(url,"Passline"))
+    return fetcher.passline_docs[url]
+
+def passline_related(doc,base):
+    """Only explicit public venue/producer links on the official event site."""
+    result=[]
+    for href in doc.xpath('//a[@href]/@href'):
         try:
-            ctx=browser.new_context(user_agent=AGENT)
-            page=ctx.new_page()
-            page.goto(home,wait_until="domcontentloaded",timeout=20000)
-            if re.search(r"security verification|just a moment|captcha",page.title()+" "+page.locator("body").inner_text()[:1000],re.I): raise AccessDenied("Verificación de seguridad")
-            btn=page.locator('button[data-slug="uruguay"]')
-            if btn.count()==1:
-                btn.click(timeout=5000)
-                page.wait_for_timeout(2500)
-            if re.search(r"security verification|just a moment|captcha",page.title()+" "+page.locator("body").inner_text()[:1000],re.I): raise AccessDenied("Verificación de seguridad")
-            if urllib.parse.urlsplit(page.url).hostname not in SOURCES["Passline"]["hosts"]: raise AccessDenied("Redirección fuera de fuente")
-            return links(parse_doc(page.content()),"Passline",page.url)
-        finally: browser.close()
+            p=urllib.parse.urlsplit(urllib.parse.urljoin(base,href))
+            if p.scheme not in {"https","http"} or p.hostname not in {"www.passline.com","passline.com"} or p.username or p.password or p.port not in (None,443,80):continue
+            if not re.fullmatch(r"/(?:venue|productora)/[A-Za-z0-9_-]+/?",p.path):continue
+            u="https://www.passline.com"+p.path.rstrip("/")
+            if u not in result:result.append(u)
+        except (ValueError,TypeError):continue
+    return result
+
+def passline_listing(fetcher,known=(),now=None):
+    # Discover via published venue calendars and the local events we already
+    # know. Respect robots.txt / access restrictions; never bypass a challenge.
+    slot=int((now or dt.datetime.now(ZONE)).timestamp())//3600
+    existing=list(dict.fromkeys(u for v in known if (u:=canonical(v,"Passline"))))
+    if len(existing)>PASSLINE_KNOWN_BUDGET:
+        start=(slot*PASSLINE_KNOWN_BUDGET)%len(existing)
+        existing=(existing[start:]+existing[:start])[:PASSLINE_KNOWN_BUDGET]
+    queue=list(PASSLINE_LISTINGS)
+    found=[]; seen=set()
+    # Known event pages link to more shows by the same venue and producer.
+    for u in existing:
+        try:
+            doc=passline_read(fetcher,u)
+            for v in passline_related(doc,u):
+                if v not in queue:queue.append(v)
+        except AccessDenied:raise
+        except Exception as e:print(f"Passline ficha {u}: {e}",file=sys.stderr)
+    # Always inspect the confirmed venue calendars; rotate other calendars
+    # if their number grows beyond the hourly budget.
+    other=queue[len(PASSLINE_LISTINGS):]
+    budget=PASSLINE_LIST_BUDGET-len(PASSLINE_LISTINGS)
+    if len(other)>budget:
+        start=(slot*budget)%len(other)
+        queue=list(PASSLINE_LISTINGS)+(other[start:]+other[:start])[:budget]
+    for u in queue:
+        if u in seen:continue
+        seen.add(u)
+        try:
+            doc=passline_read(fetcher,u)
+            found.extend(links(doc,"Passline",u))
+        except AccessDenied:raise
+        except Exception as e:print(f"Passline cartelera {u}: {e}",file=sys.stderr)
+    # The event parser independently verifies geographic eligibility and date.
+    return list(dict.fromkeys(found))
+
 
 def red_city_url(city):
     return "https://www.redtickets.uy/busqueda?,,"+urllib.parse.quote(city,safe="")+",0"
@@ -588,9 +622,9 @@ def red_search_links(fetcher,root):
                 if page not in seen and page not in queue:queue.append(page)
     return list(dict.fromkeys(found)),list(dict.fromkeys(likely))
 
-def discover(fetcher,source,now=None):
+def discover(fetcher,source,now=None,known_urls=()):
     root=SOURCES[source]["root"]
-    if source=="Passline": return passline_listing(fetcher)
+    if source=="Passline": return passline_listing(fetcher,known_urls,now)
     doc=parse_doc(fetcher.get(root,source))
     if source=="Entraste": return links(doc,source,root)
     found=links(doc,source,root,filter_location=True)
@@ -690,7 +724,7 @@ def refresh(data,fetcher,now):
         existing={event_key(e):e for e in data["events"] if e["source"]==source and (e.get("endDate") or e["date"])>=now.date().isoformat()}
         candidates=[]; discovery=False; errors=0
         try:
-            candidates=discover(fetcher,source,now)
+            candidates=discover(fetcher,source,now,[e["url"] for e in existing.values()])
             report["discovered"]=len(candidates)
             discovery=bool(candidates)
         except Exception as e:
@@ -704,7 +738,7 @@ def refresh(data,fetcher,now):
             key=event_key({"source":source,"url":u})
             if not key: continue
             try:
-                doc=parse_doc(fetcher.get(u,source))
+                doc=passline_read(fetcher,u) if source=="Passline" else parse_doc(fetcher.get(u,source))
                 e=PARSERS[source](doc,u,now,existing.get(key))
                 if source=="RedTickets" and e is None and map_render_budget and event_coordinates(doc) is None:
                     # Map widgets can populate only after the normal event page loads.
