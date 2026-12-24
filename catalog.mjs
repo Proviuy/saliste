@@ -11,7 +11,7 @@ export function minTicket(event) {
   if(!Array.isArray(event.tickets))return null;
   const eligible=event.tickets.filter(t=>{
     const text=normalize([t.name,t.condition,t.description].filter(Boolean).join(' '));
-    const special=/(\bcanje\b|\bpuntos\b|santander|itau|\bcortesia\b|\binvitacion\b|\bcodigo\b|\bcupon\b|\bclientes?\b|\bexclusiv[oa]s? para socios\b|\bmesa\b|\bpack\b|\bcombo\b|[2345]\s*x\s*[1234])/.test(text);
+    const special=/(\bcanje\b|\bpuntos\b|santander|itau|\bcortesia\b|\binvitacion\b|\bcodigo\b|\bcupon\b|\bclientes?\b|\bexclusiv[oa]s? para socios\b|\bmesa\b|\bpack\b|\bcombo\b|\bgrupal\b|\bdoble\b|\bpareja\b|\bduo\b|\bpara [2-9] personas\b|[2345]\s*x\s*[1234])/.test(text);
     return t.status==='available'&&t.public===true&&!special&&Number.isFinite(t.amount)&&t.amount>=0&&['UYU','USD'].includes(t.currency)&&(t.minQuantity??1)===1&&(t.amount!==0||t.freeForAll===true);
   });
   // Never compare numbers in different currencies without an exchange rate.
@@ -60,7 +60,7 @@ export function getEvents(events,state,day=localDay()){
   });
 }
 export function priceText(ticket){if(!ticket)return 'Consultar precio';if(ticket.amount===0)return 'Gratis';return (ticket.currency==='USD'?'US$ ':'$ ')+new Intl.NumberFormat('es-UY',{maximumFractionDigits:2}).format(ticket.amount)}
-export function checkedLabel(date,day=localDay()){return date===day?'Desde':'Último precio'}
+export function checkedLabel(date,day=localDay(),timestamp){if(timestamp){const age=Date.now()-new Date(timestamp).getTime();return age>=0&&age<90*60*1000?'Desde':'Último precio'}return date===day?'Desde':'Último precio'}
 export function isSafeUrl(raw,kind='ticket'){
   try{const u=new URL(raw);if(u.protocol!=='https:')return false;
     const allowed=kind==='image'?['files.redtickets.uy','imagenes.passline.com','storage.googleapis.com','app.entraste.com']:['redtickets.uy','www.redtickets.uy','boleteria.redtickets.uy','www.passline.com','passline.com','app.entraste.com'];return allowed.includes(u.hostname)

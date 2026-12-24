@@ -32,7 +32,7 @@ const toast=msg=>{const el=$('toast');el.textContent=msg;el.hidden=false;clearTi
 function safeImage(event){return isSafeUrl(event.image,'image')?event.image:''}
 function posterMarkup(event){const img=safeImage(event);return '<div class="poster-fallback"><img src="assets/icon-192.png" alt=""><span>Flyer no disponible</span></div>'+(img?'<img class="event-flyer" src="'+esc(img)+'" alt="Flyer de '+esc(event.title)+'" loading="lazy" referrerpolicy="no-referrer">':'')}
 function bindImageFallback(root=document){root.querySelectorAll('img.event-flyer').forEach(img=>{const fail=()=>img.remove();img.addEventListener('error',fail,{once:true});if(img.complete&&img.naturalWidth===0)fail()})}
-function priceMarkup(event){const ticket=minTicket(event);if(!ticket)return '<span class="price-label">Precio</span><span class="price-value unknown">Consultar precio</span>';return '<span class="price-label">'+esc(checkedLabel(event.checkedAt))+'</span><span class="price-value">'+esc(priceText(ticket))+(ticket.amount>0&&ticket.currency==='UYU'?' <span class="currency">UYU</span>':'')+'</span>'+(ticket.condition?'<span class="price-note">'+esc(ticket.condition)+'</span>':'')}
+function priceMarkup(event){const ticket=minTicket(event);if(!ticket)return '<span class="price-label">Precio</span><span class="price-value unknown">Consultar precio</span>';return '<span class="price-label">'+esc(checkedLabel(event.checkedAt,undefined,event.priceCheckedAt))+'</span><span class="price-value">'+esc(priceText(ticket))+(ticket.amount>0&&ticket.currency==='UYU'?' <span class="currency">UYU</span>':'')+'</span>'+(ticket.condition?'<span class="price-note">'+esc(ticket.condition)+'</span>':'')}
 function card(e){
   const day=eventDay(e),saved=favorites.has(e.id);
   const dateLabel=e.nightDate&&e.nightDate!==e.date?prettyDay(e.nightDate)+' → '+prettyDay(e.date):prettyDay(e.date)+' · '+(e.time||'Horario a confirmar');
@@ -64,7 +64,7 @@ function renderDetail(id){
  const e=catalog.events.find(e=>e.id===id);if(!e)return;
  const ticket=minTicket(e),saved=favorites.has(id),img=safeImage(e);
  const detailDate=e.nightDate&&e.nightDate!==e.date?fullDay(e.nightDate)+' → '+prettyDay(e.date):fullDay(e.date);
- const priceNote=ticket?('Entrada individual pública: '+ticket.name+'. '+(ticket.condition?ticket.condition+'. ':'')+'Última revisión: '+e.checkedAt.split('-').reverse().join('/')+'. Puede variar y no necesariamente incluye cargos.'):'No pudimos confirmar un precio individual disponible. Consultá directamente en la ticketera.';
+ const priceNote=ticket?('Entrada individual pública: '+ticket.name+'. '+(ticket.condition?ticket.condition+'. ':'')+'Última revisión: '+(e.priceCheckedAt?new Date(e.priceCheckedAt).toLocaleString('es-UY',{timeZone:'America/Montevideo'}):e.checkedAt.split('-').reverse().join('/'))+'. Puede variar y no necesariamente incluye cargos.'):'No pudimos confirmar un precio individual disponible. Consultá directamente en la ticketera.';
  $('eventDetail').innerHTML='<div class="detail-layout"><div class="detail-image">'+(img?'<img class="event-flyer" src="'+esc(img)+'" alt="Flyer oficial de '+esc(e.title)+'" referrerpolicy="no-referrer">':'<span>Flyer no disponible</span>')+'</div><div class="detail-info"><div class="meta-row"><span>'+esc(e.category)+'</span><span>'+esc(e.source)+'</span></div><h2 id="detailTitle">'+esc(e.title)+'</h2><div class="event-meta">'+icon('calendar')+'<span>'+esc(detailDate)+(e.time?' · '+esc(e.time)+' (hora publicada)':'')+'</span></div><div class="event-meta">'+icon('map')+'<span>'+esc(e.venue)+' · '+esc(e.area)+'</span></div>'+(e.age?'<div class="event-meta"><span>Edad mínima indicada: +'+esc(e.age)+'</span></div>':'')+(e.notes?'<p class="fineprint">'+esc(e.notes)+'</p>':'')+'<div class="price-panel">'+priceMarkup(e)+'<p>'+esc(priceNote)+'</p></div><div class="detail-actions"><a class="primary" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Comprar en '+esc(e.source)+' '+icon('arrow')+'</a><a class="secondary" href="'+esc(mapsUrl(e))+'" target="_blank" rel="noopener noreferrer">'+icon('map')+' Ubicación</a><button class="secondary" type="button" data-fav="'+esc(e.id)+'" aria-pressed="'+saved+'">'+icon('heart')+' '+(saved?'Guardado':'Guardar')+'</button><button class="secondary" type="button" data-share="'+esc(e.id)+'">'+icon('share')+' Compartir</button></div><p class="fineprint">Confirmá fecha, ubicación, edad mínima y disponibilidad en la plataforma oficial antes de comprar.</p></div></div>';
  bindImageFallback($('eventDetail'));
 }
@@ -91,14 +91,50 @@ for(const id of ['eventDialog','aboutDialog']){$(id).addEventListener('click',e=
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
 $('installBtn').onclick=async()=>{if(!installPrompt)return;await installPrompt.prompt();installPrompt=null;$('installBtn').hidden=true};
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;installPrompt=null});
-fetch('events.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
+let catalogLoaded=false,refreshing=false;
+const liveCatalog='https://raw.githubusercontent.com/Proviuy/saliste/main/events.json';
+async function readCatalog(url){
+ const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(12000)});
+ if(!r.ok)throw Error(r.status);
+ const d=await r.json();
+ if(d.schemaVersion!==1||!Array.isArray(d.events)||!d.updatedAt)throw Error('Invalid data');
+ return d;
+}
+function catalogTimestamp(d){return d?.lastAttemptAt||d?.updatedAt||''}
+async function refreshCatalog(){
+ if(refreshing)return;refreshing=true;
+ try{
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem('saliste-live-catalog')||'null')}catch{}
+  const [live,local]=await Promise.allSettled([readCatalog(liveCatalog),readCatalog('events.json')]);
+  const candidates=[live.status==='fulfilled'?live.value:null,local.status==='fulfilled'?local.value:null,saved,catalogLoaded?catalog:null].filter(d=>d?.schemaVersion===1&&Array.isArray(d.events)&&d.updatedAt);
+  const data=candidates.sort((a,b)=>catalogTimestamp(b).localeCompare(catalogTimestamp(a)))[0];
+  if(!data)throw Error('No hay catálogo disponible');
+  if(live.status==='fulfilled'&&data===live.value){try{localStorage.setItem('saliste-live-catalog',JSON.stringify(data))}catch{}}
+  if(catalogLoaded&&catalogTimestamp(data)===catalogTimestamp(catalog))return;
+  const selectedCategory=state.category;
+  const firstLoad=!catalogLoaded;
+  catalogLoaded=true;dataError=false;
  if(!Array.isArray(data.events))throw Error('Invalid data');
  catalog={...data,events:data.events.filter(e=>e.id&&e.title&&AREAS.includes(e.area)&&isSafeUrl(e.url))};
  const categories=[...new Set(catalog.events.map(e=>e.category))].sort((a,b)=>a.localeCompare(b,'es'));
  $('category').innerHTML='<option value="all">Todas las categorías</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+ if(categories.includes(selectedCategory))$('category').value=selectedCategory;else state.category='all';
  $('catalogStatus').hidden=!data.updatedAt;
- $('lastUpdate').textContent='Cartelera revisada: '+data.updatedAt.split('-').reverse().join('/')+' · no es disponibilidad en tiempo real';
+ let status='Cartelera revisada: '+data.updatedAt.split('-').reverse().join('/')+' · no es disponibilidad en tiempo real';
+ if(data.lastAttemptAt){
+  const last=new Date(data.lastAttemptAt);
+  const time=Number.isNaN(last.getTime())?'':last.toLocaleString('es-UY',{timeZone:'America/Montevideo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const pending=Object.entries(data.sources||{}).filter(([,s])=>s.status!=='ok').map(([name])=>name);
+  status='Última búsqueda: '+time+' · '+(pending.length?'Revisión parcial: '+pending.join(', '):'Precios sujetos a disponibilidad');
+ }
+ $('lastUpdate').textContent=status;
  render();
- const id=new URLSearchParams(location.search).get('evento');if(id&&catalog.events.some(e=>e.id===id))openDetail(id);
-}).catch(err=>{console.error(err);dataError=true;render()});
+ if(firstLoad){const id=new URLSearchParams(location.search).get('evento');if(id&&catalog.events.some(e=>e.id===id))openDetail(id);}
+ }catch(err){console.error(err);if(!catalogLoaded){dataError=true;render()}}
+ finally{refreshing=false}
+}
+refreshCatalog();
+setInterval(()=>{if(!document.hidden)refreshCatalog()},5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCatalog()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});

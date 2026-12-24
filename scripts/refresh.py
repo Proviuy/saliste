@@ -1,0 +1,434 @@
+"""Refresh public listings; fail closed on unavailable/ambiguous data."""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import re
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+import urllib.robotparser
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from lxml import html
+
+ROOT = Path(__file__).resolve().parents[1]
+ZONE = ZoneInfo("America/Montevideo")
+AREAS = ["Balneario Buenos Aires", "José Ignacio", "Manantiales", "La Barra", "Punta del Este", "Maldonado"]
+SOURCES = {
+    "Entraste": {"hosts": {"app.entraste.com"}, "root": "https://app.entraste.com/", "path": r"^/events/[^/]+/?$"},
+    "RedTickets": {"hosts": {"redtickets.uy", "www.redtickets.uy", "boleteria.redtickets.uy"}, "root": "https://www.redtickets.uy/com.redtickets.wmain", "path": r"^/evento/[^/]+/\d+/?$"},
+    "Passline": {"hosts": {"home.passline.com", "www.passline.com", "passline.com"}, "root": "https://home.passline.com/", "path": r"^/eventos/[^/]+/?$"}
+}
+IMAGE_HOSTS = {"files.redtickets.uy", "imagenes.passline.com", "storage.googleapis.com", "app.entraste.com"}
+MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+MONTHS += ["setiembre"]
+AGENT = "Saliste/1.0 (+https://github.com/Proviuy/saliste)"
+SPECIAL = re.compile(r'\b(canje|puntos|santander|itau|cortesia|invitacion|codigo|cupon|socios|clientes|mesa|pack|combo|grupal|doble|duo|pareja|abono|multipass|backstage\s+mesa)\b|\b[2-9]\s*x\s*[1-9]|(?:para|ingreso de|incluye)\s+[2-9]\s+personas|\bmin(?:imo)?\.?\s*[:=]?\s*[2-9]', re.I)
+MAX_LINKS = 100
+
+def norm(s):
+    return "".join(c for c in unicodedata.normalize("NFD", str(s or "").lower()) if not unicodedata.combining(c))
+
+def clean(s):
+    return " ".join(str(s or "").split())
+
+def xtext(node, xpath):
+    nodes = node.xpath(xpath)
+    return clean(" ".join(n.text_content() if hasattr(n, "text_content") else str(n) for n in nodes))
+
+def parse_doc(text):
+    return html.fromstring(text)
+
+def area_for(location):
+    n = norm(location)
+    # A department in an address does not prove the city; exclude other localities.
+    for other in ["punta ballena", "piriapolis", "san carlos", "solis", "pueblo eden", "garzon", "montevideo", "canelones", "atlantida", "rocha", "la paloma", "carmelo", "paysandu", "salto"]:
+        if re.search(r"\b"+other+r"\b", n):
+            return None
+    for area in AREAS:
+        if re.search(r"\b"+norm(area)+r"\b", n):
+            return area
+    # Local venue aliases confirmed in the initial catalog.
+    for venue, area in [("open park","Punta del Este"),("soho","Punta del Este"),("huma rooftop","Punta del Este"),("narbona","Manantiales"),("lobos rugby","Maldonado"),("museo del mar","La Barra"),("casa trompo","Maldonado"),("agua verde","Maldonado")]:
+        if venue in n:
+            return area
+    return None
+
+def canonical(url, source, base=None):
+    try:
+        p=urllib.parse.urlsplit(urllib.parse.urljoin(base or SOURCES[source]["root"],url))
+        if p.scheme not in {"http","https"} or p.hostname not in SOURCES[source]["hosts"] or p.username or p.password or p.port not in (None,443,80): return None
+        if not re.match(SOURCES[source]["path"],p.path): return None
+        host=p.hostname
+        if source=="RedTickets": host="redtickets.uy"
+        if source=="Passline": host="www.passline.com"
+        return urllib.parse.urlunsplit(("https",host,p.path.rstrip("/") + ("/" if source=="RedTickets" else ""),"",""))
+    except (ValueError,TypeError): return None
+
+def safe_image(url):
+    try:
+        p=urllib.parse.urlsplit(url)
+        return url if p.scheme=="https" and p.hostname in IMAGE_HOSTS else ""
+    except (ValueError,TypeError): return ""
+
+def event_key(e):
+    source=e["source"]
+    u=canonical(e["url"],source)
+    if not u: return None
+    if source=="RedTickets": return (source,u.rstrip("/").split("/")[-1])
+    return (source,u.rstrip("/").split("/")[-1].lower())
+
+def explicit_price(s, default=None):
+    n=clean(s)
+    m=re.search(r'(US\$|USD|UYU|\$U|\$)\s*([\d.,]+)',n,re.I)
+    if not m: return None
+    currency={"US$":"USD","USD":"USD","UYU":"UYU","$U":"UYU","$":default}[m[1].upper()]
+    if not currency: return None
+    number=m[2].rstrip(".,")
+    # decimal separators with exactly 1-2 trailing digits; otherwise grouping
+    last=re.search(r'([.,])(\d{1,2})$',number)
+    if last: number=re.sub(r'[.,]','',number[:last.start()])+"."+last[2]
+    else: number=re.sub(r'[.,]','',number)
+    try:
+        value=float(number)
+        return (int(value) if value.is_integer() else value,currency)
+    except ValueError: return None
+
+def ticket(name, price, availability, description="", explicitly_free=False):
+    if not price: return None
+    amount,currency=price
+    combined=norm(name+" "+description)
+    special=bool(SPECIAL.search(combined))
+    public=not special and (amount>0 or explicitly_free)
+    return {"name":name,"amount":amount,"currency":currency,"status":availability,"public":public,"minQuantity":1,"freeForAll":amount==0 and explicitly_free and public}
+
+def json_events(doc):
+    def walk(obj):
+        if isinstance(obj,list):
+            for x in obj: yield from walk(x)
+        elif isinstance(obj,dict):
+            kinds=obj.get("@type",[])
+            if isinstance(kinds,str): kinds=[kinds]
+            if any(k=="Event" or k.endswith("Event") for k in kinds) and obj.get("startDate"): yield obj
+            if "@graph" in obj: yield from walk(obj["@graph"])
+    for raw in doc.xpath('//script[@type="application/ld+json"]/text()'):
+        try: yield from walk(json.loads(raw))
+        except (ValueError,TypeError): pass
+
+def dates_from_iso(s):
+    if not isinstance(s,str): return None
+    try:
+        d=dt.datetime.fromisoformat(s.replace("Z","+00:00"))
+        # Entraste's public displayed time matches the published ISO wall clock.
+        # Retain the wall clock and use a nightDate for after-midnight nightlife.
+        return d.date().isoformat(), d.strftime("%H:%M") if "T" in s else ""
+    except ValueError: return None
+
+def dates_from_text(s,today):
+    n=norm(s)
+    match=re.search(r'\b(\d{1,2})\s+de\s+('+"|".join(MONTHS)+r')(?:\s+(?:de\s+)?(20\d{2}))?\b',n)
+    if not match: return None
+    # Reject ranges and vague recurring dates, rather than invent a date.
+    if re.search(r'\b(?:todos los|lunes a|martes a|al \d+ de)\b',n): return None
+    month=9 if match[2]=="setiembre" else MONTHS.index(match[2])+1
+    year=int(match[3]) if match[3] else today.year+(today.month==12 and month<=3)
+    try: date=dt.date(year,month,int(match[1]))
+    except ValueError: return None
+    t=re.search(r'\b(\d{1,2})(?::(\d{2}))?\s*(?:hs\b|hrs\b|h\b)',n)
+    if not t: t=re.search(r'\b(\d{1,2}):(\d{2})\b',n)
+    hour=int(t[1]) if t else 0
+    minute=int(t[2] or 0) if t else 0
+    return date.isoformat(), f"{hour:02}:{minute:02}" if t and hour<24 and minute<60 else ""
+
+def category(title, description=""):
+    n=norm(title+" "+description)
+    for pat,c in [(r"meditacion|yoga|sound healing","Bienestar"),(r"teatro|stand.up|comedia","Teatro"),(r"sunset|atardecer","Sunset"),(r"solomun|techno|electronica|house|dj set|live set","Electrónica"),(r"concierto|recital|en vivo","Concierto")]:
+        if re.search(pat,n): return c
+    return "Fiesta" if re.search(r"fiesta|nye|navidad|bresh|blavicio|reggaeton|night|party|boliche",n) else "Otros"
+
+def make_event(source,url,title,location,venue,date,time_,image,tickets,now,old=None,description="",end_date=None):
+    old=old or {}
+    area=area_for(location)
+    if not area or not title or not date: return None
+    if old.get("area") and (area=="Maldonado" or area==old.get("area")): area=old["area"]
+    old_id=old.get("id")
+    identity=event_key({"source":source,"url":url})
+    if not identity: return None
+    e={"id":old_id or source.lower()+"-"+identity[1],"title":clean(title),"area":old.get("area",area) if old.get("area")==area else area,"venue":old.get("venue") or clean(venue) or area,"date":date,"time":time_ or "", "source":source,"url":url,"image":safe_image(image) or safe_image(old.get("image","")),"category":old.get("category") or category(title,description),"checkedAt":old.get("checkedAt",now.date().isoformat()),"tickets":old.get("tickets") or []}
+    if end_date and end_date>=date: e["endDate"]=end_date
+    if old.get("nearby") and old.get("area")==area: e["nearby"]=old["nearby"]
+    if old.get("age"): e["age"]=old["age"]
+    if old.get("nightDate") and old.get("date")==date: e["nightDate"]=old["nightDate"]
+    elif time_ and "00:00"<=time_<"06:00" and e["category"] in {"Fiesta","Electrónica"}:
+        e["nightDate"]=(dt.date.fromisoformat(date)-dt.timedelta(days=1)).isoformat()
+    if tickets is not None:
+        e["tickets"]=tickets
+        e["checkedAt"]=now.date().isoformat()
+        e["priceCheckedAt"]=now.isoformat(timespec="seconds")
+    elif "priceCheckedAt" in old: e["priceCheckedAt"]=old["priceCheckedAt"]
+    # Don't keep stale note claiming an earlier entry restriction or price.
+    return e
+
+def parse_entraste(doc,url,now,old):
+    ld=next(json_events(doc),None)
+    if not ld: raise ValueError("No hay datos estructurados de evento")
+    if str(ld.get("eventStatus","")).endswith(("EventCancelled","EventPostponed")): return "removed"
+    loc=ld.get("location") or {}
+    addr=loc.get("address") or {}
+    if not isinstance(addr,dict): addr={"streetAddress":addr}
+    if addr.get("addressCountry") not in (None,"UY","Uruguay"): return None
+    venue=loc.get("name","")
+    location=" ".join(str(x) for x in (addr.get("addressLocality",""),addr.get("streetAddress",""),venue))
+    if not area_for(location): return None
+    start=dates_from_iso(ld.get("startDate")); end=dates_from_iso(ld.get("endDate"))
+    if not start: raise ValueError("Fecha no reconocida")
+    rows=doc.xpath('//*[@data-testid="ticket-card-grid"]')
+    tickets=None
+    if rows:
+        tickets=[]
+        for row in rows:
+            name=xtext(row,'.//*[@data-testid="ticket-card-header"]//p[1]')
+            badges=xtext(row,'.//*[@data-testid="ticket-card-badges"]')
+            desc=xtext(row,'.//*[@data-testid="ticket-card-description"]')+" "+xtext(row,'.//*[@data-testid="ticket-card-limits"]')+" "+badges
+            price=explicit_price(xtext(row,'.//*[@data-testid="ticket-card-price"]'))
+            plus=row.xpath('.//*[@data-testid="ticket-card-stepper"]//button[not(@disabled) and not(@aria-disabled="true")]')
+            status="sold_out" if re.search(r'agotad|sin stock|sold out',norm(badges)) else "available" if any(clean(b.text_content())=="+" for b in plus) else "unknown"
+            t=ticket(name,price,status,desc,explicitly_free=bool(re.search(r'\bgratis\b|entrada libre|acceso libre',norm(xtext(row,'.//*[@data-testid="ticket-card-price"]')))))
+            if t and name: tickets.append(t)
+    elif ld.get("offers",{}).get("availability","").endswith("SoldOut"):
+        tickets=[]
+    images=ld.get("image") or []
+    image=images[0] if isinstance(images,list) and images else images if isinstance(images,str) else ""
+    return make_event("Entraste",url,ld.get("name",""),location,venue,*start,image,tickets,now,old,ld.get("description",""),end[0] if end else None)
+
+def parse_red(doc,url,now,old):
+    title=xtext(doc,'//meta[@property="og:title"]/@content')
+    location=xtext(doc,'//*[contains(@id,"TXTADDRESS")]/text()')
+    date_str=xtext(doc,'//*[contains(@id,"TXTDATELONG")]/text()')
+    image=xtext(doc,'//meta[@property="og:image"]/@content')
+    if not title or not location or not date_str: raise ValueError("Ficha RedTickets incompleta")
+    if not area_for(location): return None
+    start=dates_from_text(date_str,now.date())
+    if not start: return None
+    available=xtext(doc,'//input[contains(@id,"CTLSALEENABLED1")]/@value').lower()=="true"
+    # Only the single selected performance can be inferred unambiguously.
+    options=doc.xpath('//select[@id="comboTicket"]/option[not(@disabled) and @value!="0"]')
+    single=len(doc.xpath('//select[@id="comboDate"]/option'))==1 and len(doc.xpath('//select[@id="comboTime"]/option'))==1
+    tickets=None
+    if available and single and options:
+        tickets=[]
+        for o in options:
+            text=clean(o.text_content()); price=explicit_price(text,default="UYU")
+            if not price: continue
+            name=clean(re.sub(r'\(.*?\)$','',text))
+            status="sold_out" if re.search(r'agotad|sin stock|sold out',norm(text)) else "available"
+            # A zero hidden in dropdown markup is not evidence of public free admission.
+            t=ticket(name,price,status,text)
+            if t: tickets.append(t)
+    return make_event("RedTickets",url,title,location,location,*start,image,tickets,now,old)
+
+def parse_passline(doc,url,now,old):
+    title=xtext(doc,'//h1[1]') or xtext(doc,'//meta[@property="og:title"]/@content')
+    # Prefer structured public location if present; otherwise the address immediately near the title.
+    ld=next(json_events(doc),None)
+    if ld:
+        loc=ld.get("location") or {}; addr=loc.get("address") or {}
+        if not isinstance(addr,dict): addr={"streetAddress":addr}
+        if addr.get("addressCountry") not in (None,"UY","Uruguay"): return None
+        venue=loc.get("name",""); location=" ".join(str(v) for v in addr.values())+" "+venue
+        start=dates_from_iso(ld.get("startDate")); title=ld.get("name",title)
+        images=ld.get("image") or []
+        image=images[0] if isinstance(images,list) and images else images if isinstance(images,str) else ""
+    else:
+        h=doc.xpath('//h1[1]')
+        if not h: raise ValueError("Ficha Passline incompleta")
+        # Restrict to the event header (not related event cards or description).
+        header=h[0].getparent()
+        for _ in range(3):
+            text=clean(header.text_content())
+            if "Uruguay" in text and dates_from_text(text,now.date()): break
+            if header.getparent() is not None: header=header.getparent()
+        lines=[clean(t) for t in header.itertext() if clean(t)]
+        addresses=[t for t in lines if "uruguay" in norm(t) and area_for(t)]
+        if not addresses: return None
+        location=addresses[0]; venue=old.get("venue",location)
+        start=dates_from_text(clean(header.text_content()),now.date())
+        image=xtext(doc,'//meta[@property="og:image"]/@content')
+    if not start or not area_for(location): return None
+    rows=doc.xpath('//tr[td and (td//select or contains(translate(., "AGOTADO", "agotado"),"agotado"))]')
+    tickets=None
+    if rows:
+        tickets=[]
+        currency=None
+        if ld and isinstance(ld.get("offers"),dict): currency=ld["offers"].get("priceCurrency")
+        for row in rows:
+            cells=row.xpath('./td')
+            if len(cells)<2: continue
+            name=clean(cells[0].text_content()); value=clean(cells[1].text_content())
+            avail=row.xpath('.//select[not(@disabled)]/option[not(@disabled) and number(@value)>0]')
+            status="sold_out" if re.search(r'agotad|sold out',norm(row.text_content())) else "available" if avail else "unknown"
+            # Passline sometimes uses an unqualified dollar sign. Don't infer its currency.
+            t=ticket(name,explicit_price(value,default=currency if currency in {"USD","UYU"} else None),status,name)
+            if t: tickets.append(t)
+    return make_event("Passline",url,title,location,venue,*start,image,tickets,now,old)
+
+PARSERS={"Entraste":parse_entraste,"RedTickets":parse_red,"Passline":parse_passline}
+
+class AccessDenied(Exception): pass
+class Fetcher:
+    def __init__(self):
+        self.robots={}; self.blocked=set()
+    def get(self,url,source,robot=False):
+        p=urllib.parse.urlsplit(url)
+        if p.scheme!="https" or p.hostname not in SOURCES[source]["hosts"]: raise ValueError("URL fuera de la fuente")
+        if source in self.blocked: raise AccessDenied("Fuente detenida por límite o bloqueo")
+        origin=f"{p.scheme}://{p.netloc}"
+        if not robot:
+            if origin not in self.robots:
+                rp=urllib.robotparser.RobotFileParser()
+                try: rp.parse(self.get(origin+"/robots.txt",source,robot=True).splitlines())
+                except urllib.error.HTTPError as er:
+                    if er.code not in (404,410): raise
+                    rp.parse([])
+                self.robots[origin]=rp
+            if not self.robots[origin].can_fetch(AGENT,url): raise AccessDenied("robots.txt no permite el acceso")
+        time.sleep(.65)
+        req=urllib.request.Request(url,headers={"User-Agent":AGENT,"Accept":"text/html,application/xhtml+xml,text/plain"})
+        try:
+            with urllib.request.urlopen(req,timeout=20) as resp:
+                if urllib.parse.urlsplit(resp.geturl()).hostname not in SOURCES[source]["hosts"]: raise AccessDenied("Redirección fuera de la fuente")
+                body=resp.read(8_000_001)
+                if len(body)>8_000_000: raise ValueError("Respuesta demasiado grande")
+                text=body.decode(resp.headers.get_content_charset() or "utf-8",errors="replace")
+                if re.search(r'<title>\s*(?:just a moment|attention required)|performing security verification|cf-chl',text[:30000],re.I):
+                    self.blocked.add(source); raise AccessDenied("Verificación de seguridad")
+                return text
+        except urllib.error.HTTPError as er:
+            if er.code in (401,403,429,503): self.blocked.add(source); raise AccessDenied(f"HTTP {er.code}; no se reintenta") from er
+            raise
+
+def links(doc,source,base,filter_location=False):
+    found=[]
+    for a in doc.xpath('//a[@href]'):
+        url=canonical(a.get("href"),source,base)
+        if not url: continue
+        if filter_location:
+            parents=a.xpath('ancestor::article[1]')
+            if not parents: continue
+            text=clean(parents[0].text_content())
+            if not area_for(text): continue
+        if url not in found: found.append(url)
+    return found
+
+def passline_listing(fetcher):
+    # Only access public catalogue pages. Stop on challenge or robots denial.
+    home=SOURCES["Passline"]["root"]
+    d=parse_doc(fetcher.get(home,"Passline"))
+    direct=links(d,"Passline",home)
+    if direct: return direct
+    # The public country selector is a button, not a static hyperlink.
+    # Use the official page normally, without login or anti-bot bypass.
+    target=urllib.parse.urljoin(home,"home")
+    fetcher.get(target,"Passline") # honor robots and stop if security verification
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True)
+        try:
+            ctx=browser.new_context(user_agent=AGENT)
+            page=ctx.new_page()
+            page.goto(home,wait_until="domcontentloaded",timeout=20000)
+            if re.search(r"security verification|just a moment|captcha",page.title()+" "+page.locator("body").inner_text()[:1000],re.I): raise AccessDenied("Verificación de seguridad")
+            btn=page.locator('button[data-slug="uruguay"]')
+            if btn.count()==1:
+                btn.click(timeout=5000)
+                page.wait_for_timeout(2500)
+            if re.search(r"security verification|just a moment|captcha",page.title()+" "+page.locator("body").inner_text()[:1000],re.I): raise AccessDenied("Verificación de seguridad")
+            if urllib.parse.urlsplit(page.url).hostname not in SOURCES["Passline"]["hosts"]: raise AccessDenied("Redirección fuera de fuente")
+            return links(parse_doc(page.content()),"Passline",page.url)
+        finally: browser.close()
+
+def discover(fetcher,source):
+    root=SOURCES[source]["root"]
+    if source=="Passline": return passline_listing(fetcher)
+    doc=parse_doc(fetcher.get(root,source))
+    if source=="Entraste": return links(doc,source,root)
+    found=links(doc,source,root,filter_location=True)
+    # The public search route is generated by the ticketera's search field.
+    for area in AREAS:
+        q="https://www.redtickets.uy/busqueda?,"+urllib.parse.quote(area)+",0,0"
+        try: found.extend(links(parse_doc(fetcher.get(q,source)),source,q))
+        except AccessDenied: raise
+        except Exception as e: print(f"RedTickets búsqueda {area}: {e}",file=sys.stderr)
+    return list(dict.fromkeys(found))
+
+def merge(data, source, updates, now):
+    events={event_key(e):e for e in data["events"] if event_key(e)}
+    for key,v in updates.items():
+        if v=="removed": events.pop(key,None)
+        elif isinstance(v,dict): events[key]=v
+    today=now.date().isoformat()
+    data["events"]=sorted([e for e in events.values() if (e.get("endDate") or e["date"])>=today],key=lambda e:(e["date"],e["time"],e["id"]))
+
+def refresh(data,fetcher,now):
+    data["updateMode"]="hourly"
+    data["lastAttemptAt"]=now.isoformat(timespec="seconds")
+    status=data.setdefault("sources",{})
+    successful=0
+    for source in SOURCES:
+        report={"attemptedAt":data["lastAttemptAt"], "status":"partial", "checked":0,"discovered":0,"priceChecked":0}
+        previous=status.get(source,{})
+        if "lastSuccessAt" in previous: report["lastSuccessAt"]=previous["lastSuccessAt"]
+        existing={event_key(e):e for e in data["events"] if e["source"]==source and (e.get("endDate") or e["date"])>=now.date().isoformat()}
+        candidates=[]; discovery=False; errors=0
+        try:
+            candidates=discover(fetcher,source)
+            report["discovered"]=len(candidates)
+            discovery=bool(candidates)
+        except Exception as e:
+            print(f"{source}: listado no disponible: {e}",file=sys.stderr)
+            errors+=1
+            if isinstance(e,AccessDenied): fetcher.blocked.add(source)
+        urls=list(dict.fromkeys([e["url"] for e in existing.values()]+candidates))[:MAX_LINKS]
+        updates={}
+        for u in urls:
+            if source in fetcher.blocked: break
+            key=event_key({"source":source,"url":u})
+            if not key: continue
+            try:
+                doc=parse_doc(fetcher.get(u,source))
+                e=PARSERS[source](doc,u,now,existing.get(key))
+                report["checked"]+=1
+                if e=="removed" or isinstance(e,dict): updates[key]=e
+                if isinstance(e,dict) and e.get("priceCheckedAt")==data["lastAttemptAt"]: report["priceChecked"]+=1
+            except AccessDenied as exc:
+                print(f"{source}: {exc}",file=sys.stderr); errors+=1; break
+            except Exception as exc:
+                print(f"{source}: {u}: {exc}",file=sys.stderr); errors+=1
+        if report["checked"]:
+            report["lastSuccessAt"]=data["lastAttemptAt"]; successful+=1
+        report["status"]="ok" if discovery and not errors and report["checked"] else "partial" if report["checked"] else "unavailable"
+        status[source]=report
+        merge(data,source,updates,now)
+        print(source, report)
+    if successful: data["updatedAt"]=now.date().isoformat()
+    return data
+
+def main():
+    arg=argparse.ArgumentParser()
+    arg.add_argument("--catalog",type=Path,default=ROOT/"events.json")
+    arg.add_argument("--dry-run",action="store_true")
+    a=arg.parse_args()
+    data=json.loads(a.catalog.read_text())
+    initial_count=len(data["events"])
+    result=refresh(data,Fetcher(),dt.datetime.now(ZONE))
+    print(f"{initial_count} eventos anteriores; {len(result['events'])} vigentes")
+    if not a.dry_run:
+        temp=a.catalog.with_suffix(".tmp")
+        temp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
+        temp.replace(a.catalog)
+
+if __name__=="__main__": main()
