@@ -23,6 +23,46 @@
       }
     },
     {
+      "id": "redtickets-35408",
+      "title": "NARAKAN JAM SESSION 27 de Diciembre",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678",
+      "date": "2026-12-27",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/NARAKAN-JAM-SESSION--27-de-Diciembre/35408/",
+      "image": "https://files.redtickets.uy/imagenes/f2376588-f8bf-4f33-be11-36bc268d1a49_Event_35408.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35214",
+      "title": "FATTORUSO & IBARBURU + LA RUEDA DE CANDOMBE",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2026-12-27",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/FATTORUSO--IBARBURU---LA-RUEDA-DE-CANDOMBE/35214/",
+      "image": "https://files.redtickets.uy/imagenes/8cb3c658-f0ca-48f2-819e-6ee18b20dba4_Event_35214.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "entraste-roots",
       "title": "ROOTS",
       "area": "Punta del Este",
@@ -48,7 +88,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00",
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00",
       "availability": "sold_out"
     },
     {
@@ -82,6 +122,26 @@
         "lon": -54.951016
       },
       "priceCheckedAt": "2026-12-24T01:33:02-03:00"
+    },
+    {
+      "id": "redtickets-35631",
+      "title": "Ñu VERANO Narakan!",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2026-12-28",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Nu-VERANO-Narakan/35631/",
+      "image": "https://files.redtickets.uy/imagenes/8fdf345f-9681-47fc-b886-3584d5abcefb_Event_35631.jpg",
+      "category": "Electrónica",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
     },
     {
       "id": "redtickets-34789",
@@ -312,7 +372,7 @@
         "La Barra"
       ],
       "age": 18,
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "entraste-gispy-life-2812",
@@ -351,7 +411,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-34920",
@@ -370,6 +430,26 @@
       "coordinates": {
         "lat": -34.850883,
         "lon": -54.730533
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35215",
+      "title": "JUAN CAMPODONICO & LUCIANO SUPERVIELLE",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2026-12-29",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/JUAN-CAMPODONICO--LUCIANO-SUPERVIELLE/35215/",
+      "image": "https://files.redtickets.uy/imagenes/de2aaa93-5b5d-4cc4-8714-03aacd9be331_Event_35215.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
       },
       "locationApproximate": true
     },
@@ -485,7 +565,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-34409",
@@ -660,7 +740,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00",
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00",
       "availability": "sold_out"
     },
     {
@@ -760,7 +840,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-35165",
@@ -884,7 +964,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-34109",
@@ -1030,6 +1110,26 @@
       "locationApproximate": true
     },
     {
+      "id": "redtickets-35216",
+      "title": "FIESTA POLENTA",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2026-12-31",
+      "time": "23:55",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/FIESTA-POLENTA/35216/",
+      "image": "https://files.redtickets.uy/imagenes/ea841a15-6c69-42ed-bf13-7a9c49f65d5f_Event_35216.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "entraste-el-templo-nye-2027",
       "title": "El Templo - NYE 2027",
       "area": "Balneario Buenos Aires",
@@ -1071,7 +1171,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -1158,7 +1258,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
@@ -1235,7 +1335,7 @@
         "lon": -54.8193865
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -1285,7 +1385,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-34168",
@@ -1904,7 +2004,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-34991",
@@ -1978,7 +2078,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
@@ -2044,7 +2144,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -2313,7 +2413,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -2507,7 +2607,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "404-summer",
@@ -2586,7 +2686,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00",
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00",
       "availability": "sold_out"
     },
     {
@@ -2828,7 +2928,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -2861,7 +2961,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "bob-moses",
@@ -2925,7 +3025,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -3130,7 +3230,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "bresh-pde",
@@ -3216,7 +3316,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-35740",
@@ -3999,7 +4099,7 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-35378",
@@ -4392,7 +4492,7 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-34898",
@@ -4634,7 +4734,7 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-35230",
@@ -4970,7 +5070,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-35240",
@@ -5247,7 +5347,7 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-35236",
@@ -5621,7 +5721,7 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T18:42:32-03:00"
+      "priceCheckedAt": "2026-12-27T19:45:55-03:00"
     },
     {
       "id": "redtickets-35130",
@@ -5883,33 +5983,33 @@
       "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2026-12-27T18:42:32-03:00",
+  "lastAttemptAt": "2026-12-27T19:45:55-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-27T18:42:32-03:00",
+      "attemptedAt": "2026-12-27T19:45:55-03:00",
       "status": "partial",
-      "checked": 41,
-      "discovered": 43,
+      "checked": 42,
+      "discovered": 44,
       "priceChecked": 29,
-      "lastSuccessAt": "2026-12-27T18:42:32-03:00"
+      "lastSuccessAt": "2026-12-27T19:45:55-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-27T18:42:32-03:00",
+      "attemptedAt": "2026-12-27T19:45:55-03:00",
       "status": "partial",
-      "checked": 76,
-      "discovered": 147,
+      "checked": 100,
+      "discovered": 146,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-27T18:42:32-03:00"
+      "lastSuccessAt": "2026-12-27T19:45:55-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-27T18:42:32-03:00",
+      "attemptedAt": "2026-12-27T19:45:55-03:00",
       "status": "partial",
       "checked": 15,
       "discovered": 15,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-27T18:42:32-03:00"
+      "lastSuccessAt": "2026-12-27T19:45:55-03:00"
     }
   },
-  "publishedAt": "2026-12-27T18:42:32-03:00",
+  "publishedAt": "2026-12-27T19:45:55-03:00",
   "timeZone": "America/Montevideo"
 }
