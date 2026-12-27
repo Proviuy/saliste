@@ -4,6 +4,25 @@
   "updateMode": "hourly",
   "events": [
     {
+      "id": "redtickets-35203",
+      "title": "IMPROPIO FIN DE AÑO",
+      "area": "Maldonado",
+      "venue": "Casa Trompo Club de Teatro - 18 de Julio &, 20000 Maldonado, Departam",
+      "date": "2026-12-27",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/IMPROPIO-FIN-DE-ANO/35203/",
+      "image": "https://files.redtickets.uy/imagenes/8b2f1004-fa12-4413-be72-a01d2a8eace5_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.915515,
+        "lon": -54.958355
+      }
+    },
+    {
       "id": "entraste-roots",
       "title": "ROOTS",
       "area": "Punta del Este",
@@ -40,7 +59,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "redtickets-34760",
@@ -68,6 +87,10 @@
           "freeForAll": false
         }
       ],
+      "coordinates": {
+        "lat": -34.963953,
+        "lon": -54.951016
+      },
       "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
@@ -151,6 +174,10 @@
           "freeForAll": false
         }
       ],
+      "coordinates": {
+        "lat": -34.919487,
+        "lon": -54.921507
+      },
       "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
@@ -295,7 +322,7 @@
         "La Barra"
       ],
       "age": 18,
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "entraste-gispy-life-2812",
@@ -334,7 +361,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "solomun-pde-2026",
@@ -448,7 +475,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "redtickets-34409",
@@ -564,6 +591,10 @@
           "freeForAll": false
         }
       ],
+      "coordinates": {
+        "lat": -34.919487,
+        "lon": -54.921507
+      },
       "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
@@ -619,7 +650,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00",
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00",
       "availability": "sold_out"
     },
     {
@@ -719,7 +750,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "redtickets-35165",
@@ -780,8 +811,31 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
-      "age": 18
+      "coordinates": {
+        "lat": -34.880778,
+        "lon": -55.278735
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
+    },
+    {
+      "id": "redtickets-35571",
+      "title": "MOOD - Open Summer 2027",
+      "area": "La Barra",
+      "venue": "Lotus Club - 34MX+R2H, 20000 La Barra",
+      "date": "2026-12-30",
+      "time": "19:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/MOOD--Open-Summer-2027/35571/",
+      "image": "https://files.redtickets.uy/imagenes/bc72804d-358b-48bd-a52b-7be693964e45_Event_35571.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.915452,
+        "lon": -54.852441
+      }
     },
     {
       "id": "entraste-imanol-theic-3012",
@@ -820,7 +874,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "redtickets-34109",
@@ -828,7 +882,7 @@
       "area": "Punta del Este",
       "venue": "Puerto de Punta del Este",
       "date": "2026-12-31",
-      "time": "16:00",
+      "time": "",
       "timeZone": "America/Montevideo",
       "source": "RedTickets",
       "url": "https://redtickets.uy/evento/ANO-NUEVO-EN-EL-MAR/34109/",
@@ -936,11 +990,14 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
-      "age": 18,
-      "dateRange": true,
+      "coordinates": {
+        "lat": -34.961762,
+        "lon": -54.951859
+      },
       "endDate": "2027-01-01",
-      "notes": "Dos fechas: 31 de diciembre y 1 de enero, de 16:00 a 20:00. La entrada individual corresponde a una fecha; hay packs para ambas jornadas."
+      "age": 18,
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
+      "dateRange": true
     },
     {
       "id": "entraste-el-templo-nye-2027",
@@ -984,7 +1041,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -1071,7 +1128,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
@@ -1148,7 +1205,7 @@
         "lon": -54.8193865
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -1198,7 +1255,26 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+    },
+    {
+      "id": "redtickets-34168",
+      "title": "MONTOYA NYE",
+      "area": "La Barra",
+      "venue": "Playa Montoya - Playa Montoya, 20000 La Barra, Departame",
+      "date": "2026-12-31",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/MONTOYA-NYE/34168/",
+      "image": "https://files.redtickets.uy/imagenes/2787f696-f223-47ac-ada8-d82f9ef6366f_Event_34168.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.915399,
+        "lon": -54.848363
+      }
     },
     {
       "id": "redtickets-35163",
@@ -1336,8 +1412,12 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
-      "age": 18
+      "coordinates": {
+        "lat": -34.880778,
+        "lon": -55.278735
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
       "id": "passline-after-hour-power-boat-edition-ano-nuevo-en-el-mar",
@@ -1370,12 +1450,32 @@
       "age": 18
     },
     {
+      "id": "redtickets-35533",
+      "title": "Expo Experiencia Jurasica en Punta del Este",
+      "area": "Punta del Este",
+      "venue": "Punta Shopping - Avenida Franklin Delano Roosevelt",
+      "date": "2027-01-01",
+      "time": "17:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Expo-Experiencia-Jurasica-en-Punta-del-Este/35533/",
+      "image": "https://files.redtickets.uy/imagenes/e56d6c80-746f-4a43-a3cf-78524b43022d_Event_35533.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.940749,
+        "lon": -54.934414
+      }
+    },
+    {
       "id": "close-festa",
       "title": "CLOSE x FESTA - Open Park",
       "area": "Punta del Este",
       "venue": "Open Park · El Placer, próximo al puente de La Barra",
       "date": "2027-01-01",
       "time": "23:59",
+      "timeZone": "America/Montevideo",
       "source": "RedTickets",
       "url": "https://redtickets.uy/evento/CLOSE-x-FESTA--Open-Park/35476/",
       "image": "https://files.redtickets.uy/imagenes/32d7ef07-4c69-40db-b4ee-854327e51b1d_Event_35476.jpg",
@@ -1399,12 +1499,15 @@
           "minQuantity": 1
         }
       ],
+      "coordinates": {
+        "lat": -34.914371,
+        "lon": -54.87705
+      },
       "nearby": [
         "La Barra"
       ],
       "age": 15,
-      "priceCheckedAt": "2026-12-24T01:06:26-03:00",
-      "timeZone": "America/Montevideo"
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
       "id": "redtickets-35634",
@@ -1509,8 +1612,12 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
-      "age": 18
+      "coordinates": {
+        "lat": -34.880778,
+        "lon": -55.278735
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
       "id": "las-musas",
@@ -1519,6 +1626,7 @@
       "venue": "Faro de José Ignacio · Las Musas",
       "date": "2027-01-02",
       "time": "19:00",
+      "timeZone": "America/Montevideo",
       "source": "RedTickets",
       "url": "https://redtickets.uy/evento/Meditacion--sound-healing--Las-Musas/35739/",
       "image": "https://files.redtickets.uy/imagenes/79f1d5a0-25cf-44af-ae54-13a47bcb93b4_Event_35739.jpg",
@@ -1534,8 +1642,11 @@
           "minQuantity": 1
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:06:26-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.846133,
+        "lon": -54.632752
+      },
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
       "id": "redtickets-35654",
@@ -1572,9 +1683,12 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "coordinates": {
+        "lat": -34.915452,
+        "lon": -54.852441
+      },
       "age": 12,
-      "notes": "Matinée para personas de 12 a 15 años según la ticketera."
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
     },
     {
       "id": "redtickets-33070",
@@ -1590,7 +1704,30 @@
       "category": "Teatro",
       "checkedAt": "2026-12-24",
       "tickets": [],
-      "notes": "Funciones publicadas: 2, 9, 16 y 23 de enero. Consultá los precios y horarios por fecha en la ticketera."
+      "coordinates": {
+        "lat": -34.915515,
+        "lon": -54.958355
+      }
+    },
+    {
+      "id": "redtickets-35512",
+      "title": "Adrian Berra I Punta del Este l 02 de Enero",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2027-01-02",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Adrian-Berra-I-Punta-del-Este-l-02-de-Enero/35512/",
+      "image": "https://files.redtickets.uy/imagenes/0be8e5b1-9de8-4bcb-9d98-072a305da557_Event_35512.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
     },
     {
       "id": "music-on-pde-2027",
@@ -1737,7 +1874,26 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+    },
+    {
+      "id": "redtickets-34991",
+      "title": "PARADISE - 2 FANCY X ODISEA X SET",
+      "area": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este - Av. Pedragosa Sierra esq. Aparicio Sarav",
+      "date": "2027-01-02",
+      "time": "23:55",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/PARADISE--2-FANCY-X-ODISEA-X-SET/34991/",
+      "image": "https://files.redtickets.uy/imagenes/ec347d33-2502-44c7-8f98-ef6da8f47b75_Event_34991.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.919487,
+        "lon": -54.921507
+      }
     },
     {
       "id": "entraste-lovers",
@@ -1792,7 +1948,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
@@ -1858,7 +2014,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -1985,8 +2141,32 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
-      "age": 18
+      "coordinates": {
+        "lat": -34.880778,
+        "lon": -55.278735
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
+    },
+    {
+      "id": "redtickets-35750",
+      "title": "Enzo y la Sub 21 - Amici Punta Ballena",
+      "area": "Maldonado",
+      "venue": "Amici Punta Ballena - Local 3 - Strip Center Mirá, El Madroño",
+      "date": "2027-01-03",
+      "time": "",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Enzo-y-la-Sub-21--Amici-Punta-Ballena/35750/",
+      "image": "https://files.redtickets.uy/imagenes/9857a448-0257-46b3-b848-07d77da664e3_Event_35750.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.878708,
+        "lon": -55.051578
+      },
+      "locationApproximate": true
     },
     {
       "id": "redtickets-35784",
@@ -2025,6 +2205,10 @@
           "freeForAll": false
         }
       ],
+      "coordinates": {
+        "lat": -34.963953,
+        "lon": -54.951016
+      },
       "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
@@ -2079,7 +2263,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -2273,19 +2457,20 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "404-summer",
-      "title": "404 Summer Edition",
+      "title": "404 SUMMER EDITION",
+      "area": "Punta del Este",
+      "venue": "Club Puerto - Rbla. Gral. Artigas 652, 20100 Punta del",
       "date": "2027-01-04",
       "time": "23:55",
-      "area": "Punta del Este",
-      "venue": "Club Puerto · Rambla Artigas 652",
-      "category": "Fiesta",
-      "image": "https://files.redtickets.uy/imagenes/8effc397-8f96-4e87-b2de-ccb183415a9e_Event_35509.jpg",
+      "timeZone": "America/Montevideo",
       "source": "RedTickets",
       "url": "https://redtickets.uy/evento/404-SUMMER-EDITION/35509/",
+      "image": "https://files.redtickets.uy/imagenes/8effc397-8f96-4e87-b2de-ccb183415a9e_Event_35509.jpg",
+      "category": "Fiesta",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
@@ -2313,8 +2498,12 @@
           "minQuantity": 1
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:06:26-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.965226,
+        "lon": -54.950532
+      },
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
       "id": "entraste-pixel",
@@ -2347,7 +2536,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00",
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00",
       "availability": "sold_out"
     },
     {
@@ -2434,8 +2623,51 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
-      "age": 15
+      "coordinates": {
+        "lat": -34.880778,
+        "lon": -55.278735
+      },
+      "age": 15,
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
+    },
+    {
+      "id": "redtickets-33053",
+      "title": "ESCANDALITO OPEN BAR - PUNTA DEL ESTE 05.01",
+      "area": "Balneario Buenos Aires",
+      "venue": "Ruta 104 - Ruta 104",
+      "date": "2027-01-05",
+      "time": "23:55",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/ESCANDALITO-OPEN-BAR---PUNTA-DEL-ESTE-0501/33053/",
+      "image": "https://files.redtickets.uy/imagenes/5b6fdc44-e741-44a5-b4cd-df7224e8ec5c_Event_0.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.844736,
+        "lon": -54.826113
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-34942",
+      "title": "CORDON BEER - LA K'ONGA X DJ SANATA",
+      "area": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este - Av. Pedragosa Sierra esq. Aparicio Sarav",
+      "date": "2027-01-05",
+      "time": "23:55",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/CORDON-BEER--LA-KONGA--X-DJ-SANATA/34942/",
+      "image": "https://files.redtickets.uy/imagenes/e808a4d7-58b8-456a-83b5-89210a05edd6_Event_34942.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.919487,
+        "lon": -54.921507
+      }
     },
     {
       "id": "entraste-blavicio-5-de-enero",
@@ -2546,7 +2778,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -2579,7 +2811,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "bob-moses",
@@ -2643,7 +2875,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -2652,6 +2884,7 @@
       "venue": "Centro de Convenciones de Punta del Este",
       "date": "2027-01-06",
       "time": "21:00",
+      "timeZone": "America/Montevideo",
       "source": "RedTickets",
       "url": "https://redtickets.uy/evento/Festival-Bum-Bum-Punta-del-Este-27/35079/",
       "image": "https://files.redtickets.uy/imagenes/730891af-81a0-484f-8670-0501485b7d1a_Event_35079.jpg",
@@ -2707,8 +2940,31 @@
           "minQuantity": 1
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:06:26-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.919487,
+        "lon": -54.921507
+      },
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
+    },
+    {
+      "id": "redtickets-35447",
+      "title": "MARTES ON FIRE I PUNTA DEL ESTE",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2027-01-06",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/MARTES-ON-FIRE-I-PUNTA-DEL-ESTE/35447/",
+      "image": "https://files.redtickets.uy/imagenes/559eb662-ed09-4823-9a79-e5723020eb12_Event_35447.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
     },
     {
       "id": "spaces-is-a-dream-2027",
@@ -2824,7 +3080,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
     },
     {
       "id": "bresh-pde",
@@ -2910,7 +3166,38 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+    },
+    {
+      "id": "redtickets-35740",
+      "title": "Matrimonio por conveniencia - Maldonado",
+      "area": "Maldonado",
+      "venue": "Teatro de la Casa de la Cultura",
+      "date": "2027-01-07",
+      "time": "",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Matrimonio-por-conveniencia--Maldonado/35740/",
+      "image": "https://files.redtickets.uy/imagenes/4f449f72-665a-449e-955f-a55a1eff3da1_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-24",
+      "tickets": [
+        {
+          "name": "General",
+          "amount": 750,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.910187,
+        "lon": -54.956616
+      },
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
     },
     {
       "id": "passline-sun-punta-del-este-2027",
@@ -3001,8 +3288,12 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
-      "age": 18
+      "coordinates": {
+        "lat": -34.880778,
+        "lon": -55.278735
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
       "id": "redtickets-35582",
@@ -3029,34 +3320,30 @@
           "freeForAll": false
         }
       ],
+      "coordinates": {
+        "lat": -34.843148,
+        "lon": -54.823027
+      },
       "priceCheckedAt": "2026-12-24T01:25:07-03:00"
     },
     {
-      "id": "redtickets-35740",
-      "title": "Matrimonio por conveniencia - Maldonado",
-      "area": "Maldonado",
-      "venue": "Teatro de la Casa de la Cultura",
+      "id": "redtickets-33767",
+      "title": "NOELIA PACE La Medium Piriapolis Argentino Hotel",
+      "area": "Piriápolis",
+      "venue": "Argentino Hotel - Rbla. de los Argentinos, 20200 Piriápoli",
       "date": "2027-01-07",
-      "time": "21:30",
+      "time": "21:00",
       "timeZone": "America/Montevideo",
       "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/Matrimonio-por-conveniencia--Maldonado/35740/",
-      "image": "https://files.redtickets.uy/imagenes/4f449f72-665a-449e-955f-a55a1eff3da1_Event_0.jpg",
+      "url": "https://redtickets.uy/evento/NOELIA-PACE-La-Medium-Piriapolis-Argentino-Hotel/33767/",
+      "image": "https://files.redtickets.uy/imagenes/c24c0fbb-5c6f-4654-951b-f155f334a330_Event_0.jpg",
       "category": "Teatro",
-      "checkedAt": "2026-12-24",
-      "tickets": [
-        {
-          "name": "General",
-          "amount": 750,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "freeForAll": false
-        }
-      ],
-      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.863466,
+        "lon": -55.279028
+      }
     },
     {
       "id": "redtickets-35314",
@@ -3113,11 +3400,35 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
-      "age": 18,
+      "coordinates": {
+        "lat": -34.914371,
+        "lon": -54.87705
+      },
       "nearby": [
         "La Barra"
-      ]
+      ],
+      "age": 18,
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
+    },
+    {
+      "id": "redtickets-35588",
+      "title": "FESTIVAL MEDIEVAL URUGUAY Enero 2027 - 18a edicion",
+      "area": "Piriápolis",
+      "venue": "Castillo Pittamiglio Las Flores - Ruta 71 20303, 20200 Estación Las Flores",
+      "date": "2027-01-08",
+      "time": "16:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/FESTIVAL-MEDIEVAL-URUGUAY-Enero-2027--18a-edicion/35588/",
+      "image": "https://files.redtickets.uy/imagenes/02106659-b779-4192-9f11-bbaedc1ee697_Event_35588.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.802443,
+        "lon": -55.324867
+      },
+      "locationApproximate": true
     },
     {
       "id": "801-my-tribe-closing-you-are-my-tribe",
@@ -3223,11 +3534,34 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "coordinates": {
+        "lat": -34.914371,
+        "lon": -54.87705
+      },
       "nearby": [
         "La Barra"
       ],
-      "notes": "Apto para todo público según RedTickets."
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
+    },
+    {
+      "id": "redtickets-35547",
+      "title": "Loli Molina I Punta del Este I 08 de Enero",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2027-01-08",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Loli-Molina-I-Punta-del-Este-I-08-de-Enero/35547/",
+      "image": "https://files.redtickets.uy/imagenes/3972f07f-e560-4730-b16c-231008a1d78e_Event_35547.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
     },
     {
       "id": "passline-pnk-plop-on-sea-fiesta-en-el-yate",
@@ -3270,6 +3604,25 @@
       ],
       "priceCheckedAt": "2026-12-24T09:53:26-03:00",
       "age": 18
+    },
+    {
+      "id": "redtickets-35462",
+      "title": "POLENTA 08.01 - PUNTA DEL ESTE",
+      "area": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este - Av. Pedragosa Sierra esq. Aparicio Sarav",
+      "date": "2027-01-08",
+      "time": "23:55",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/POLENTA-0801--PUNTA-DEL-ESTE/35462/",
+      "image": "https://files.redtickets.uy/imagenes/076c47d2-6e11-494f-9413-f7426691cfb8_Event_0.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.919487,
+        "lon": -54.921507
+      }
     },
     {
       "id": "redtickets-35765",
@@ -3396,8 +3749,52 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:33:02-03:00",
-      "age": 18
+      "coordinates": {
+        "lat": -34.880778,
+        "lon": -55.278735
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
+    },
+    {
+      "id": "redtickets-35494",
+      "title": "GATO NEGRO ROCK N ROLL SESSIONS",
+      "area": "Manantiales",
+      "venue": "Narbona Punta del Este - camino de la vid, 20000 Punta del Este,",
+      "date": "2027-01-09",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/GATO-NEGRO-ROCK-N-ROLL-SESSIONS/35494/",
+      "image": "https://files.redtickets.uy/imagenes/ff65b612-4a4f-4a0d-8b0e-ce0b3922d693_Event_35494.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.87146,
+        "lon": -54.848971
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35318",
+      "title": "La Triple Nelson l Punta del Este l 9 de Enero",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2027-01-09",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/La-Triple-Nelson-l-Punta-del-Este-l-9-de-Enero/35318/",
+      "image": "https://files.redtickets.uy/imagenes/0ee0a698-2a2f-4c6a-961d-28044de20f0e_Event_35318.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
     },
     {
       "id": "entraste-key-presenta-chris-stassy",
@@ -3552,7 +3949,26 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+    },
+    {
+      "id": "redtickets-35378",
+      "title": "OVERSIZE XXL - 09.01",
+      "area": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este - Av. Pedragosa Sierra esq. Aparicio Sarav",
+      "date": "2027-01-09",
+      "time": "23:55",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/OVERSIZE-XXL--0901/35378/",
+      "image": "https://files.redtickets.uy/imagenes/3db0cc57-14a0-4150-867f-774bd3b62712_Event_0.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.919487,
+        "lon": -54.921507
+      }
     },
     {
       "id": "redtickets-34875",
@@ -3609,11 +4025,92 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "coordinates": {
+        "lat": -34.914371,
+        "lon": -54.87705
+      },
       "nearby": [
         "La Barra"
       ],
-      "notes": "Apto para todo público según RedTickets."
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
+    },
+    {
+      "id": "redtickets-33528",
+      "title": "Punta Tech Meetup 2027",
+      "area": "Balneario Buenos Aires",
+      "venue": "MACA - Ruta 104 Km. 4,500, 20005, 20000",
+      "date": "2027-01-11",
+      "time": "18:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Punta-Tech-Meetup-2027/33528/",
+      "image": "https://files.redtickets.uy/imagenes/6329bca9-9872-4774-a887-4b4a505af3be_Event_33528.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.865624,
+        "lon": -54.820991
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35687",
+      "title": "MAXI DE LA CRUZ STAND UP EN PIRIAPOLIS",
+      "area": "Piriápolis",
+      "venue": "Argentino Hotel - Rbla. de los Argentinos, 20200 Piriápoli",
+      "date": "2027-01-12",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/MAXI-DE-LA-CRUZ-STAND-UP-EN-PIRIAPOLIS/35687/",
+      "image": "https://files.redtickets.uy/imagenes/8486d999-edd4-476c-b103-83b6519430de_Event_35687.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.863466,
+        "lon": -55.279028
+      }
+    },
+    {
+      "id": "redtickets-35317",
+      "title": "DOMINIC MILLER I 12 Y 13 DE ENERO I PUNTA DEL ESTE",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678",
+      "date": "2027-01-12",
+      "time": "23:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/DOMINIC-MILLER-I-12-Y-13-DE-ENERO-I-PUNTA-DEL-ESTE/35317/",
+      "image": "https://files.redtickets.uy/imagenes/7161af01-0503-4d5f-bdfa-8ad255428afb_Event_35317.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-34606",
+      "title": "“DEMASIADO” - PABLO MOLINARI NUEVO ESPECTÁCULO en Piriápolis",
+      "area": "Piriápolis",
+      "venue": "Argentino Hotel - Rbla. de los Argentinos, 20200 Piriápoli",
+      "date": "2027-01-13",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/DEMASIADO--PABLO-MOLINARI-NUEVO-ESPECTACULO-en-Piriapolis/34606/",
+      "image": "https://files.redtickets.uy/imagenes/8bab9cba-14ad-49a3-a578-902afcb6cc25_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.863466,
+        "lon": -55.279028
+      }
     },
     {
       "id": "casi-presente",
@@ -3622,8 +4119,9 @@
       "venue": "Casa Trompo Club de Teatro",
       "date": "2027-01-15",
       "time": "21:00",
+      "timeZone": "America/Montevideo",
       "source": "RedTickets",
-      "url": "https://boleteria.redtickets.uy/evento/Agustina-Aguilar-CASI-PRESENTE-en-MALDONADO/29282/",
+      "url": "https://redtickets.uy/evento/Agustina-Aguilar-CASI-PRESENTE-en-MALDONADO/29282/",
       "image": "https://files.redtickets.uy/imagenes/f64eef6e-8958-4647-b93b-53f223530d61_Event_29282.jpg",
       "category": "Teatro",
       "checkedAt": "2026-12-24",
@@ -3637,8 +4135,50 @@
           "minQuantity": 1
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:06:26-03:00",
-      "timeZone": "America/Montevideo"
+      "coordinates": {
+        "lat": -34.915515,
+        "lon": -54.958355
+      },
+      "priceCheckedAt": "2026-12-24T01:06:26-03:00"
+    },
+    {
+      "id": "redtickets-34897",
+      "title": "CINEMA LÍRICO - Héroe Lírico Pop en Piriápolis",
+      "area": "Piriápolis",
+      "venue": "Argentino Hotel - Rbla. de los Argentinos, 20200 Piriápoli",
+      "date": "2027-01-15",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/CINEMA-LIRICO--Heroe-Lirico-Pop-en-Piriapolis/34897/",
+      "image": "https://files.redtickets.uy/imagenes/61b64115-96ac-484a-8acd-2afe5d7378b3_Event_34897.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.863466,
+        "lon": -55.279028
+      }
+    },
+    {
+      "id": "redtickets-35514",
+      "title": "Falta y Resto l Punta del Este l 15 de Enero",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2027-01-15",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Falta-y-Resto-l-Punta-del-Este-l-15-de-Enero/35514/",
+      "image": "https://files.redtickets.uy/imagenes/dfd8a3d9-1210-4fc2-b006-dcb44f4e63e2_Event_35514.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
     },
     {
       "id": "entraste-key-presenta-argy",
@@ -3782,7 +4322,26 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+    },
+    {
+      "id": "redtickets-34898",
+      "title": "CINEMA LÍRICO - Héroe Lírico Pop en Punta del Este",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-01-16",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/CINEMA-LIRICO--Heroe-Lirico-Pop-en-Punta-del-Este/34898/",
+      "image": "https://files.redtickets.uy/imagenes/7c7378fe-5a88-4e97-a14c-fe7c4986eecc_Event_34898.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
     },
     {
       "id": "redtickets-35595",
@@ -3849,9 +4408,12 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
+      "coordinates": {
+        "lat": -34.915452,
+        "lon": -54.852441
+      },
       "age": 21,
-      "notes": "La ticketera muestra precios en USD y un lote con signo $ sin indicar USD; verificá la moneda antes de comprar."
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
     },
     {
       "id": "entraste-blavicio-3rd-chapter-at-open-park",
@@ -4002,7 +4564,64 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+    },
+    {
+      "id": "redtickets-35289",
+      "title": "Voces Anónimas | Silent Horror Tour: Piriapolis - 20 de Enero",
+      "area": "Piriápolis",
+      "venue": "Rambla de Piriápolis frente al Hotel Argentino - Piriápolis",
+      "date": "2027-01-20",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Voces-Anonimas--Silent-Horror-Tour-Piriapolis--20-de-Enero/35289/",
+      "image": "https://files.redtickets.uy/imagenes/dece942e-e439-4489-a398-de30a5e73a27_Event_35289.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.863466,
+        "lon": -55.279028
+      }
+    },
+    {
+      "id": "redtickets-35723",
+      "title": "VENGADORES DOOMS TOUR – SHOW EN VIVO - PIRIAPOLIS",
+      "area": "Piriápolis",
+      "venue": "Argentino Hotel - Rbla. de los Argentinos, 20200 Piriápoli",
+      "date": "2027-01-22",
+      "time": "19:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/VENGADORES-DOOMS-TOUR--SHOW-EN-VIVO--PIRIAPOLIS/35723/",
+      "image": "https://files.redtickets.uy/imagenes/935d0917-586a-4934-adc0-ad7c1bb621d7_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.863466,
+        "lon": -55.279028
+      }
+    },
+    {
+      "id": "redtickets-35272",
+      "title": "AVE FÉNIX | PUNTA DEL ESTE",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-01-22",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/AVE-FENIX--PUNTA-DEL-ESTE/35272/",
+      "image": "https://files.redtickets.uy/imagenes/06df3792-cec7-4767-a46e-02c4ac204d9b_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
     },
     {
       "id": "redtickets-35545",
@@ -4060,8 +4679,31 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
-      "age": 18
+      "coordinates": {
+        "lat": -34.94856,
+        "lon": -54.923812
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
+    },
+    {
+      "id": "redtickets-35717",
+      "title": "EL MAR",
+      "area": "Maldonado",
+      "venue": "Club de Teatro Fernandino - Maldonado",
+      "date": "2027-01-23",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/EL-MAR/35717/",
+      "image": "https://files.redtickets.uy/imagenes/6936f2ba-38d2-446e-a783-93d21dfc30d3_Event_35717.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.909128,
+        "lon": -54.959196
+      }
     },
     {
       "id": "la-tm-pde-en-oak",
@@ -4139,7 +4781,47 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+    },
+    {
+      "id": "redtickets-35550",
+      "title": "¨Ha Duo¨ Fattoruso - Barrocas I Punta del Este I 26 de enero",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2027-01-26",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Ha-Duo-Fattoruso--Barrocas-I-Punta-del-Este-I-26-de-enero/35550/",
+      "image": "https://files.redtickets.uy/imagenes/f84eff29-947e-49ee-9519-ba07de1a3c24_Event_35550.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35234",
+      "title": "LAS PELOTAS",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-01-30",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/LAS-PELOTAS/35234/",
+      "image": "https://files.redtickets.uy/imagenes/6e743ba7-f7c7-4c12-a671-83874c1fb279_Event_35234.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
     },
     {
       "id": "entraste-key-mood-wmassano-more",
@@ -4316,7 +4998,67 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+    },
+    {
+      "id": "redtickets-35236",
+      "title": "BALTA + JULIETA RADA",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-02-04",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/BALTA---JULIETA-RADA/35236/",
+      "image": "https://files.redtickets.uy/imagenes/8553364e-bd19-4e04-836f-97a45cad4f7f_Event_35236.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35239",
+      "title": "SILVESTRE Y LA NARANJA + DANIELA SPALLA",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-02-05",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/SILVESTRE-Y-LA-NARANJA---DANIELA-SPALLA/35239/",
+      "image": "https://files.redtickets.uy/imagenes/3e4c76b7-59f8-4eb7-95cc-2826a16885ae_Event_35239.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35548",
+      "title": "Fernando Cabrera I Punta del Este I 05 de febrero",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2027-02-05",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Fernando-Cabrera-I-Punta-del-Este-I-05-de-febrero/35548/",
+      "image": "https://files.redtickets.uy/imagenes/831138ef-3697-4779-bf7a-44e01c70653b_Event_35548.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
     },
     {
       "id": "redtickets-35644",
@@ -4423,8 +5165,11 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-24T01:25:07-03:00",
-      "notes": "Apto para todo público según RedTickets."
+      "coordinates": {
+        "lat": -34.866018,
+        "lon": -54.820595
+      },
+      "priceCheckedAt": "2026-12-24T01:25:07-03:00"
     },
     {
       "id": "entraste-key-presenta-the-martinez-brothers-seth-troxler",
@@ -4568,36 +5313,235 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T12:43:24-03:00"
+      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+    },
+    {
+      "id": "redtickets-35130",
+      "title": "La Ruta de José Ignacio | Las Musas",
+      "area": "José Ignacio",
+      "venue": "Faro de José Ignacio - 5938+GVX, C. Los Teros, 20402 Faro de Jo",
+      "date": "2027-02-07",
+      "time": "08:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/La-Ruta-de-Jose-Ignacio--Las-Musas/35130/",
+      "image": "https://files.redtickets.uy/imagenes/7373110b-ab6d-4319-ae74-aa865d888d4e_Event_35130.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.846133,
+        "lon": -54.632752
+      }
+    },
+    {
+      "id": "redtickets-35264",
+      "title": "ALEJANDRO LERNER",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-02-07",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/ALEJANDRO-LERNER/35264/",
+      "image": "https://files.redtickets.uy/imagenes/cf8e62c0-a75f-4483-ac52-730ca95f00a7_Event_35264.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35253",
+      "title": "GILSONS",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-02-08",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/GILSONS/35253/",
+      "image": "https://files.redtickets.uy/imagenes/197d073e-e7ec-4577-b2ab-a8b19598b62e_Event_35253.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35254",
+      "title": "CHACHO RAMOS Y LOS AMOS DEL SWING",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-02-10",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/CHACHO-RAMOS-Y-LOS-AMOS-DEL-SWING/35254/",
+      "image": "https://files.redtickets.uy/imagenes/5920f50c-589d-44c2-a839-6f4b3360c55c_Event_35254.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35256",
+      "title": "ETÉ Y LOS PROBLEMS + NIÑA LOBO",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-02-11",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/ETE-Y-LOS-PROBLEMS---NINA-LOBO/35256/",
+      "image": "https://files.redtickets.uy/imagenes/43209ec3-eb02-4ebc-ae26-c9e86ccdc397_Event_35256.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35267",
+      "title": "EL KANKA",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-02-12",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/EL-KANKA/35267/",
+      "image": "https://files.redtickets.uy/imagenes/02e72c9b-b89f-4c84-9356-8c8321809042_Event_35267.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35257",
+      "title": "LENINE presenta EITA",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-02-13",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/LENINE-presenta-EITA/35257/",
+      "image": "https://files.redtickets.uy/imagenes/09afac1a-5008-471e-a504-23914a3976b2_Event_35257.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35513",
+      "title": "Adriana Varela l Punta del Este l 16 de Febrero",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2027-02-16",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Adriana-Varela--l-Punta-del-Este-l-16-de-Febrero/35513/",
+      "image": "https://files.redtickets.uy/imagenes/8c2b34ea-767e-48e1-b99d-5e3e0c2f26fa_Event_35513.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35259",
+      "title": "BUITRES",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-02-18",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/BUITRES/35259/",
+      "image": "https://files.redtickets.uy/imagenes/ae6f2597-5537-40e0-b34a-9c989917c23a_Event_35259.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35515",
+      "title": "Nito Mestre I Punta del Este I 26 de Febrero",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2027-02-26",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Nito-Mestre-I-Punta-del-Este-I-26-de-Febrero/35515/",
+      "image": "https://files.redtickets.uy/imagenes/922f1cc3-7e28-4d87-8f9b-b419505a7922_Event_35515.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
+      },
+      "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2026-12-27T12:43:24-03:00",
+  "lastAttemptAt": "2026-12-27T13:41:56-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-27T12:43:24-03:00",
+      "attemptedAt": "2026-12-27T13:41:56-03:00",
       "status": "partial",
       "checked": 41,
       "discovered": 43,
       "priceChecked": 29,
-      "lastSuccessAt": "2026-12-27T12:43:24-03:00"
+      "lastSuccessAt": "2026-12-27T13:41:56-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-27T12:43:24-03:00",
+      "attemptedAt": "2026-12-27T13:41:56-03:00",
       "status": "partial",
-      "checked": 26,
-      "discovered": 147,
+      "checked": 99,
+      "discovered": 146,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-27T12:43:24-03:00"
+      "lastSuccessAt": "2026-12-27T13:41:56-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-27T12:43:24-03:00",
+      "attemptedAt": "2026-12-27T13:41:56-03:00",
       "status": "partial",
       "checked": 15,
       "discovered": 16,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-27T12:43:24-03:00"
+      "lastSuccessAt": "2026-12-27T13:41:56-03:00"
     }
   },
-  "publishedAt": "2026-12-27T12:43:24-03:00",
+  "publishedAt": "2026-12-27T13:41:56-03:00",
   "timeZone": "America/Montevideo"
 }
