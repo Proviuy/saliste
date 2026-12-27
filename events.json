@@ -48,7 +48,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00",
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00",
       "availability": "sold_out"
     },
     {
@@ -312,7 +312,7 @@
         "La Barra"
       ],
       "age": 18,
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "entraste-gispy-life-2812",
@@ -351,7 +351,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "solomun-pde-2026",
@@ -465,7 +465,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-34409",
@@ -640,7 +640,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00",
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00",
       "availability": "sold_out"
     },
     {
@@ -740,7 +740,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-35165",
@@ -864,7 +864,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-34109",
@@ -990,6 +990,26 @@
       "dateRange": true
     },
     {
+      "id": "redtickets-33193",
+      "title": "HOT SINCE 82 NYE - LA FINCA & FRAGMENT",
+      "area": "Balneario Buenos Aires",
+      "venue": "47X9+JQ Santa Mónica Departamento de Maldonado - POLO MEDELLIN",
+      "date": "2026-12-31",
+      "time": "23:55",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/HOT-SINCE-82-NYE--LA-FINCA--FRAGMENT/33193/",
+      "image": "https://files.redtickets.uy/imagenes/b1bf0b4c-8f32-4dcd-b37d-1539a3b53c6b_Event_33193.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.850938,
+        "lon": -54.730562
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "entraste-el-templo-nye-2027",
       "title": "El Templo - NYE 2027",
       "area": "Balneario Buenos Aires",
@@ -1031,7 +1051,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -1118,7 +1138,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
@@ -1195,7 +1215,7 @@
         "lon": -54.8193865
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -1245,7 +1265,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-34168",
@@ -1864,7 +1884,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-34991",
@@ -1938,7 +1958,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
@@ -2004,7 +2024,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -2202,6 +2222,26 @@
       "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
+      "id": "redtickets-34232",
+      "title": "PM Pres. Listen To Flow / Franky Rizardo / Medellin Polo Club",
+      "area": "Balneario Buenos Aires",
+      "venue": "47X9+JQ Santa Mónica Departamento de Maldonado - POLO MEDELLIN",
+      "date": "2027-01-03",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/PM-Pres-Listen-To-Flow--Franky-Rizardo--Medellin-Polo-Club/34232/",
+      "image": "https://files.redtickets.uy/imagenes/a7cd074a-f8f8-4b46-b1cf-3036931dd880_Event_34232.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.850938,
+        "lon": -54.730562
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "entraste-arde-by-jw-2027",
       "title": "Arde By JW 2027",
       "area": "Punta del Este",
@@ -2253,7 +2293,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -2447,7 +2487,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "404-summer",
@@ -2526,7 +2566,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00",
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00",
       "availability": "sold_out"
     },
     {
@@ -2768,7 +2808,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -2801,7 +2841,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "bob-moses",
@@ -2865,7 +2905,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -3070,7 +3110,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "bresh-pde",
@@ -3156,7 +3196,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-35740",
@@ -3939,7 +3979,7 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-35378",
@@ -4132,6 +4172,26 @@
       "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
+      "id": "redtickets-35101",
+      "title": "Visita nocturna en el Castillo Pittamiglio de",
+      "area": "Piriápolis",
+      "venue": "Castillo Pittamiglio Las Flores - Ruta 71 20303, 20200 Estación Las Flores",
+      "date": "2027-01-15",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Visita-nocturna-en-el-Castillo-Pittamiglio-de-Las-Flores-con-Guillermo-Lockhart/35101/",
+      "image": "https://files.redtickets.uy/imagenes/b9fd4c3d-df29-495b-8267-bb770c52d6ca_Event_35101.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.802443,
+        "lon": -55.324867
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "redtickets-34897",
       "title": "CINEMA LÍRICO - Héroe Lírico Pop en Piriápolis",
       "area": "Piriápolis",
@@ -4312,7 +4372,7 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-34898",
@@ -4554,7 +4614,7 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-35289",
@@ -4677,6 +4737,25 @@
       "priceCheckedAt": "2026-12-24T01:25:07-03:00"
     },
     {
+      "id": "redtickets-35463",
+      "title": "AVE FÉNIX | PIRÍAPOLIS",
+      "area": "Piriápolis",
+      "venue": "Argentino Hotel - Rbla. de los Argentinos, 20200 Piriápoli",
+      "date": "2027-01-23",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/AVE-FENIX--PIRIAPOLIS/35463/",
+      "image": "https://files.redtickets.uy/imagenes/46664649-a592-4034-8e31-dec445fec271_Event_0.jpg",
+      "category": "Electrónica",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.863466,
+        "lon": -55.279028
+      }
+    },
+    {
       "id": "redtickets-35717",
       "title": "EL MAR",
       "area": "Maldonado",
@@ -4771,7 +4850,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-35550",
@@ -5008,7 +5087,7 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-35236",
@@ -5202,6 +5281,26 @@
       "locationApproximate": true
     },
     {
+      "id": "redtickets-35455",
+      "title": "FERNANDO CABRERA",
+      "area": "Piriápolis",
+      "venue": "Restaurante La Corniche - Embarcadero entre Av. Central y Rambla C",
+      "date": "2027-02-06",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/FERNANDO-CABRERA/35455/",
+      "image": "https://files.redtickets.uy/imagenes/da2f0c2f-4144-4491-b672-2dce25f2e370_Event_0.jpg",
+      "category": "Concierto",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.901309,
+        "lon": -55.260009
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "entraste-key-presenta-the-martinez-brothers-seth-troxler",
       "title": "Key Presenta The Martínez Brothers & Seth Troxler PDE",
       "area": "Punta del Este",
@@ -5343,7 +5442,7 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
+      "priceCheckedAt": "2026-12-27T15:53:56-03:00"
     },
     {
       "id": "redtickets-35130",
@@ -5545,33 +5644,33 @@
       "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2026-12-27T14:41:33-03:00",
+  "lastAttemptAt": "2026-12-27T15:53:56-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-27T14:41:33-03:00",
+      "attemptedAt": "2026-12-27T15:53:56-03:00",
       "status": "partial",
       "checked": 41,
       "discovered": 43,
       "priceChecked": 29,
-      "lastSuccessAt": "2026-12-27T14:41:33-03:00"
+      "lastSuccessAt": "2026-12-27T15:53:56-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-27T14:41:33-03:00",
+      "attemptedAt": "2026-12-27T15:53:56-03:00",
       "status": "partial",
-      "checked": 100,
-      "discovered": 149,
+      "checked": 99,
+      "discovered": 147,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-27T14:41:33-03:00"
+      "lastSuccessAt": "2026-12-27T15:53:56-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-27T14:41:33-03:00",
+      "attemptedAt": "2026-12-27T15:53:56-03:00",
       "status": "partial",
       "checked": 15,
       "discovered": 15,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-27T14:41:33-03:00"
+      "lastSuccessAt": "2026-12-27T15:53:56-03:00"
     }
   },
-  "publishedAt": "2026-12-27T14:41:33-03:00",
+  "publishedAt": "2026-12-27T15:53:56-03:00",
   "timeZone": "America/Montevideo"
 }
