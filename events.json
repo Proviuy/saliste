@@ -46,20 +46,10 @@
           "groupPromo": false,
           "multiDatePack": false,
           "freeForAll": false
-        },
-        {
-          "name": "VIP STANDING 5 +25",
-          "amount": 70,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00",
+      "availability": "sold_out"
     },
     {
       "id": "redtickets-34760",
@@ -322,7 +312,7 @@
         "La Barra"
       ],
       "age": 18,
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "entraste-gispy-life-2812",
@@ -361,7 +351,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "solomun-pde-2026",
@@ -475,7 +465,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-34409",
@@ -650,7 +640,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00",
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00",
       "availability": "sold_out"
     },
     {
@@ -750,7 +740,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-35165",
@@ -874,7 +864,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-34109",
@@ -1041,7 +1031,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -1128,7 +1118,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
@@ -1205,7 +1195,7 @@
         "lon": -54.8193865
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -1255,7 +1245,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-34168",
@@ -1874,7 +1864,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-34991",
@@ -1948,7 +1938,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
@@ -2014,7 +2004,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -2263,7 +2253,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -2457,7 +2447,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "404-summer",
@@ -2536,20 +2526,21 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00",
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00",
       "availability": "sold_out"
     },
     {
       "id": "sunset-en-el-mar-by-oceania",
       "title": "Sunset en el mar by Oceania",
-      "date": "2027-01-05",
-      "time": "17:00",
       "area": "Punta del Este",
       "venue": "Puerto de Punta del Este · Barco Oceania",
-      "category": "Sunset",
-      "image": "https://imagenes.passline.com/eventos/-839491-rec.jpg",
+      "date": "2027-01-05",
+      "time": "17:00",
+      "timeZone": "America/Montevideo",
       "source": "Passline",
       "url": "https://www.passline.com/eventos/sunset-en-el-mar-by-oceania",
+      "image": "https://www.passline.com/imagenes/eventos/-839491-rec.jpg",
+      "category": "Sunset",
       "checkedAt": "2026-12-24",
       "tickets": [
         {
@@ -2561,8 +2552,7 @@
           "minQuantity": 1
         }
       ],
-      "age": 21,
-      "timeZone": "America/Montevideo"
+      "age": 21
     },
     {
       "id": "redtickets-35705",
@@ -2778,7 +2768,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -2811,7 +2801,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "bob-moses",
@@ -2875,7 +2865,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -3080,7 +3070,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "bresh-pde",
@@ -3166,7 +3156,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-35740",
@@ -3949,7 +3939,7 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-35378",
@@ -4322,7 +4312,7 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-34898",
@@ -4564,7 +4554,7 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-35289",
@@ -4781,7 +4771,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-35550",
@@ -4800,6 +4790,26 @@
       "coordinates": {
         "lat": -34.965829,
         "lon": -54.950199
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35232",
+      "title": "MOSKA + ARISTIMUÑO + BUSCAGLIA",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-01-28",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/MOSKA---ARISTIMUNO---BUSCAGLIA/35232/",
+      "image": "https://files.redtickets.uy/imagenes/2af86c7b-e04e-441a-b473-afc943dfe25d_Event_35232.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
       },
       "locationApproximate": true
     },
@@ -4998,7 +5008,7 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-35236",
@@ -5172,6 +5182,26 @@
       "priceCheckedAt": "2026-12-24T01:25:07-03:00"
     },
     {
+      "id": "redtickets-35263",
+      "title": "LEÓN GIECO",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-02-06",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/LEON-GIECO/35263/",
+      "image": "https://files.redtickets.uy/imagenes/a78217d4-352b-40c0-91a5-e99ae4609b43_Event_35263.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "entraste-key-presenta-the-martinez-brothers-seth-troxler",
       "title": "Key Presenta The Martínez Brothers & Seth Troxler PDE",
       "area": "Punta del Este",
@@ -5313,7 +5343,7 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T13:41:56-03:00"
+      "priceCheckedAt": "2026-12-27T14:41:33-03:00"
     },
     {
       "id": "redtickets-35130",
@@ -5515,33 +5545,33 @@
       "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2026-12-27T13:41:56-03:00",
+  "lastAttemptAt": "2026-12-27T14:41:33-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-27T13:41:56-03:00",
+      "attemptedAt": "2026-12-27T14:41:33-03:00",
       "status": "partial",
       "checked": 41,
       "discovered": 43,
       "priceChecked": 29,
-      "lastSuccessAt": "2026-12-27T13:41:56-03:00"
+      "lastSuccessAt": "2026-12-27T14:41:33-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-27T13:41:56-03:00",
+      "attemptedAt": "2026-12-27T14:41:33-03:00",
       "status": "partial",
-      "checked": 99,
-      "discovered": 146,
+      "checked": 100,
+      "discovered": 149,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-27T13:41:56-03:00"
+      "lastSuccessAt": "2026-12-27T14:41:33-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-27T13:41:56-03:00",
+      "attemptedAt": "2026-12-27T14:41:33-03:00",
       "status": "partial",
       "checked": 15,
-      "discovered": 16,
+      "discovered": 15,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-27T13:41:56-03:00"
+      "lastSuccessAt": "2026-12-27T14:41:33-03:00"
     }
   },
-  "publishedAt": "2026-12-27T13:41:56-03:00",
+  "publishedAt": "2026-12-27T14:41:33-03:00",
   "timeZone": "America/Montevideo"
 }
