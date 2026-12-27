@@ -1,5 +1,6 @@
 """Refresh public listings; fail closed on unavailable/ambiguous data."""
 import argparse
+from contextlib import suppress
 import datetime as dt
 import hashlib
 import json
@@ -461,13 +462,23 @@ class AccessDenied(Exception): pass
 class Fetcher:
     def __init__(self):
         self.robots={}; self.blocked=set()
+        self.red_pw=None; self.red_browser=None; self.red_page=None
+        self.red_render_unavailable=False
     def render_red(self,url,location_only=False):
         if "RedTickets" in self.blocked: raise AccessDenied("Fuente detenida")
-        from playwright.sync_api import sync_playwright
-        if not getattr(self,"red_page",None):
-            self.red_pw=sync_playwright().start()
-            self.red_browser=self.red_pw.chromium.launch(headless=True)
-            self.red_page=self.red_browser.new_page(user_agent=AGENT)
+        # If browser startup fails, stop its Playwright context before any
+        # future static reads. Do not repeatedly start the broken browser.
+        if self.red_render_unavailable: return None
+        if self.red_page is None:
+            try:
+                from playwright.sync_api import sync_playwright
+                self.red_pw=sync_playwright().start()
+                self.red_browser=self.red_pw.chromium.launch(headless=True)
+                self.red_page=self.red_browser.new_page(user_agent=AGENT)
+            except Exception:
+                self.red_render_unavailable=True
+                self.close()
+                raise
         page=self.red_page
         response=page.goto(url,wait_until="domcontentloaded",timeout=20000)
         if response and response.status in (401,403,429,503):
@@ -492,8 +503,12 @@ class Fetcher:
             return None
         return parse_doc(page.content())
     def close(self):
-        if getattr(self,"red_browser",None): self.red_browser.close()
-        if getattr(self,"red_pw",None): self.red_pw.stop()
+        browser,pw=self.red_browser,self.red_pw
+        self.red_page=None; self.red_browser=None; self.red_pw=None
+        if browser is not None:
+            with suppress(Exception): browser.close()
+        if pw is not None:
+            with suppress(Exception): pw.stop()
     def get(self,url,source,robot=False):
         p=urllib.parse.urlsplit(url)
         if p.scheme!="https" or p.hostname not in SOURCES[source]["hosts"]: raise ValueError("URL fuera de la fuente")
@@ -740,24 +755,33 @@ def refresh(data,fetcher,now):
             try:
                 doc=passline_read(fetcher,u) if source=="Passline" else parse_doc(fetcher.get(u,source))
                 e=PARSERS[source](doc,u,now,existing.get(key))
-                if source=="RedTickets" and e is None and map_render_budget and event_coordinates(doc) is None:
-                    # Map widgets can populate only after the normal event page loads.
-                    # Limit additional browser reads to plausible local addresses.
-                    address=norm(xtext(doc,'//*[contains(@id,"TXTADDRESS")]/text()'))
-                    if re.search(r"\b(maldonado|san vicente|santa monica|eden rock|ruta 10|ruta 104|chacra|carpa|campo|punta ballena|punta colorada)\b",address):
-                        map_render_budget-=1
-                        rendered=fetcher.render_red(u,location_only=True)
-                        if rendered is not None:e=parse_red(rendered,u,now,existing.get(key),rendered=True)
-                if source=="RedTickets" and isinstance(e,dict) and e.get("priceCheckedAt")!=data["lastAttemptAt"]:
-                    rendered=fetcher.render_red(u)
-                    if rendered is not None:
-                        fresh=parse_red(rendered,u,now,existing.get(key),rendered=True)
-                        if isinstance(fresh,dict):
-                            if e.get("coordinates") and not fresh.get("coordinates"):
-                                for field in ("area","venue","coordinates","locationApproximate"):
-                                    if field in e:fresh[field]=e[field]
-                            e=fresh
-                        elif fresh is not None:e=fresh
+                # Rendering is optional enrichment, not a prerequisite for
+                # publishing metadata that was already verified statically.
+                try:
+                    if source=="RedTickets" and e is None and map_render_budget and event_coordinates(doc) is None:
+                        # Map widgets can populate only after the normal event page loads.
+                        # Limit additional browser reads to plausible local addresses.
+                        address=norm(xtext(doc,'//*[contains(@id,"TXTADDRESS")]/text()'))
+                        if re.search(r"\b(maldonado|san vicente|santa monica|eden rock|ruta 10|ruta 104|chacra|carpa|campo|punta ballena|punta colorada)\b",address):
+                            map_render_budget-=1
+                            rendered=fetcher.render_red(u,location_only=True)
+                            if rendered is not None:e=parse_red(rendered,u,now,existing.get(key),rendered=True)
+                    if source=="RedTickets" and isinstance(e,dict) and e.get("priceCheckedAt")!=data["lastAttemptAt"]:
+                        rendered=fetcher.render_red(u)
+                        if rendered is not None:
+                            fresh=parse_red(rendered,u,now,existing.get(key),rendered=True)
+                            if isinstance(fresh,dict):
+                                if e.get("coordinates") and not fresh.get("coordinates"):
+                                    for field in ("area","venue","coordinates","locationApproximate"):
+                                        if field in e:fresh[field]=e[field]
+                                e=fresh
+                            elif fresh is not None:e=fresh
+                except AccessDenied as exc:
+                    print(f"{source}: {exc}",file=sys.stderr)
+                    errors+=1; fetcher.blocked.add(source)
+                except Exception as exc:
+                    print(f"{source}: {u}: lectura adicional no disponible: {exc}",file=sys.stderr)
+                    errors+=1
                 report["checked"]+=1
                 if e=="removed" or isinstance(e,dict): updates[key]=e
                 if isinstance(e,dict) and e.get("priceCheckedAt")==data["lastAttemptAt"]: report["priceChecked"]+=1

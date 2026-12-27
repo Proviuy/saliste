@@ -1,6 +1,7 @@
 import datetime as dt
 import json
 import unittest
+from unittest.mock import patch, Mock
 from refresh import *
 
 NOW=dt.datetime(2026,12,24,12,tzinfo=ZONE)
@@ -198,5 +199,43 @@ class TestRefresh(unittest.TestCase):
                 return '<html></html>'
         self.assertIn("https://redtickets.uy/evento/Chacra/123/",discover(Fake(),"RedTickets"))
         self.assertIn("San Vicente",RED_CITIES)
+
+    def test_browser_start_failure_is_cleaned_up_once(self):
+        f=Fetcher()
+        engine=Mock()
+        engine.chromium.launch.side_effect=RuntimeError("Chromium missing")
+        entry=Mock()
+        entry.start.return_value=engine
+        with patch("playwright.sync_api.sync_playwright",return_value=entry) as start:
+            with self.assertRaises(RuntimeError):
+                f.render_red("https://redtickets.uy/evento/Demo/123/")
+            self.assertIsNone(f.render_red("https://redtickets.uy/evento/Otra/124/"))
+            start.assert_called_once()
+            engine.stop.assert_called_once()
+            self.assertIsNone(f.red_pw)
+            f.close()
+            engine.stop.assert_called_once()
+
+    def test_red_render_failure_keeps_static_events(self):
+        urls=["https://redtickets.uy/evento/Demo/34168/","https://redtickets.uy/evento/Otra/124/"]
+        markup='<meta property="og:title" content="Demo"><span id="TXTADDRESS">Playa Montoya, La Barra</span><span id="TXTDATELONG">31 de Diciembre - 23:59 hs</span><iframe src="https://www.google.com/maps?q=-34.915399,-54.848363"></iframe>'
+        for error,expected in [(RuntimeError("missing Chromium"),2),(AccessDenied("HTTP 429"),1)]:
+            with self.subTest(error=type(error).__name__):
+                f=Mock()
+                f.blocked=set()
+                f.get.return_value=markup
+                f.render_red.side_effect=error
+                data={"timeZone":"America/Montevideo","events":[]}
+                with patch("refresh.discover",side_effect=lambda f,source,*args: urls if source=="RedTickets" else []):
+                    refresh(data,f,NOW)
+                self.assertEqual(len(data["events"]),expected)
+                event=next(e for e in data["events"] if e["id"]=="redtickets-34168")
+                self.assertEqual((event["area"],event["date"],event["time"]),("La Barra","2026-12-31","23:59"))
+                self.assertEqual(event["coordinates"],{"lat":-34.915399,"lon":-54.848363})
+                self.assertEqual(event["tickets"],[])
+                self.assertNotIn("priceCheckedAt",event)
+                self.assertEqual(data["sources"]["RedTickets"]["status"],"partial")
+                self.assertEqual(data["sources"]["RedTickets"]["checked"],expected)
+                self.assertEqual(data["sources"]["RedTickets"]["priceChecked"],0)
 
 if __name__=="__main__": unittest.main()
