@@ -123,4 +123,6 @@ test('el historial tiene un botón al final, versión coherente y entradas anter
  assert.match(sw,new RegExp('saliste-v'+version.build));
  assert.match(app,/'footerUpdates'\)\.onclick=openHistory/);
  assert.match(app,/'closeHistory'\)\.onclick=/);
+ assert.match(html,/<style id="historyStyles">[\s\S]*#historyDialog\[open\]\{display:flex;flex-direction:column\}/);
+ assert.match(html,/class="history-entry history-latest"/);
 });

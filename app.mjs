@@ -1,6 +1,6 @@
-import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState,areaLabel,mapsUrl,exchangeRate,conversionText} from './catalog.mjs?v=12';
+import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState,areaLabel,mapsUrl,exchangeRate,conversionText} from './catalog.mjs?v=13';
 const $=id=>document.getElementById(id);
-const APP_BUILD=12;
+const APP_BUILD=13;
 const timeoutSignal=ms=>{if(typeof AbortSignal.timeout==='function')return AbortSignal.timeout(ms);const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
 const icons={
  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
@@ -89,7 +89,7 @@ document.addEventListener('click',async e=>{
  if(b.dataset.fav)toggleFavorite(b.dataset.fav);
  if(b.dataset.share){const e=catalog.events.find(e=>e.id===b.dataset.share);if(!e)return;const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('evento',e.id);try{if(navigator.share){await navigator.share({title:e.title,text:e.title+' en Saliste',url:url.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);toast('Enlace copiado')}else{toast('Copiá el enlace desde la barra de direcciones')}}catch(err){if(err.name!=='AbortError')toast('No se pudo compartir')}}
 });
-function openHistory(){$('historyDialog').showModal();$('historyDialog').scrollTop=0;document.body.classList.add('dialog-open')}
+function openHistory(){$('historyDialog').showModal();$('historyDialog').querySelector('.history-list').scrollTop=0;document.body.classList.add('dialog-open')}
 $('footerUpdates').onclick=openHistory;$('closeHistory').onclick=()=>$('historyDialog').close();
 function openAbout(){$('aboutDialog').showModal();document.body.classList.add('dialog-open')}
 $('aboutBtn').onclick=openAbout;$('footerAbout').onclick=openAbout;$('closeAbout').onclick=()=>$('aboutDialog').close();$('closeDetail').onclick=()=>$('eventDialog').close();
@@ -178,7 +178,7 @@ refreshExchange();
 refreshCatalog();
 setInterval(()=>{if(!document.hidden){refreshCatalog();refreshExchange()}},5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshCatalog();refreshExchange()}});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=12',{updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=13',{updateViaCache:'none'}).catch(()=>{});
 let seenEvents=null;
 try{seenEvents=JSON.parse(localStorage.getItem('saliste-seen-events')||'null')}catch{}
 function storeSeen(){
