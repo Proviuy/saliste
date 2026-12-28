@@ -15,7 +15,7 @@ export function localDay(date=new Date()) {
 export function addDays(day,n){const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 export function normalize(s=''){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 const restricted=/\b(canje|puntos|santander|itau|invitacion|codigo|cupon|socios?|clientes?|club el pais|la diaria|members?|millas|cortesia|parking|estacionamiento|guardarropa|locker|consumicion extra|after party add.on)\b/;
-const groupPattern=/\b[2-9]\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+[2-9]\s+personas|\b[x×]\s*[2-9]\b/;
+const groupPattern=/\b(?:[2-9]|[1-9][0-9]+)\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+(?:[2-9]|[1-9][0-9]+)\s+personas|\b[x×]\s*(?:[2-9]|[1-9][0-9]+)\b/;
 const ticketText=t=>normalize([t.name,t.condition,t.description].filter(Boolean).join(' '));
 export function isMultiDatePack(t){return t.multiDatePack===true||/\b(?:pack|abono|combo)\b.*\b(?:fechas|noches|dias|jornadas)\b/.test(ticketText(t))}
 export function isGroupTicket(t){return !isMultiDatePack(t)&&(t.groupPromo===true||(t.minQuantity??1)>1||groupPattern.test(ticketText(t)))}
@@ -23,6 +23,7 @@ export function groupPromos(e){
   return (e.tickets||[]).filter(t=>t.status==='available'&&t.public===true&&isGroupTicket(t)&&!restricted.test(ticketText(t)));
 }
 export function eventSoldOut(e){
+  if(e.pricePerformance)return false; // A sold-out function need not mean every date is sold out.
   if(e.availability==='sold_out')return true;
   const publicTickets=(e.tickets||[]).filter(t=>!restricted.test(ticketText(t))&&(t.public===true||isGroupTicket(t)));
   return publicTickets.length>0&&publicTickets.every(t=>t.status==='sold_out');

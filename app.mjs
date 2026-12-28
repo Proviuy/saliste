@@ -1,6 +1,6 @@
-import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState,areaLabel,mapsUrl,exchangeRate,conversionText} from './catalog.mjs?v=10';
+import {AREAS,localDay,addDays,minTicket,getEvents,priceText,checkedLabel,isSafeUrl,groupPromos,eventSoldOut,normalizeCatalogTimes,newEventState,areaLabel,mapsUrl,exchangeRate,conversionText} from './catalog.mjs?v=11';
 const $=id=>document.getElementById(id);
-const APP_BUILD=10;
+const APP_BUILD=11;
 const timeoutSignal=ms=>{if(typeof AbortSignal.timeout==='function')return AbortSignal.timeout(ms);const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
 const icons={
  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
@@ -35,7 +35,7 @@ const toast=msg=>{const el=$('toast');el.textContent=msg;el.hidden=false;clearTi
 function safeImage(event){return isSafeUrl(event.image,'image')?event.image:''}
 function posterMarkup(event){const img=safeImage(event);return '<div class="poster-fallback"><img src="assets/icon-192.png" alt=""><span>Flyer no disponible</span></div>'+(img?'<img class="event-flyer" src="'+esc(img)+'" alt="Flyer de '+esc(event.title)+'" loading="lazy" referrerpolicy="no-referrer">':'')}
 function bindImageFallback(root=document){root.querySelectorAll('img.event-flyer').forEach(img=>{const fail=()=>img.remove();img.addEventListener('error',fail,{once:true});if(img.complete&&img.naturalWidth===0)fail()})}
-function priceMarkup(event){const ticket=minTicket(event,state.exchangeRate);if(!ticket)return eventSoldOut(event)?'<span class="price-label">Disponibilidad</span><span class="price-value sold-out">Agotadas</span>':'<span class="price-label">Precio</span><span class="price-value unknown">Consultar precio</span>';const conversion=conversionText(ticket,state.exchangeRate);return '<span class="price-label">'+esc(checkedLabel(event.checkedAt,undefined,event.priceCheckedAt))+'</span><span class="price-value">'+esc(priceText(ticket))+(ticket.amount>0&&ticket.currency==='UYU'?' <span class="currency">UYU</span>':'')+'</span>'+(conversion?'<span class="price-converted">'+esc(conversion)+'</span>':'')+(ticket.condition?'<span class="price-note">'+esc(ticket.condition)+'</span>':'')}
+function priceMarkup(event){const ticket=minTicket(event,state.exchangeRate);if(!ticket)return eventSoldOut(event)?'<span class="price-label">Disponibilidad</span><span class="price-value sold-out">Agotadas</span>':'<span class="price-label">Precio</span><span class="price-value unknown">Consultar precio</span>';const conversion=conversionText(ticket,state.exchangeRate);return '<span class="price-label">'+esc(checkedLabel(event.checkedAt,undefined,event.priceCheckedAt))+'</span><span class="price-value">'+esc(priceText(ticket))+(ticket.amount>0&&ticket.currency==='UYU'?' <span class="currency">UYU</span>':'')+'</span>'+(conversion?'<span class="price-converted">'+esc(conversion)+'</span>':'')+(event.pricePerformance?'<span class="price-note">Para '+esc(prettyDay(event.pricePerformance.date))+' · '+esc(event.pricePerformance.time)+'</span>':'')+(ticket.condition?'<span class="price-note">'+esc(ticket.condition)+'</span>':'')}
 function promoMarkup(e){const promos=groupPromos(e);return promos.length?'<span class="promo-badge">'+icon('tag')+' Promos grupales disponibles</span>':''}
 function card(e){
   const day=e.date,saved=favorites.has(e.id);
@@ -89,9 +89,11 @@ document.addEventListener('click',async e=>{
  if(b.dataset.fav)toggleFavorite(b.dataset.fav);
  if(b.dataset.share){const e=catalog.events.find(e=>e.id===b.dataset.share);if(!e)return;const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('evento',e.id);try{if(navigator.share){await navigator.share({title:e.title,text:e.title+' en Saliste',url:url.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);toast('Enlace copiado')}else{toast('Copiá el enlace desde la barra de direcciones')}}catch(err){if(err.name!=='AbortError')toast('No se pudo compartir')}}
 });
+function openHistory(){$('historyDialog').showModal();$('historyDialog').scrollTop=0;document.body.classList.add('dialog-open')}
+$('footerUpdates').onclick=openHistory;$('closeHistory').onclick=()=>$('historyDialog').close();
 function openAbout(){$('aboutDialog').showModal();document.body.classList.add('dialog-open')}
 $('aboutBtn').onclick=openAbout;$('footerAbout').onclick=openAbout;$('closeAbout').onclick=()=>$('aboutDialog').close();$('closeDetail').onclick=()=>$('eventDialog').close();
-for(const id of ['eventDialog','aboutDialog']){$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close()});$(id).addEventListener('close',()=>{document.body.classList.remove('dialog-open');if(id==='eventDialog')detailId=null})}
+for(const id of ['eventDialog','aboutDialog','historyDialog']){$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close()});$(id).addEventListener('close',()=>{document.body.classList.remove('dialog-open');if(id==='eventDialog')detailId=null})}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
 $('installBtn').onclick=async()=>{if(!installPrompt)return;await installPrompt.prompt();installPrompt=null;$('installBtn').hidden=true};
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;installPrompt=null});
@@ -176,7 +178,7 @@ refreshExchange();
 refreshCatalog();
 setInterval(()=>{if(!document.hidden){refreshCatalog();refreshExchange()}},5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshCatalog();refreshExchange()}});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=10',{updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js?v=11',{updateViaCache:'none'}).catch(()=>{});
 let seenEvents=null;
 try{seenEvents=JSON.parse(localStorage.getItem('saliste-seen-events')||'null')}catch{}
 function storeSeen(){
@@ -240,7 +242,7 @@ $('applyUpdate').onclick=async()=>{
   url.searchParams.set('v',String(latestBuild.build));
   location.replace(url.href);
 };
-for(const id of ['eventDialog','aboutDialog'])$(id).addEventListener('close',showUpdate);
+for(const id of ['eventDialog','aboutDialog','historyDialog'])$(id).addEventListener('close',showUpdate);
 setInterval(checkVersion,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});
 window.addEventListener('focus',checkVersion);

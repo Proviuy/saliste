@@ -47,13 +47,39 @@
       "url": "https://redtickets.uy/evento/Nu-VERANO-Narakan/35631/",
       "image": "https://files.redtickets.uy/imagenes/8fdf345f-9681-47fc-b886-3584d5abcefb_Event_35631.jpg",
       "category": "Electrónica",
-      "checkedAt": "2026-12-27",
-      "tickets": [],
+      "checkedAt": "2026-12-28",
+      "tickets": [
+        {
+          "name": "Entrada general",
+          "amount": 450,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
       "coordinates": {
         "lat": -34.965829,
         "lon": -54.950199
       },
-      "locationApproximate": true
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-28T16:55:46-03:00",
+      "performanceDates": [
+        "2026-12-28",
+        "2027-01-04",
+        "2027-01-11",
+        "2027-01-18",
+        "2027-01-25"
+      ],
+      "endDate": "2027-01-25",
+      "pricePerformance": {
+        "date": "2026-12-28",
+        "time": "21:00"
+      },
+      "notes": "Hay varias funciones disponibles; consultá las fechas, los horarios y los precios en la ticketera."
     },
     {
       "id": "cobraticket-710943",
@@ -331,13 +357,70 @@
       "url": "https://redtickets.uy/evento/La-Juanita-Pres-Innellea--Chapa--Castelo--Bob-Tosh/34920/",
       "image": "https://files.redtickets.uy/imagenes/c5ca8739-03d7-480f-a16b-6823c8dc7582_Event_34920.jpg",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
-      "tickets": [],
+      "checkedAt": "2026-12-28",
+      "tickets": [
+        {
+          "name": "Preventa 15",
+          "amount": 3300,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Back Standing / Preventa 1",
+          "amount": 8400,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Amigos x3 - c/u",
+          "amount": 2016,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 3,
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Amigos x5 - c/u",
+          "amount": 1764,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 5,
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Amigos x10 - c/u",
+          "amount": 1512,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 10,
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
       "coordinates": {
         "lat": -34.850883,
         "lon": -54.730533
       },
-      "locationApproximate": true
+      "locationApproximate": true,
+      "priceCheckedAt": "2026-12-28T16:55:46-03:00"
     },
     {
       "id": "redtickets-35215",
@@ -6817,6 +6900,6 @@
       "lastSuccessAt": "2026-12-28T16:46:10-03:00"
     }
   },
-  "publishedAt": "2026-12-28T16:46:10-03:00",
+  "publishedAt": "2026-12-28T16:55:46-03:00",
   "timeZone": "America/Montevideo"
 }

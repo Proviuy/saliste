@@ -104,3 +104,22 @@ test('CobraTicket: fuente, flyer, precio en USD y filtros funcionan',()=>{
  assert.equal(minTicket(e).amount,115);
  assert.equal(getEvents([e],{source:'CobraTicket',query:'meller',area:'all',category:'all',period:'all',currency:'all',sort:'date'},'2026-12-28').length,1);
 });
+
+test('grupos de diez no compiten con el precio individual',()=>{
+ const e={tickets:[t('Amigos x10 - c/u',1512),t('General',3300)]};
+ assert.equal(minTicket(e).amount,3300);
+ assert.equal(groupPromos(e).length,1);
+});
+test('el historial tiene un botón al final, versión coherente y entradas anteriores',()=>{
+ const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+ const app=readFileSync(new URL('./app.mjs',import.meta.url),'utf8');
+ const sw=readFileSync(new URL('./sw.js',import.meta.url),'utf8');
+ const version=JSON.parse(readFileSync(new URL('./version.json',import.meta.url),'utf8'));
+ assert.match(html,/<footer[\s\S]*id="footerUpdates"[^>]*>Actualizaciones<\/button>[\s\S]*<\/footer>/);
+ assert.match(html,/<dialog id="historyDialog"[\s\S]*Primera versión/);
+ assert.match(html,new RegExp('Versión '+version.version.replace('.','\\.')+' '));
+ assert.match(app,new RegExp('APP_BUILD='+version.build+';'));
+ assert.match(sw,new RegExp('saliste-v'+version.build));
+ assert.match(app,/'footerUpdates'\)\.onclick=openHistory/);
+ assert.match(app,/'closeHistory'\)\.onclick=/);
+});

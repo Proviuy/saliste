@@ -31,7 +31,7 @@ MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre n
 MONTHS += ["setiembre"]
 AGENT = "Saliste/1.0 (+https://github.com/Proviuy/saliste)"
 RESTRICTED = re.compile(r'\b(canje|puntos|santander|itau|cortesia|invitacion|codigo|cupon|socios?|clientes?|club el pais|la diaria|members?|millas|parking|estacionamiento|guardarropa|locker)\b', re.I)
-GROUP = re.compile(r'\b([2-9])\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+([2-9])\s+personas|\bmin(?:imo)?\.?\s*[:=]?\s*([2-9])|\b[x×]\s*([2-9])\b', re.I)
+GROUP = re.compile(r'\b([2-9]|[1-9][0-9]+)\s*[x×]\s*[1-9]\b|\b(grupal|grupo|doble|duo|pareja|pack|combo|mesa)\b|(?:para|ingreso de|incluye)\s+([2-9]|[1-9][0-9]+)\s+personas|\bmin(?:imo)?\.?\s*[:=]?\s*([2-9]|[1-9][0-9]+)|\b[x×]\s*([2-9]|[1-9][0-9]+)\b', re.I)
 MAX_LINKS = 100
 # Public venue catalogues linked by official Passline event pages.
 PASSLINE_LISTINGS = (
@@ -371,23 +371,38 @@ def parse_red(doc,url,now,old,rendered=False):
     if not start[1] and len(future_dates)<=1 and len(time_options)==1: start=(start[0],time_options[0])
     sale=xtext(doc,'//input[contains(@id,"CTLSALEENABLED1")]/@value').lower()
     available=sale=="true" or (rendered and sale!="false")
-    # Only the single selected performance can be inferred unambiguously.
+    # For multiple performances, only use tickets when rendering confirmed
+    # which public date and time were selected. Never generalize one show's price.
     options=doc.xpath('//select[@id="comboTicket"]/option[@value and @value!="0" and @value!=""]')
     single=len(doc.xpath('//select[@id="comboDate"]/option'))==1 and len(doc.xpath('//select[@id="comboTime"]/option'))==1
+    scope=None
+    if rendered and not single:
+        chosen_date=doc.get("data-saliste-performance-date")
+        chosen_time=doc.get("data-saliste-performance-time")
+        if chosen_date==start[0] and chosen_date in future_dates and chosen_time and re.fullmatch(r"\d{2}:\d{2}",chosen_time):
+            scope={"date":chosen_date,"time":chosen_time}
+            start=(chosen_date,chosen_time)
     tickets=None
-    if available and single and options:
+    if available and (single or scope) and options:
         tickets=[]
         for o in options:
             text=clean(o.text_content()); price=explicit_price(text,default="UYU")
             if not price: continue
-            name=clean(re.sub(r'\((?:US\$|USD|UYU|\$U|\$)\s*[\d.,]+\)', '',text,flags=re.I))
+            name=clean(re.sub(r'\((?:U\$S|US\$|USD|UYU|\$U|\$)\s*[\d.,]+\)', '',text,flags=re.I))
             status="sold_out" if re.search(r'agotad|sin stock|sold out',norm(text)) else "upcoming" if re.search(r'proximamente|no disponible|a la venta desde|venta proxima|no habilitad',norm(text)) else "unknown" if o.get("disabled") is not None or o.get("aria-disabled")=="true" else "available"
             # A zero hidden in dropdown markup is not evidence of public free admission.
             t=ticket(name,price,status,text)
             if t: tickets.append(t)
         if not tickets: tickets=None
     description=xtext(doc,'//*[@id="W0010MAINTABLE"]') or xtext(doc,'//meta[@property="og:description"]/@content')
+    previous_scope=(old or {}).get("pricePerformance")
+    # A previous date's price must not follow a recurring event to its next show.
+    if tickets is None and previous_scope and previous_scope.get("date")!=start[0]:
+        old={k:v for k,v in (old or {}).items() if k not in {"tickets","priceCheckedAt","pricePerformance"}}
+        previous_scope=None
     e=make_event("RedTickets",url,title,location,location,*start,image,tickets,now,old,description,end_date=span[1] if span else (future_dates[-1] if len(future_dates)>1 else None),point=point)
+    if e and tickets is not None and scope:e["pricePerformance"]=scope
+    elif e and tickets is None and previous_scope:e["pricePerformance"]=previous_scope
     if e and span:
         e["dateRange"]=True
         e["endDate"]=span[1]
@@ -587,17 +602,54 @@ class Fetcher:
                 page.locator('iframe[src*="google.com/maps"],iframe[src*="openstreetmap.org"]').first.wait_for(state="attached",timeout=4000)
             except Exception:pass
             return parse_doc(page.content())
-        # Wait until the public selector populates. If one date and time are shown,
-        # its options are the published tiers. Never select tickets or submit forms.
+        # The ticket dropdown is public. A recurring event first requires a
+        # date (and sometimes time); these choices only reveal the ticket list.
+        # Never select a ticket, change quantity, submit a form or buy anything.
+        scope=None
+        date_select=page.locator("#comboDate")
+        time_select=page.locator("#comboTime")
+        if date_select.count() and date_select.locator("option").count()>1:
+            today=dt.datetime.now(ZONE).date()
+            dates=[]
+            for option in date_select.locator("option").all():
+                value=option.get_attribute("value")
+                parsed=dates_from_text(option.text_content() or "",today)
+                if value not in (None,"","0") and parsed and parsed[0]>=today.isoformat() and option.is_enabled():
+                    dates.append((parsed[0],value))
+            if not dates:return None
+            chosen_date,chosen_value=min(dates)
+            current=date_select.input_value()
+            if current!=chosen_value:
+                # If another function already has a populated ticket list, do
+                # not risk reading its stale prices while a request is pending.
+                if current not in ("","0") or not date_select.is_visible():return None
+                date_select.select_option(value=chosen_value,timeout=5000)
+            try:time_select.locator('option[value]:not([value="0"]):not([value=""])').first.wait_for(state="attached",timeout=6000)
+            except Exception:return None
+            times=[]
+            for option in time_select.locator("option").all():
+                value=option.get_attribute("value")
+                label=clean(option.text_content() or "")
+                if value not in (None,"","0") and re.fullmatch(r"\d{2}:\d{2}",label) and option.is_enabled():times.append((label,value))
+            if not times:return None
+            current=time_select.input_value()
+            current_time=next((label for label,value in times if value==current),None)
+            if current_time is None:
+                if current not in ("","0") or not time_select.is_visible():return None
+                current_time,value=min(times)
+                time_select.select_option(value=value,timeout=5000)
+            scope=(chosen_date,current_time)
         try:
             page.locator('#comboTicket option[value]:not([value="0"]):not([value=""])').first.wait_for(state="attached",timeout=10000)
-        except Exception:
-            pass
-        if not page.locator('#comboTicket').count() or not page.locator('#comboTicket').is_visible():
-            # Some event pages open the selector with a public "Comprar" button.
-            # Do not click it: no order actions are needed for price collection.
-            return None
-        return parse_doc(page.content())
+        except Exception:return None
+        if not page.locator('#comboTicket').count():return None
+        # The source sometimes uses radio labels instead of a visible select;
+        # the populated public dropdown still lists the available ticket tiers.
+        doc=parse_doc(page.content())
+        if scope:
+            doc.set("data-saliste-performance-date",scope[0])
+            doc.set("data-saliste-performance-time",scope[1])
+        return doc
     def render_cobra(self,url):
         if "CobraTicket" in self.blocked:raise AccessDenied("Fuente detenida")
         if self.cobra_render_unavailable:return None
@@ -762,7 +814,7 @@ def red_search_links(fetcher,root):
             p=urllib.parse.urlsplit(urllib.parse.urljoin(q,href))
             query=urllib.parse.unquote(p.query)
             if p.scheme=="https" and p.hostname in SOURCES["RedTickets"]["hosts"] and p.path=="/busqueda" and re.fullmatch(re.escape(root_query)+r",\d+",query):
-                page=urllib.parse.urlunsplit((p.scheme,p.netloc,p.path,p.query,""))
+                page=urllib.parse.urlunsplit((p.scheme,p.netloc,p.path,urllib.parse.quote(p.query,safe=",%=&+"),""))
                 if page not in seen and page not in queue:queue.append(page)
     return list(dict.fromkeys(found)),list(dict.fromkeys(likely))
 

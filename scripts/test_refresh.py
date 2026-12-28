@@ -118,12 +118,31 @@ class TestRefresh(unittest.TestCase):
         doc=parse_doc('<meta property="og:title" content="Teatro"><span id="W0010TXTADDRESS">Casa Trompo, Maldonado</span><span id="W0010TXTDATELONG">2 de Enero - 21 hs &amp; 1 más</span><select id="comboDate"><option>2 de Enero</option><option>9 de Enero</option></select>')
         event=parse_red(doc,"https://redtickets.uy/evento/Teatro/123/",dt.datetime(2027,1,5,tzinfo=ZONE),{})
         self.assertEqual((event["date"],event["time"]),("2027-01-09",""))
+    def test_red_selected_performance_price(self):
+        doc=parse_doc('<meta property="og:title" content="Ñu"><span id="W0010TXTADDRESS">Punta del Este</span><span id="W0010TXTDATELONG">28 de Diciembre - 21 hs &amp; 4 más</span><input id="W0010CTLSALEENABLED1" value="true"><select id="comboDate"><option value="0">¿Que día vas?</option><option value="2">28 de Diciembre</option><option value="3">4 de Enero</option></select><select id="comboTime"><option value="2">21:00</option></select><select id="comboTicket"><option value="1">Entrada general ($ 450)</option></select>')
+        now=dt.datetime(2026,12,28,16,tzinfo=ZONE)
+        url="https://redtickets.uy/evento/Nu/35631/"
+        self.assertEqual(parse_red(doc,url,now,{},rendered=True)["tickets"],[])
+        doc.set("data-saliste-performance-date","2026-12-28")
+        doc.set("data-saliste-performance-time","21:00")
+        event=parse_red(doc,url,now,{},rendered=True)
+        self.assertEqual(event["tickets"][0]["amount"],450)
+        self.assertEqual(event["pricePerformance"],{"date":"2026-12-28","time":"21:00"})
+        # When the next performance arrives, never carry today's price over.
+        later=parse_red(doc,url,dt.datetime(2026,12,29,tzinfo=ZONE),event,rendered=True)
+        self.assertEqual(later["date"],"2027-01-04")
+        self.assertEqual(later["tickets"],[])
+        self.assertNotIn("pricePerformance",later)
+    def test_red_group_x10_not_individual(self):
+        t=ticket("Amigos x10 - c/u",(1512,"UYU"),"available")
+        self.assertEqual(t["minQuantity"],10)
+        self.assertTrue(t["groupPromo"])
     def test_red_pagination_and_group_x2(self):
         class Fake:
             def get(self,url,source):
                 if url.endswith(",1"):
                     return '<a href="/evento/After/2/">After</a><a href="/busqueda?,,Punta%20del%20Este,0">1</a>'
-                return '<a href="/evento/Custom/1/">CUSTOM</a><a href="/busqueda?,,Punta%20del%20Este,0,1">2</a><a href="/busqueda?,,Montevideo,0,1">no</a>'
+                return '<a href="/evento/Custom/1/">CUSTOM</a><a href="/busqueda?,,Punta del Este,0,1">2</a><a href="/busqueda?,,Montevideo,0,1">no</a>'
         self.assertEqual(len(red_city_links(Fake(),"Punta del Este")),2)
         self.assertTrue(ticket("General x2",(27.5,"USD"),"available")["groupPromo"])
         self.assertTrue(ticket("Pack 2 fechas",(70,"USD"),"available")["multiDatePack"])
