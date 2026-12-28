@@ -1,96 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "updateMode": "hourly",
   "events": [
-    {
-      "id": "redtickets-35203",
-      "title": "IMPROPIO FIN DE AÑO",
-      "area": "Maldonado",
-      "venue": "Casa Trompo Club de Teatro - 18 de Julio &, 20000 Maldonado, Departam",
-      "date": "2026-12-27",
-      "time": "21:00",
-      "timeZone": "America/Montevideo",
-      "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/IMPROPIO-FIN-DE-ANO/35203/",
-      "image": "https://files.redtickets.uy/imagenes/8b2f1004-fa12-4413-be72-a01d2a8eace5_Event_0.jpg",
-      "category": "Teatro",
-      "checkedAt": "2026-12-27",
-      "tickets": [],
-      "coordinates": {
-        "lat": -34.915515,
-        "lon": -54.958355
-      }
-    },
-    {
-      "id": "redtickets-35408",
-      "title": "NARAKAN JAM SESSION 27 de Diciembre",
-      "area": "Punta del Este",
-      "venue": "Pueblo Narakan - Juan Diaz de Solis 678",
-      "date": "2026-12-27",
-      "time": "21:00",
-      "timeZone": "America/Montevideo",
-      "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/NARAKAN-JAM-SESSION--27-de-Diciembre/35408/",
-      "image": "https://files.redtickets.uy/imagenes/f2376588-f8bf-4f33-be11-36bc268d1a49_Event_35408.jpg",
-      "category": "Concierto",
-      "checkedAt": "2026-12-27",
-      "tickets": [],
-      "coordinates": {
-        "lat": -34.965829,
-        "lon": -54.950199
-      },
-      "locationApproximate": true
-    },
-    {
-      "id": "redtickets-35214",
-      "title": "FATTORUSO & IBARBURU + LA RUEDA DE CANDOMBE",
-      "area": "Maldonado",
-      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
-      "date": "2026-12-27",
-      "time": "21:30",
-      "timeZone": "America/Montevideo",
-      "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/FATTORUSO--IBARBURU---LA-RUEDA-DE-CANDOMBE/35214/",
-      "image": "https://files.redtickets.uy/imagenes/8cb3c658-f0ca-48f2-819e-6ee18b20dba4_Event_35214.jpg",
-      "category": "Otros",
-      "checkedAt": "2026-12-27",
-      "tickets": [],
-      "coordinates": {
-        "lat": -34.88816,
-        "lon": -55.041854
-      },
-      "locationApproximate": true
-    },
-    {
-      "id": "entraste-roots",
-      "title": "ROOTS",
-      "area": "Punta del Este",
-      "venue": "Punta del Este",
-      "date": "2026-12-27",
-      "time": "23:59",
-      "timeZone": "America/Montevideo",
-      "source": "Entraste",
-      "url": "https://app.entraste.com/events/roots",
-      "image": "https://storage.googleapis.com/entraste-media/1794320108_26e0bcdc0bca69b4.webp",
-      "category": "Otros",
-      "checkedAt": "2026-12-27",
-      "tickets": [
-        {
-          "name": "PREVENTA 2 +22",
-          "amount": 15,
-          "currency": "USD",
-          "status": "sold_out",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        }
-      ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00",
-      "availability": "sold_out"
-    },
     {
       "id": "redtickets-34760",
       "title": "HANGO BY LOKA",
@@ -242,7 +154,7 @@
       "url": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1789581406_a06c9a40431445d6.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "3X2 CAMPO VIP",
@@ -372,7 +284,7 @@
         "La Barra"
       ],
       "age": 18,
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "entraste-gispy-life-2812",
@@ -386,7 +298,7 @@
       "url": "https://app.entraste.com/events/gispy-life-2812",
       "image": "https://storage.googleapis.com/entraste-media/1797858179_ba6c322fef894b01.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Primera tanda",
@@ -411,7 +323,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-34920",
@@ -465,7 +377,7 @@
       "url": "https://app.entraste.com/events/solomun-pde-2026",
       "image": "https://storage.googleapis.com/entraste-media/1791828447_8535f02ad7e54e2a.webp",
       "category": "Electrónica",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Lote 6",
@@ -565,7 +477,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-34409",
@@ -699,7 +611,7 @@
       "url": "https://app.entraste.com/events/palito-bombon",
       "image": "https://storage.googleapis.com/entraste-media/1791986372_a0b070ef1c6d96b9.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Friends & Fans",
@@ -740,7 +652,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00",
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00",
       "availability": "sold_out"
     },
     {
@@ -755,7 +667,7 @@
       "url": "https://app.entraste.com/events/corona-sunset",
       "image": "https://storage.googleapis.com/entraste-media/1791815979_b91bb3dcdbcf83a0.webp",
       "category": "Sunset",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Preventa 3",
@@ -840,7 +752,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-35165",
@@ -939,7 +851,7 @@
       "url": "https://app.entraste.com/events/imanol-theic-3012",
       "image": "https://storage.googleapis.com/entraste-media/1798117197_15a4f1dacb8f23f4.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Primera tanda",
@@ -964,7 +876,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-34109",
@@ -1141,7 +1053,7 @@
       "url": "https://app.entraste.com/events/el-templo-nye-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790701530_34bdb77faf84d4e3.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "PREVENTA 9 +30",
@@ -1171,7 +1083,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -1185,7 +1097,7 @@
       "url": "https://app.entraste.com/events/fantasy-nye-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790265568_48d3306fbbec606a.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "CANJE SANTANDER GENERAL",
@@ -1258,7 +1170,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
@@ -1272,7 +1184,7 @@
       "url": "https://app.entraste.com/events/sensation-new-years-eve",
       "image": "https://storage.googleapis.com/entraste-media/1789780756_757bce0717518f8c.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Canje Itau General",
@@ -1335,7 +1247,7 @@
         "lon": -54.8193865
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -1349,7 +1261,7 @@
       "url": "https://app.entraste.com/events/nye-en-soho",
       "image": "https://storage.googleapis.com/entraste-media/1797007646_1f80cd4540b235ac.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "segunda tanda",
@@ -1385,7 +1297,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-34168",
@@ -1671,19 +1583,8 @@
       "url": "https://app.entraste.com/events/polonia",
       "image": "https://storage.googleapis.com/entraste-media/1798419160_6d338ae6d43dc612.webp",
       "category": "Electrónica",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
-        {
-          "name": "primera tanda",
-          "amount": 500,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
         {
           "name": "segunda tanda",
           "amount": 1000,
@@ -1696,7 +1597,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-35634",
@@ -1930,7 +1831,7 @@
       "url": "https://app.entraste.com/events/music-on-pde-2027",
       "image": "https://storage.googleapis.com/entraste-media/1794491835_800ffcb1e4ecc098.webp",
       "category": "Electrónica",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Lote 4 - Acceso hasta las 00:00 hs",
@@ -2063,7 +1964,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-34991",
@@ -2096,7 +1997,7 @@
       "url": "https://app.entraste.com/events/lovers",
       "image": "https://storage.googleapis.com/entraste-media/1791825909_303762ffbbe80aea.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "CANJE SANTANDER GENERAL",
@@ -2137,7 +2038,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
@@ -2151,7 +2052,7 @@
       "url": "https://app.entraste.com/events/volve-mi-negra-pde-0201",
       "image": "https://storage.googleapis.com/entraste-media/1791118838_50b7320532bc8258.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "PREVENTA 4 H+25 M+23",
@@ -2203,7 +2104,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -2432,7 +2333,7 @@
       "url": "https://app.entraste.com/events/arde-by-jw-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790775319_98ff978895b252a9.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "CANJE SANTANDER GENERAL",
@@ -2472,7 +2373,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -2511,7 +2412,7 @@
       "url": "https://app.entraste.com/events/miss-monique-pde-2027",
       "image": "https://storage.googleapis.com/entraste-media/1791308412_229dc1613d879d16.webp",
       "category": "Electrónica",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Lote 4 - Acceso hasta las 00:00 hs",
@@ -2666,7 +2567,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "404-summer",
@@ -2726,7 +2627,7 @@
       "url": "https://app.entraste.com/events/pixel",
       "image": "https://storage.googleapis.com/entraste-media/1795543393_b29da94fdb907bc1.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Lote 4 +19",
@@ -2745,7 +2646,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00",
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00",
       "availability": "sold_out"
     },
     {
@@ -2890,19 +2791,8 @@
       "url": "https://app.entraste.com/events/beat-house-session-5",
       "image": "https://storage.googleapis.com/entraste-media/1798419311_396840c34cf30a56.webp",
       "category": "Electrónica",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
-        {
-          "name": "primera tanda",
-          "amount": 500,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
         {
           "name": "segunda tanda",
           "amount": 1000,
@@ -2915,7 +2805,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "entraste-blavicio-5-de-enero",
@@ -2929,7 +2819,7 @@
       "url": "https://app.entraste.com/events/blavicio-5-de-enero",
       "image": "https://storage.googleapis.com/entraste-media/1788821295_85175fa6e664dbb6.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "GENERAL #9",
@@ -3026,7 +2916,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -3040,7 +2930,7 @@
       "url": "https://app.entraste.com/events/una-noche-barbara",
       "image": "https://storage.googleapis.com/entraste-media/1796675957_6c3327bfcc6274b1.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Preventa 1",
@@ -3059,7 +2949,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "bob-moses",
@@ -3098,7 +2988,7 @@
       "url": "https://app.entraste.com/events/cafe-misterio-2027",
       "image": "https://storage.googleapis.com/entraste-media/1795541831_dbc52458cc011d9b.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Lote 2",
@@ -3123,7 +3013,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -3226,7 +3116,7 @@
       "url": "https://app.entraste.com/events/spaces-is-a-dream-2027",
       "image": "https://storage.googleapis.com/entraste-media/1794577655_13649bc0da9f6f42.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Lote 4",
@@ -3328,7 +3218,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "bresh-pde",
@@ -3342,7 +3232,7 @@
       "url": "https://app.entraste.com/events/bresh-pde",
       "image": "https://storage.googleapis.com/entraste-media/1793045263_b2bae08d47015c33.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "General Lote 4",
@@ -3414,7 +3304,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-35740",
@@ -4056,7 +3946,7 @@
       "url": "https://app.entraste.com/events/key-presenta-chris-stassy",
       "image": "https://storage.googleapis.com/entraste-media/1790019498_a5879e0afb7d7899.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Lote 3 - Acceso hasta las 00:00hs",
@@ -4197,7 +4087,7 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-35378",
@@ -4460,7 +4350,7 @@
       "url": "https://app.entraste.com/events/key-presenta-argy",
       "image": "https://storage.googleapis.com/entraste-media/1790691261_c64d77a9d0cb7fd3.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Lote 5 - Acceso hasta las 00:00hs",
@@ -4590,7 +4480,7 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-34898",
@@ -4695,7 +4585,7 @@
       "url": "https://app.entraste.com/events/blavicio-3rd-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1793639213_430b67f6635f3125.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "VIP LATERAL",
@@ -4832,7 +4722,7 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-35681",
@@ -5141,7 +5031,7 @@
       "url": "https://app.entraste.com/events/blavicio-4st-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1798035862_347b0a7383a57a2f.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "GENERAL TANDA 4",
@@ -5188,7 +5078,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-35240",
@@ -5302,7 +5192,7 @@
       "url": "https://app.entraste.com/events/key-mood-wmassano-more",
       "image": "https://storage.googleapis.com/entraste-media/1793643251_c9478f477464efbc.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Lote 2 - Acceso hasta las 00hs",
@@ -5465,7 +5355,7 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-35236",
@@ -5709,7 +5599,7 @@
       "url": "https://app.entraste.com/events/key-presenta-the-martinez-brothers-seth-troxler",
       "image": "https://storage.googleapis.com/entraste-media/1796821095_ab05aa8df89a7c21.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "tickets": [
         {
           "name": "Lote 3 - Acceso hasta las 00:00hs",
@@ -5839,7 +5729,7 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-27T23:58:42-03:00"
+      "priceCheckedAt": "2026-12-28T01:08:09-03:00"
     },
     {
       "id": "redtickets-35130",
@@ -6101,33 +5991,33 @@
       "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2026-12-27T23:58:42-03:00",
+  "lastAttemptAt": "2026-12-28T01:08:09-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-27T23:58:42-03:00",
+      "attemptedAt": "2026-12-28T01:08:09-03:00",
       "status": "partial",
       "checked": 44,
       "discovered": 46,
-      "priceChecked": 31,
-      "lastSuccessAt": "2026-12-27T23:58:42-03:00"
+      "priceChecked": 30,
+      "lastSuccessAt": "2026-12-28T01:08:09-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-27T23:58:42-03:00",
+      "attemptedAt": "2026-12-28T01:08:09-03:00",
       "status": "partial",
-      "checked": 95,
+      "checked": 97,
       "discovered": 146,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-27T23:58:42-03:00"
+      "lastSuccessAt": "2026-12-28T01:08:09-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-27T23:58:42-03:00",
+      "attemptedAt": "2026-12-28T01:08:09-03:00",
       "status": "partial",
       "checked": 15,
       "discovered": 15,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-27T23:58:42-03:00"
+      "lastSuccessAt": "2026-12-28T01:08:09-03:00"
     }
   },
-  "publishedAt": "2026-12-27T23:58:42-03:00",
+  "publishedAt": "2026-12-28T01:08:09-03:00",
   "timeZone": "America/Montevideo"
 }
