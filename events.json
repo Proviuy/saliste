@@ -67,19 +67,10 @@
       },
       "locationApproximate": true,
       "priceCheckedAt": "2026-12-28T16:55:46-03:00",
-      "performanceDates": [
-        "2026-12-28",
-        "2027-01-04",
-        "2027-01-11",
-        "2027-01-18",
-        "2027-01-25"
-      ],
-      "endDate": "2027-01-25",
       "pricePerformance": {
         "date": "2026-12-28",
         "time": "21:00"
-      },
-      "notes": "Hay varias funciones disponibles; consultá las fechas, los horarios y los precios en la ticketera."
+      }
     },
     {
       "id": "cobraticket-710943",
@@ -94,8 +85,47 @@
       "image": "https://img.cobraticket.uy/L49sMvn4yFApSA5WhHtB4.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 15
+      "tickets": [
+        {
+          "name": "Pre venta",
+          "amount": 15,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "ULTIMO LOTE",
+          "amount": 35,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Lote 2",
+          "amount": 45,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.91544256389169,
+        "lon": -54.85247489356994
+      },
+      "age": 15,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-34789",
@@ -304,7 +334,51 @@
         "La Barra"
       ],
       "age": 18,
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
+    },
+    {
+      "id": "cobraticket-435672",
+      "title": "COMBO JAZMIN Y CLARITA / 28.12 y 1.1",
+      "area": "La Barra",
+      "venue": "OAK - Lotus la barra",
+      "date": "2026-12-28",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/combo-jazmin-y-clarita-2812-y-11-435672",
+      "image": "https://img.cobraticket.uy/oXTySxJaJyadgaNWeGR-M.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [
+        {
+          "name": "COMBO 1 - Jazmin 28.11 y Clarita x Alegria 1.1",
+          "amount": 40,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 2,
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Combo de entradas con 20% de descuento"
+        },
+        {
+          "name": "COMBO 2 - Jazmin 28.11 y Clarita x Alegria 1.1",
+          "amount": 50,
+          "currency": "USD",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 2,
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.91544256389169,
+        "lon": -54.85247489356994
+      },
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-gispy-life-2812",
@@ -343,7 +417,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-34920",
@@ -576,7 +650,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-34409",
@@ -711,8 +785,25 @@
       "image": "https://img.cobraticket.uy/CjkVI7SqT71yEX1RSSSAd.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 20
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 20,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.915449567362124,
+        "lon": -54.85245733496559
+      },
+      "age": 20,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-palito-bombon",
@@ -767,7 +858,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00",
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00",
       "availability": "sold_out"
     },
     {
@@ -867,7 +958,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35165",
@@ -991,7 +1082,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-34109",
@@ -1129,13 +1220,49 @@
       "image": "https://img.cobraticket.uy/m03fyfO4JMOFe8LviOtBK.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
+      "tickets": [
+        {
+          "name": "LOTE FINAL CON CONSUMICION",
+          "amount": 1400,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "ACCESO CON CONSUMICIÓN",
+          "amount": 900,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "ENTRADA CON CONSUMICIÓN"
+        },
+        {
+          "name": "ACCESO SIN CONSUMICIÓN",
+          "amount": 600,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
       "coordinates": {
         "lat": -34.908444995923695,
         "lon": -55.04458543205261
       },
       "locationApproximate": true,
-      "age": 21
+      "age": 21,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-33193",
@@ -1219,7 +1346,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -1306,7 +1433,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
@@ -1383,7 +1510,7 @@
         "lon": -54.8193865
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -1433,7 +1560,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-34168",
@@ -1720,12 +1847,124 @@
       "image": "https://img.cobraticket.uy/nO9zSRSgGnN9qg18jNHnR.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Backstage #1",
+          "amount": 2000,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1",
+          "amount": 1000,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": 1200,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 1600,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Backstage #1",
+          "amount": 2400,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Backstage #3",
+          "amount": 2800,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Backstage #4",
+          "amount": 3200,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Backstage #5",
+          "amount": 3600,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Backstage #LastCall",
+          "amount": 4000,
+          "currency": "UYU",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
       "coordinates": {
         "lat": -34.91469036391464,
         "lon": -54.84752890014648
       },
-      "age": 16
+      "age": 16,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "cobraticket-610676",
@@ -1740,7 +1979,68 @@
       "image": "https://img.cobraticket.uy/myCfPSKkNbrrsRfLYcboe.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": []
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 20,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": 30,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Ultimo lote",
+          "amount": 35,
+          "currency": "USD",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Lote 3",
+          "amount": 45,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP - Lote 3",
+          "amount": 50,
+          "currency": "USD",
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.91544256389169,
+        "lon": -54.85247489356994
+      },
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-polonia",
@@ -1768,7 +2068,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35634",
@@ -2155,7 +2455,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "cobraticket-712712",
@@ -2170,8 +2470,47 @@
       "image": "https://img.cobraticket.uy/Es6Nedm1u2TfCdKLnkUAH.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 18
+      "tickets": [
+        {
+          "name": "Lote 2",
+          "amount": 12,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "BACKSTAGE",
+          "amount": 20,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Preventa",
+          "amount": 10,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.96517656111993,
+        "lon": -54.95039698028564
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-34991",
@@ -2205,8 +2544,58 @@
       "image": "https://img.cobraticket.uy/_GkzSzQjahN1nbn1PUyXL.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 20
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 20,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Tickets",
+          "amount": 25,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Ingreso VIP Mujer",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Ingreso VIP Hombre",
+          "amount": 100,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.915449567362124,
+        "lon": -54.85245733496559
+      },
+      "age": 20,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-lovers",
@@ -2261,7 +2650,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
@@ -2338,7 +2727,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -2607,7 +2996,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -2801,18 +3190,18 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "404-summer",
-      "title": "404 SUMMER EDITION / 04.01.2027",
+      "title": "404 SUMMER EDITION / 04.01",
       "area": "Punta del Este",
       "venue": "Club Puerto - Rbla. Gral. Artigas 652, 20100 Punta del",
       "date": "2027-01-04",
       "time": "23:55",
       "timeZone": "America/Montevideo",
       "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/404-SUMMER-EDITION/35509/",
+      "url": "https://redtickets.uy/evento/404-SUMMER-EDITION--0401/35509/",
       "image": "https://files.redtickets.uy/imagenes/8effc397-8f96-4e87-b2de-ccb183415a9e_Event_35509.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-24",
@@ -2862,8 +3251,25 @@
       "image": "https://img.cobraticket.uy/vlTZyE2zP2hb7PMxWfq1Q.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 20
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 20,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.915449567362124,
+        "lon": -54.85245733496559
+      },
+      "age": 20,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-pixel",
@@ -2896,7 +3302,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00",
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00",
       "availability": "sold_out"
     },
     {
@@ -2925,6 +3331,25 @@
       "age": 21
     },
     {
+      "id": "redtickets-33766",
+      "title": "NOELIA PACE La Medium Punta del Este Teatro Cantegril",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-01-05",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/NOELIA-PACE-La-Medium-Punta-del-Este-Teatro-Cantegril/33766/",
+      "image": "https://files.redtickets.uy/imagenes/0e494ad5-ec69-470a-aa97-e6ff51cbbbf9_Event_33766.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
+    },
+    {
       "id": "redtickets-35219",
       "title": "ZORRITO VON & Los Gustocks / Inv. LA GRECIA",
       "area": "Maldonado",
@@ -2941,6 +3366,26 @@
       "coordinates": {
         "lat": -34.88816,
         "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35592",
+      "title": "Taumaturgos – Lo que la piedra cuenta",
+      "area": "Punta del Este",
+      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
+      "date": "2027-01-05",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Taumaturgos--Lo-que-la-piedra-cuenta/35592/",
+      "image": "https://files.redtickets.uy/imagenes/fc528bb2-7bef-4509-9d64-55741b9cb675_Event_35592.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965829,
+        "lon": -54.950199
       },
       "locationApproximate": true
     },
@@ -2988,7 +3433,7 @@
           "groupPromo": false,
           "multiDatePack": false,
           "freeForAll": false,
-          "condition": "Poca disponibilidad; próximo lote anunciado."
+          "condition": "POCA DISPONIBILIDAD - PRÓXIMAMENTE LOTE 4"
         },
         {
           "name": "Lote 3 Club +28",
@@ -3000,40 +3445,7 @@
           "groupPromo": false,
           "multiDatePack": false,
           "freeForAll": false,
-          "condition": "Poca disponibilidad; próximo lote anunciado."
-        },
-        {
-          "name": "Lote 1 Silver +25",
-          "amount": null,
-          "currency": null,
-          "status": "sold_out",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "Lote 2 Silver +25",
-          "amount": null,
-          "currency": null,
-          "status": "sold_out",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "Early Birds Silver +25",
-          "amount": null,
-          "currency": null,
-          "status": "sold_out",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
+          "condition": "POCA DISPONIBILIDAD - PRÓXIMAMENTE LOTE 4"
         },
         {
           "name": "Lote 4 Silver +25",
@@ -3047,7 +3459,7 @@
           "freeForAll": false
         },
         {
-          "name": "Last Tickets Silver +25",
+          "name": "Lote 4 Club +28",
           "amount": null,
           "currency": null,
           "status": "upcoming",
@@ -3058,7 +3470,7 @@
           "freeForAll": false
         },
         {
-          "name": "Lote 1 Club +28",
+          "name": "Lote 2 Silver +25",
           "amount": null,
           "currency": null,
           "status": "sold_out",
@@ -3080,6 +3492,39 @@
           "freeForAll": false
         },
         {
+          "name": "Lote 1 Silver +25",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 Club +28",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Early Birds Silver +25",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
           "name": "Early Birds Club +28",
           "amount": null,
           "currency": null,
@@ -3091,7 +3536,7 @@
           "freeForAll": false
         },
         {
-          "name": "Lote 4 Club +28",
+          "name": "Last Tickets Silver +25",
           "amount": null,
           "currency": null,
           "status": "upcoming",
@@ -3117,8 +3562,8 @@
         "lat": -34.91199822330749,
         "lon": -54.84375234985351
       },
-      "priceCheckedAt": "2026-12-28T16:46:10-03:00",
-      "age": 25
+      "age": 25,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35705",
@@ -3238,8 +3683,25 @@
       "image": "https://img.cobraticket.uy/XadJpvxXI_j411qVjcnLl.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 30
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 30,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.915449567362124,
+        "lon": -54.85245733496559
+      },
+      "age": 30,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-beat-house-session-5",
@@ -3267,7 +3729,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-blavicio-5-de-enero",
@@ -3378,7 +3840,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -3433,7 +3895,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "bob-moses",
@@ -3497,7 +3959,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -3722,7 +4184,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "bresh-pde",
@@ -3808,7 +4270,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35740",
@@ -3988,6 +4450,25 @@
       }
     },
     {
+      "id": "redtickets-34444",
+      "title": "“Vengo de los 80´s” - Pablo Cordonet - Punta del Este",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-01-07",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Vengo-de-los-80s--Pablo-Cordonet--Punta-del-Este/34444/",
+      "image": "https://files.redtickets.uy/imagenes/40b1eec4-1c11-4aaa-b97f-da0a135fe2d4_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
+    },
+    {
       "id": "redtickets-35221",
       "title": "TURF / Abre: Marttein",
       "area": "Maldonado",
@@ -4085,8 +4566,36 @@
       "image": "https://img.cobraticket.uy/XGZr0OOBbldGzJY_pNBlY.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 20
+      "tickets": [
+        {
+          "name": "Lote 2",
+          "amount": 20,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Ingreso VIP 1",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.915449567362124,
+        "lon": -54.85245733496559
+      },
+      "age": 20,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "cobraticket-915720",
@@ -4101,8 +4610,62 @@
       "image": "https://img.cobraticket.uy/_Y_BEBGwabRkXvgN6TJu_.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 21
+      "tickets": [
+        {
+          "name": "Lote 1 +21",
+          "amount": 75,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Incluye Canilla libre."
+        },
+        {
+          "name": "Lote 2 +21",
+          "amount": 90,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Incluye Canilla libre."
+        },
+        {
+          "name": "Lote 1 +25",
+          "amount": 95,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Incluye Canilla Libre."
+        },
+        {
+          "name": "Lote 2 +25",
+          "amount": 110,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Incluye Canilla Libre."
+        }
+      ],
+      "coordinates": {
+        "lat": -34.870830649595355,
+        "lon": -54.819418306298815
+      },
+      "age": 21,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35588",
@@ -4339,6 +4902,26 @@
       }
     },
     {
+      "id": "redtickets-35848",
+      "title": "404 SUMMER EDITION / 08.01",
+      "area": "Punta del Este",
+      "venue": "Club Puerto - Rbla. Gral. Artigas 652, 20100 Punta del",
+      "date": "2027-01-08",
+      "time": "23:55",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/404-SUMMER-EDITION--0801/35848/",
+      "image": "https://files.redtickets.uy/imagenes/66a0f7f3-fef1-4831-9cc0-c4b33677a0c9_Event_35848.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.965226,
+        "lon": -54.950532
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "cobraticket-371046",
       "title": "PICHEO 808",
       "area": "La Barra",
@@ -4351,8 +4934,47 @@
       "image": "https://img.cobraticket.uy/qRkIsBFmwytp0-zX-gJ9K.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 20
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 20,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Ingreso VIP Mujer",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Ingreso VIP Hombre",
+          "amount": 100,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.915449567362124,
+        "lon": -54.85245733496559
+      },
+      "age": 20,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35765",
@@ -4485,6 +5107,25 @@
       },
       "age": 18,
       "priceCheckedAt": "2026-12-24T01:33:02-03:00"
+    },
+    {
+      "id": "redtickets-34728",
+      "title": "Sebastián Wainraich Intimo",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - Punta del Este",
+      "date": "2027-01-09",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Sebastian-Wainraich-Intimo/34728/",
+      "image": "https://files.redtickets.uy/imagenes/20baaeb5-fbb2-41e8-8bfc-3250415b5da8_Event_34728.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
     },
     {
       "id": "redtickets-35494",
@@ -4699,7 +5340,7 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35378",
@@ -4733,8 +5374,44 @@
       "image": "https://img.cobraticket.uy/iq5HSj2VWwpEoo7CpQVE8.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
+      "tickets": [
+        {
+          "name": "Lote 1",
+          "amount": 20,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.915449567362124,
+        "lon": -54.85245733496559
+      },
+      "age": 20,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
+    },
+    {
+      "id": "redtickets-34692",
+      "title": "Estanislao Bachrach en Punta del Este",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - Punta del Este",
+      "date": "2027-01-10",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Estanislao-Bachrach-en-Punta-del-Este/34692/",
+      "image": "https://files.redtickets.uy/imagenes/2c057355-8f96-41a0-83db-aca21b7f635e_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
       "tickets": [],
-      "age": 20
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
     },
     {
       "id": "redtickets-34875",
@@ -4834,7 +5511,30 @@
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
       "tickets": [],
+      "coordinates": {
+        "lat": -34.91544256389169,
+        "lon": -54.85247489356994
+      },
       "age": 15
+    },
+    {
+      "id": "redtickets-34446",
+      "title": "“DEMASIADO” - PABLO MOLINARI NUEVO ESPECTÁCULO en Punta del Este",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-01-12",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/DEMASIADO--PABLO-MOLINARI-NUEVO-ESPECTACULO-en-Punta-del-Este/34446/",
+      "image": "https://files.redtickets.uy/imagenes/837101e8-0cd1-4f68-948e-ddf99f06e726_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
     },
     {
       "id": "redtickets-35225",
@@ -4967,8 +5667,47 @@
       "image": "https://img.cobraticket.uy/RBR_5z6DuwpEmxQG3VHKS.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 18
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 20,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP Mujer",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP hombre",
+          "amount": 80,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.915449567362124,
+        "lon": -54.85245733496559
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "casi-presente",
@@ -4998,6 +5737,25 @@
         "lon": -54.958355
       },
       "priceCheckedAt": "2026-12-24T01:06:26-03:00"
+    },
+    {
+      "id": "redtickets-34619",
+      "title": "JUAMPI GONZALEZ - OVEJA NEGRA - PUNTA DEL ESTE",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-01-15",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/JUAMPI-GONZALEZ--OVEJA-NEGRA--PUNTA-DEL-ESTE/34619/",
+      "image": "https://files.redtickets.uy/imagenes/c53526b3-9b22-49a6-8050-6577613911f1_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
     },
     {
       "id": "redtickets-35101",
@@ -5200,7 +5958,7 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "cobraticket-590567",
@@ -5215,12 +5973,126 @@
       "image": "https://img.cobraticket.uy/tW4agnT7c9z8WJ0B7sQcH.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Early Birds",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 - GENERAL +25",
+          "amount": 40,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "APROVECHÁ HOY - PRÓXIMAMENTE LOTE 2"
+        },
+        {
+          "name": "Lote 1 - VIP +29",
+          "amount": 55,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "APROVECHÁ HOY - PRÓXIMAMENTE LOTE 2"
+        },
+        {
+          "name": "Lote 2",
+          "amount": null,
+          "currency": null,
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2",
+          "amount": null,
+          "currency": null,
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": null,
+          "currency": null,
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 3",
+          "amount": null,
+          "currency": null,
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Last Tickets",
+          "amount": null,
+          "currency": null,
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Last Tickets",
+          "amount": null,
+          "currency": null,
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
       "coordinates": {
         "lat": -34.8716277,
         "lon": -54.84875150000001
       },
-      "age": 25
+      "age": 25,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-34898",
@@ -5462,7 +6334,26 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
+    },
+    {
+      "id": "redtickets-35078",
+      "title": "RODRI SUAREZ - UNA MADRE INSOPORTABLE - PUNTA DEL ESTE",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-01-17",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/RODRI-SUAREZ--UNA-MADRE-INSOPORTABLE--PUNTA-DEL-ESTE/35078/",
+      "image": "https://files.redtickets.uy/imagenes/b43b3635-effc-42b7-90a4-f33c0a7d1ca7_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
     },
     {
       "id": "redtickets-35681",
@@ -5497,8 +6388,25 @@
       "image": "https://img.cobraticket.uy/gbxO2Cgizd20EYtwrNbhD.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 15
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 25,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.91544256389169,
+        "lon": -54.85247489356994
+      },
+      "age": 15,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35230",
@@ -5573,6 +6481,10 @@
       "category": "Otros",
       "checkedAt": "2026-12-28",
       "tickets": [],
+      "coordinates": {
+        "lat": -34.919487,
+        "lon": -54.9215066
+      },
       "endDate": "2027-01-24",
       "endAt": "2027-01-24T00:30:00-03:00",
       "dateRange": true
@@ -5610,8 +6522,47 @@
       "image": "https://img.cobraticket.uy/7SutUZDUcvUD-kVsywz-E.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 18
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 20,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP mujer",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP hombre",
+          "amount": 80,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.915449567362124,
+        "lon": -54.85245733496559
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35723",
@@ -5721,7 +6672,7 @@
       ],
       "endDate": "2027-01-23",
       "endAt": "2027-01-23T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35545",
@@ -5874,8 +6825,25 @@
       "image": "https://img.cobraticket.uy/dPYGF0Z89Dhu409YC_mZw.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 35
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.9154522,
+        "lon": -54.8524413
+      },
+      "age": 35,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "entraste-blavicio-4st-chapter-at-open-park",
@@ -5936,7 +6904,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35240",
@@ -6031,8 +6999,47 @@
       "image": "https://img.cobraticket.uy/VJ4mO3qwqif9UzboT2gal.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-28",
-      "tickets": [],
-      "age": 18
+      "tickets": [
+        {
+          "name": "Early Birds",
+          "amount": 20,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP mujer",
+          "amount": 60,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "VIP hombre",
+          "amount": 80,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.915449567362124,
+        "lon": -54.85245733496559
+      },
+      "age": 18,
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35234",
@@ -6229,7 +7236,7 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35236",
@@ -6603,7 +7610,7 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+      "priceCheckedAt": "2026-12-28T17:52:32-03:00"
     },
     {
       "id": "redtickets-35130",
@@ -6865,41 +7872,41 @@
       "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2026-12-28T16:00:25-03:00",
+  "lastAttemptAt": "2026-12-28T17:52:32-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-28T16:00:25-03:00",
+      "attemptedAt": "2026-12-28T17:52:32-03:00",
       "status": "partial",
       "checked": 44,
       "discovered": 46,
       "priceChecked": 31,
-      "lastSuccessAt": "2026-12-28T16:00:25-03:00"
+      "lastSuccessAt": "2026-12-28T17:52:32-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-28T16:00:25-03:00",
+      "attemptedAt": "2026-12-28T17:52:32-03:00",
       "status": "partial",
       "checked": 98,
-      "discovered": 145,
+      "discovered": 217,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-28T16:00:25-03:00"
+      "lastSuccessAt": "2026-12-28T17:52:32-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-28T16:00:25-03:00",
+      "attemptedAt": "2026-12-28T17:52:32-03:00",
       "status": "partial",
       "checked": 14,
       "discovered": 14,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-28T16:00:25-03:00"
+      "lastSuccessAt": "2026-12-28T17:52:32-03:00"
     },
     "CobraTicket": {
-      "attemptedAt": "2026-12-28T16:46:10-03:00",
+      "attemptedAt": "2026-12-28T17:52:32-03:00",
       "status": "partial",
-      "checked": 35,
+      "checked": 36,
       "discovered": 36,
-      "priceChecked": 1,
-      "lastSuccessAt": "2026-12-28T16:46:10-03:00"
+      "priceChecked": 21,
+      "lastSuccessAt": "2026-12-28T17:52:32-03:00"
     }
   },
-  "publishedAt": "2026-12-28T16:55:46-03:00",
+  "publishedAt": "2026-12-28T17:52:32-03:00",
   "timeZone": "America/Montevideo"
 }
