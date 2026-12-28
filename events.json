@@ -56,6 +56,22 @@
       "locationApproximate": true
     },
     {
+      "id": "cobraticket-710943",
+      "title": "Jazmin",
+      "area": "La Barra",
+      "venue": "OAK - Lotus la barra",
+      "date": "2026-12-28",
+      "time": "23:50",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/jazmin-710943",
+      "image": "https://img.cobraticket.uy/L49sMvn4yFApSA5WhHtB4.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 15
+    },
+    {
       "id": "redtickets-34789",
       "title": "KEVINHO EN VIVO - PUNTA DEL ESTE",
       "area": "Punta del Este",
@@ -600,6 +616,22 @@
       "priceCheckedAt": "2026-12-24T01:33:02-03:00"
     },
     {
+      "id": "cobraticket-125192",
+      "title": "OAK POINT & LIMA BY INFINIT",
+      "area": "La Barra",
+      "venue": "Lotus La Barra",
+      "date": "2026-12-29",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/oak-point-and-lima-by-infinit-125192",
+      "image": "https://img.cobraticket.uy/CjkVI7SqT71yEX1RSSSAd.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 20
+    },
+    {
       "id": "entraste-palito-bombon",
       "title": "Palito Bombón",
       "area": "Balneario Buenos Aires",
@@ -1000,6 +1032,27 @@
       "age": 18,
       "priceCheckedAt": "2026-12-24T01:33:02-03:00",
       "dateRange": true
+    },
+    {
+      "id": "cobraticket-222606",
+      "title": "FIESTA DE FIN DE AÑO MEDIODIA",
+      "area": "Maldonado",
+      "venue": "tanganika",
+      "date": "2026-12-31",
+      "time": "14:00",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/fiesta-de-fin-de-ano-mediodia-222606",
+      "image": "https://img.cobraticket.uy/m03fyfO4JMOFe8LviOtBK.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.908444995923695,
+        "lon": -55.04458543205261
+      },
+      "locationApproximate": true,
+      "age": 21
     },
     {
       "id": "redtickets-33193",
@@ -1572,6 +1625,41 @@
       "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
+      "id": "cobraticket-458596",
+      "title": "CLUB HOUSE PDE",
+      "area": "La Barra",
+      "venue": "Montoya, PDE",
+      "date": "2027-01-01",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/club-house-pde-458596",
+      "image": "https://img.cobraticket.uy/nO9zSRSgGnN9qg18jNHnR.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.91469036391464,
+        "lon": -54.84752890014648
+      },
+      "age": 16
+    },
+    {
+      "id": "cobraticket-610676",
+      "title": "LA FIESTA DEL VERANO - Clarita x Alegria",
+      "area": "La Barra",
+      "venue": "OAK - Lotus la barra",
+      "date": "2027-01-01",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/la-fiesta-del-verano-clarita-x-alegria-610676",
+      "image": "https://img.cobraticket.uy/myCfPSKkNbrrsRfLYcboe.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": []
+    },
+    {
       "id": "entraste-polonia",
       "title": "Polonia",
       "area": "Punta del Este",
@@ -1987,6 +2075,22 @@
       "priceCheckedAt": "2026-12-28T16:00:25-03:00"
     },
     {
+      "id": "cobraticket-712712",
+      "title": "Loka Open Summer",
+      "area": "Punta del Este",
+      "venue": "Punta del este",
+      "date": "2027-01-02",
+      "time": "23:50",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/loka-open-summer-712712",
+      "image": "https://img.cobraticket.uy/Es6Nedm1u2TfCdKLnkUAH.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 18
+    },
+    {
       "id": "redtickets-34991",
       "title": "PARADISE - 2 FANCY X ODISEA X SET",
       "area": "Punta del Este",
@@ -2004,6 +2108,22 @@
         "lat": -34.919487,
         "lon": -54.921507
       }
+    },
+    {
+      "id": "cobraticket-994585",
+      "title": "PICHEO 808",
+      "area": "La Barra",
+      "venue": "Lotus La Barra",
+      "date": "2027-01-02",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/picheo-808-994585",
+      "image": "https://img.cobraticket.uy/_GkzSzQjahN1nbn1PUyXL.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 20
     },
     {
       "id": "entraste-lovers",
@@ -2647,6 +2767,22 @@
       "priceCheckedAt": "2026-12-24T01:06:26-03:00"
     },
     {
+      "id": "cobraticket-594907",
+      "title": "TINTO",
+      "area": "La Barra",
+      "venue": "Lotus La Barra",
+      "date": "2027-01-04",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/tinto-594907",
+      "image": "https://img.cobraticket.uy/vlTZyE2zP2hb7PMxWfq1Q.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 20
+    },
+    {
       "id": "entraste-pixel",
       "title": "Pixel",
       "area": "Balneario Buenos Aires",
@@ -2744,6 +2880,162 @@
         "lon": -54.950199
       },
       "locationApproximate": true
+    },
+    {
+      "id": "cobraticket-468751",
+      "title": "Meller Open Bar - 5.01.27",
+      "area": "La Barra",
+      "venue": "Casablanca by Cipriani",
+      "date": "2027-01-05",
+      "time": "23:30",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/meller-open-bar-50127-468751",
+      "image": "https://img.cobraticket.uy/bv7thhOxkr6Kwm02KYUgn.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [
+        {
+          "name": "Lote 3 Silver +25",
+          "amount": 115,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Poca disponibilidad; próximo lote anunciado."
+        },
+        {
+          "name": "Lote 3 Club +28",
+          "amount": 125,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "Poca disponibilidad; próximo lote anunciado."
+        },
+        {
+          "name": "Lote 1 Silver +25",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2 Silver +25",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Early Birds Silver +25",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 4 Silver +25",
+          "amount": null,
+          "currency": null,
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Last Tickets Silver +25",
+          "amount": null,
+          "currency": null,
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 1 Club +28",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 2 Club +28",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Early Birds Club +28",
+          "amount": null,
+          "currency": null,
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Lote 4 Club +28",
+          "amount": null,
+          "currency": null,
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Last Tickets Club +28",
+          "amount": null,
+          "currency": null,
+          "status": "upcoming",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        }
+      ],
+      "coordinates": {
+        "lat": -34.91199822330749,
+        "lon": -54.84375234985351
+      },
+      "priceCheckedAt": "2026-12-28T16:46:10-03:00",
+      "age": 25
     },
     {
       "id": "redtickets-35705",
@@ -2849,6 +3141,22 @@
         "lat": -34.919487,
         "lon": -54.921507
       }
+    },
+    {
+      "id": "cobraticket-925253",
+      "title": "EL CIELO",
+      "area": "La Barra",
+      "venue": "Lotus La Barra",
+      "date": "2027-01-05",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/el-cielo-925253",
+      "image": "https://img.cobraticket.uy/XadJpvxXI_j411qVjcnLl.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 30
     },
     {
       "id": "entraste-beat-house-session-5",
@@ -3682,6 +3990,38 @@
       "priceCheckedAt": "2026-12-24T01:25:07-03:00"
     },
     {
+      "id": "cobraticket-475995",
+      "title": "BARDO",
+      "area": "La Barra",
+      "venue": "Lotus La Barra",
+      "date": "2027-01-07",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/bardo-475995",
+      "image": "https://img.cobraticket.uy/XGZr0OOBbldGzJY_pNBlY.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 20
+    },
+    {
+      "id": "cobraticket-915720",
+      "title": "SOMOS Phonetec + Limonada",
+      "area": "La Barra",
+      "venue": "Ruta 104",
+      "date": "2027-01-07",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/somos-phonetec-limonada-915720",
+      "image": "https://img.cobraticket.uy/_Y_BEBGwabRkXvgN6TJu_.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 21
+    },
+    {
       "id": "redtickets-35588",
       "title": "FESTIVAL MEDIEVAL URUGUAY Enero 2027 - 18a edicion",
       "area": "Piriápolis",
@@ -3914,6 +4254,22 @@
         "lat": -34.919487,
         "lon": -54.921507
       }
+    },
+    {
+      "id": "cobraticket-371046",
+      "title": "PICHEO 808",
+      "area": "La Barra",
+      "venue": "Lotus La Barra",
+      "date": "2027-01-08",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/picheo-808-371046",
+      "image": "https://img.cobraticket.uy/qRkIsBFmwytp0-zX-gJ9K.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 20
     },
     {
       "id": "redtickets-35765",
@@ -4282,6 +4638,22 @@
       }
     },
     {
+      "id": "cobraticket-681663",
+      "title": "PERMITIDOS",
+      "area": "La Barra",
+      "venue": "Lotus La Barra",
+      "date": "2027-01-09",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/permitidos-681663",
+      "image": "https://img.cobraticket.uy/iq5HSj2VWwpEoo7CpQVE8.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 20
+    },
+    {
       "id": "redtickets-34875",
       "title": "Jorge Drexler - Taracá - Open Park",
       "area": "Punta del Este",
@@ -4364,6 +4736,22 @@
         "lon": -54.820991
       },
       "locationApproximate": true
+    },
+    {
+      "id": "cobraticket-094028",
+      "title": "Clarita x Alegria - Vol. II",
+      "area": "La Barra",
+      "venue": "OAK - Lotus la barra",
+      "date": "2027-01-11",
+      "time": "23:50",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/clarita-x-alegria-vol-ii-094028",
+      "image": "https://img.cobraticket.uy/JMvNF4_SiXX2RpB4pVdVG.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 15
     },
     {
       "id": "redtickets-35225",
@@ -4482,6 +4870,22 @@
         "lon": -55.041854
       },
       "locationApproximate": true
+    },
+    {
+      "id": "cobraticket-266458",
+      "title": "CLUB JUEVES",
+      "area": "La Barra",
+      "venue": "Lotus La Barra",
+      "date": "2027-01-14",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/club-jueves-266458",
+      "image": "https://img.cobraticket.uy/RBR_5z6DuwpEmxQG3VHKS.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 18
     },
     {
       "id": "casi-presente",
@@ -4714,6 +5118,26 @@
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
       "priceCheckedAt": "2026-12-28T16:00:25-03:00"
+    },
+    {
+      "id": "cobraticket-590567",
+      "title": "Croqueta - JOIN THE EXPERIENCE",
+      "area": "Manantiales",
+      "venue": "Narbona Punta del Este",
+      "date": "2027-01-15",
+      "time": "23:30",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/croqueta-join-the-experience-590567",
+      "image": "https://img.cobraticket.uy/tW4agnT7c9z8WJ0B7sQcH.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.8716277,
+        "lon": -54.84875150000001
+      },
+      "age": 25
     },
     {
       "id": "redtickets-34898",
@@ -4978,6 +5402,22 @@
       "locationApproximate": true
     },
     {
+      "id": "cobraticket-678528",
+      "title": "Jazmin - Vol. II",
+      "area": "La Barra",
+      "venue": "OAK - Lotus la barra",
+      "date": "2027-01-18",
+      "time": "23:50",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/jazmin-vol-ii-678528",
+      "image": "https://img.cobraticket.uy/gbxO2Cgizd20EYtwrNbhD.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 15
+    },
+    {
       "id": "redtickets-35230",
       "title": "ZORRITO VON / HELLO! EL UNPLUGGED",
       "area": "Maldonado",
@@ -5037,6 +5477,24 @@
       "locationApproximate": true
     },
     {
+      "id": "cobraticket-520331",
+      "title": "DEX - Design Experience",
+      "area": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este",
+      "date": "2027-01-21",
+      "time": "18:00",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/dex-design-experience-520331",
+      "image": "https://img.cobraticket.uy/evYfKPeBChvgIpK2tlp3m.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "endDate": "2027-01-24",
+      "endAt": "2027-01-24T00:30:00-03:00",
+      "dateRange": true
+    },
+    {
       "id": "redtickets-35249",
       "title": "COTI Y LOS BRILLANTES",
       "area": "Maldonado",
@@ -5055,6 +5513,22 @@
         "lon": -55.041854
       },
       "locationApproximate": true
+    },
+    {
+      "id": "cobraticket-201616",
+      "title": "CLUB JUEVES",
+      "area": "La Barra",
+      "venue": "Lotus La Barra",
+      "date": "2027-01-21",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/club-jueves-201616",
+      "image": "https://img.cobraticket.uy/7SutUZDUcvUD-kVsywz-E.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 18
     },
     {
       "id": "redtickets-35723",
@@ -5305,6 +5779,22 @@
       "timeZone": "America/Montevideo"
     },
     {
+      "id": "cobraticket-885311",
+      "title": "LATM +35",
+      "area": "La Barra",
+      "venue": "OAK - Lotus La Barra",
+      "date": "2027-01-23",
+      "time": "23:00",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/latm-35-885311",
+      "image": "https://img.cobraticket.uy/dPYGF0Z89Dhu409YC_mZw.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 35
+    },
+    {
       "id": "entraste-blavicio-4st-chapter-at-open-park",
       "title": "BLAVICIO 4ST CHAPTER - AT OPEN PARK",
       "area": "Punta del Este",
@@ -5444,6 +5934,22 @@
         "lon": -55.041854
       },
       "locationApproximate": true
+    },
+    {
+      "id": "cobraticket-767510",
+      "title": "CLUB JUEVES",
+      "area": "La Barra",
+      "venue": "Lotus La Barra",
+      "date": "2027-01-28",
+      "time": "23:59",
+      "timeZone": "America/Montevideo",
+      "source": "CobraTicket",
+      "url": "https://cobraticket.uy/e/club-jueves-767510",
+      "image": "https://img.cobraticket.uy/VJ4mO3qwqif9UzboT2gal.jpg",
+      "category": "Fiesta",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "age": 18
     },
     {
       "id": "redtickets-35234",
@@ -6301,8 +6807,16 @@
       "discovered": 14,
       "priceChecked": 0,
       "lastSuccessAt": "2026-12-28T16:00:25-03:00"
+    },
+    "CobraTicket": {
+      "attemptedAt": "2026-12-28T16:46:10-03:00",
+      "status": "partial",
+      "checked": 35,
+      "discovered": 36,
+      "priceChecked": 1,
+      "lastSuccessAt": "2026-12-28T16:46:10-03:00"
     }
   },
-  "publishedAt": "2026-12-28T16:00:25-03:00",
+  "publishedAt": "2026-12-28T16:46:10-03:00",
   "timeZone": "America/Montevideo"
 }

@@ -30,11 +30,12 @@ No soy programador: le pedí ayuda a ChatGPT para hacer esta app. Está pensada 
 
 ## 🎟️ ¿De dónde sale la información?
 
-La app reúne información pública de estas tres plataformas:
+La app reúne información pública de estas cuatro plataformas:
 
 - [RedTickets](https://redtickets.uy/)
 - [Passline](https://home.passline.com/)
 - [Entraste](https://app.entraste.com/)
+- [CobraTicket](https://cobraticket.uy/eventos)
 
 Está centrada en las localidades de **Punta del Este, Maldonado, La Barra, Manantiales, Balneario Buenos Aires, José Ignacio y Piriápolis** y sus alrededores. Cuando la ticketera publica coordenadas del lugar, Saliste también incluye eventos cercanos hasta 10 km en línea recta de estas localidades.
 

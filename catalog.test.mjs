@@ -93,3 +93,14 @@ test('ordena entradas de distintas monedas por su equivalente en pesos',()=>{
   assert.deepEqual(getEvents(events,state,'2026-12-24').map(e=>e.id),['usd','uyu','unknown']);
   assert.deepEqual(getEvents(events,{...state,exchangeRate:50},'2026-12-24').map(e=>e.id),['uyu','usd','unknown']);
 });
+
+
+test('CobraTicket: fuente, flyer, precio en USD y filtros funcionan',()=>{
+ const e={id:'cobraticket-468751',title:'Meller Open Bar',source:'CobraTicket',date:'2027-01-05',time:'23:30',area:'La Barra',category:'Fiesta',venue:'Casablanca',tickets:[t('Lote 2',null,{currency:null,status:'sold_out'}),t('Canje Itaú',0),t('Lote 3 Silver +25',115,{currency:'USD'}),t('Lote 3 Club +28',125,{currency:'USD'})]};
+ assert(isSafeUrl('https://cobraticket.uy/e/meller-open-bar-50127-468751'));
+ assert(isSafeUrl('https://www.cobraticket.uy/e/meller-open-bar-50127-468751'));
+ assert(isSafeUrl('https://img.cobraticket.uy/bv7thhOxkr6Kwm02KYUgn.jpg','image'));
+ assert(!isSafeUrl('https://cobraticket.uy.example/e/fake'));
+ assert.equal(minTicket(e).amount,115);
+ assert.equal(getEvents([e],{source:'CobraTicket',query:'meller',area:'all',category:'all',period:'all',currency:'all',sort:'date'},'2026-12-28').length,1);
+});

@@ -6,6 +6,48 @@ from refresh import *
 
 NOW=dt.datetime(2026,12,24,12,tzinfo=ZONE)
 class TestRefresh(unittest.TestCase):
+    def test_cobra_listing_ignores_history_and_promoter_aliases(self):
+        root=SOURCES["CobraTicket"]["root"]
+        doc=parse_doc('<html><a href="/e/meller-open-bar-50127-468751"><time>05</time></a><a href="https://www.cobraticket.uy/e/meller-open-bar-50127-468751/fiestas-punta-194775"><time>05</time></a><a href="https://evil.example/e/meller-468751"><time>05</time></a><h2>Eventos pasados</h2><a href="/e/past-123456"><time>27</time></a></html>')
+        self.assertEqual(cobra_listing(doc,root),["https://cobraticket.uy/e/meller-open-bar-50127-468751"])
+        self.assertEqual(event_key({"source":"CobraTicket","url":"https://cobraticket.uy/e/new-slug-468751"}),("CobraTicket","468751"))
+    @staticmethod
+    def cobra_fixture(title="Meller Open Bar - 5.01.27",extra="",location="La Barra, Maldonado",timestamp="2027-01-05 23:30:00"):
+        return f"""<html><head><meta property="og:title" content="{title}"><meta property="og:locale" content="es_UY"><meta property="og:image" content="https://img.cobraticket.uy/example.jpg"></head>
+        <h1>{title}</h1><p>Categoría</p><p>Fiestas</p><p>Edad</p><p>+25 años</p>
+        <h3><time datetime="{timestamp}">05 enero, 2027</time></h3><h3><time datetime="{timestamp}">23:30</time></h3>
+        <div><div><svg class="icon icon-tabler icon-tabler-map-pin"></svg></div><div><p>Casablanca by Cipriani</p><p>Ruta 10, Parada 48</p><p>{location}</p></div></div>
+        {extra}</html>"""
+    def test_cobra_ticket_price_modal(self):
+        def card(name,price="",badge="",plus=False,description=""):
+            text=f'<p><small>{price.split(" ",1)[0]}</small> {price.split(" ",1)[1]}</p>' if price else ""
+            return f'<div class="w-full group"><div class="flex"><div><h3>Meller Silver +25</h3><h3 class="text-md font-semibold">{name}</h3>{text}</div><div>{"<button>+</button>" if plus else ""}<div class="rounded-full text-xs">{badge}</div></div></div><div><p>{description}</p></div></div>'
+        modal='<h3>Tu compra</h3>'+card("Lote 3 Silver +25","U$S 115",plus=True,description="POCA DISPONIBILIDAD - PRÓXIMAMENTE LOTE 4")+card("Lote 3 Club +28","U$S 125",plus=True)+card("Lote 2","",badge="Agotadas")+card("Lote 4","",badge="Próximamente")+card("Canje millas Itaú","$ 0",plus=True)+card("Combo x2","U$S 60",plus=True)
+        doc=parse_doc(self.cobra_fixture(extra=modal+'<a href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.9119982233,-54.8437523498">Mapa</a>'))
+        e=parse_cobra(doc,"https://cobraticket.uy/e/meller-open-bar-50127-468751",NOW,None)
+        self.assertEqual((e["id"],e["date"],e["time"],e["area"],e["age"],e["category"]),("cobraticket-468751","2027-01-05","23:30","La Barra",25,"Fiesta"))
+        self.assertEqual(e["coordinates"]["lat"],-34.9119982233)
+        eligible=[t["amount"] for t in e["tickets"] if t["public"] and t["status"]=="available" and t["minQuantity"]==1]
+        self.assertEqual(eligible,[115,125])
+        self.assertEqual(e["tickets"][0]["currency"],"USD")
+        self.assertEqual(e["tickets"][2]["status"],"sold_out")
+        self.assertIsNone(e["tickets"][2]["amount"])
+        self.assertEqual(e["tickets"][3]["status"],"upcoming")
+        self.assertFalse(e["tickets"][4]["public"])
+        self.assertTrue(e["tickets"][5]["groupPromo"])
+        # No modal, no newly verified price; retain the last verified tickets.
+        b=parse_cobra(parse_doc(self.cobra_fixture()),e["url"],NOW+dt.timedelta(hours=1),e)
+        self.assertEqual(b["tickets"],e["tickets"]);self.assertEqual(b["priceCheckedAt"],e["priceCheckedAt"])
+    def test_cobra_range_and_nearby(self):
+        ext='<span>Desde</span><span>Hasta</span><h3><time datetime="2027-01-07 06:00:00">7 enero</time></h3>'
+        e=parse_cobra(parse_doc(self.cobra_fixture(title="Festivales",extra=ext)),"https://cobraticket.uy/e/festival-123456",NOW,{})
+        self.assertTrue(e["dateRange"]);self.assertEqual(e["endAt"],"2027-01-07T06:00:00-03:00")
+        e=parse_cobra(parse_doc(self.cobra_fixture(title="Combo x2",extra=ext)),"https://cobraticket.uy/e/combo-123456",NOW,{})
+        self.assertEqual(e,"removed")
+        e=parse_cobra(parse_doc(self.cobra_fixture(location="Punta Ballena, Maldonado",extra='<a href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.9084449959,-55.0445854320">Mapa</a>')),"https://cobraticket.uy/e/demo-123456",NOW,{})
+        self.assertEqual(e["area"],"Maldonado");self.assertTrue(e["locationApproximate"])
+        self.assertIsNone(parse_cobra(parse_doc(self.cobra_fixture(location="Montevideo, Uruguay")),"https://cobraticket.uy/e/demo-123456",NOW,{}))
+        self.assertEqual(parse_cobra(parse_doc(self.cobra_fixture(timestamp="2026-12-20 23:30:00")),"https://cobraticket.uy/e/demo-123456",NOW,{}),"removed")
     def test_entraste_excludes_points_and_sold_out(self):
         url="https://app.entraste.com/events/demo"
         ld={"@type":"Event","name":"Fiesta","startDate":"2027-01-02T02:59:00Z","location":{"name":"Soho","address":{"addressLocality":"Punta del Este","addressCountry":"UY"}},"image":["https://storage.googleapis.com/demo.webp"]}

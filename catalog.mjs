@@ -1,5 +1,5 @@
 export const AREAS=['Punta del Este','Maldonado','La Barra','Manantiales','Balneario Buenos Aires','José Ignacio','Piriápolis'];
-export const SOURCES=['Entraste','Passline','RedTickets'];
+export const SOURCES=['CobraTicket','Entraste','Passline','RedTickets'];
 export const TZ='America/Montevideo';
 export const areaLabel=e=>e.locationApproximate===true?'Cerca de '+e.area:e.area;
 export function mapsUrl(e){
@@ -20,7 +20,7 @@ const ticketText=t=>normalize([t.name,t.condition,t.description].filter(Boolean)
 export function isMultiDatePack(t){return t.multiDatePack===true||/\b(?:pack|abono|combo)\b.*\b(?:fechas|noches|dias|jornadas)\b/.test(ticketText(t))}
 export function isGroupTicket(t){return !isMultiDatePack(t)&&(t.groupPromo===true||(t.minQuantity??1)>1||groupPattern.test(ticketText(t)))}
 export function groupPromos(e){
-  return (e.tickets||[]).filter(t=>t.status==='available'&&isGroupTicket(t)&&!restricted.test(ticketText(t)));
+  return (e.tickets||[]).filter(t=>t.status==='available'&&t.public===true&&isGroupTicket(t)&&!restricted.test(ticketText(t)));
 }
 export function eventSoldOut(e){
   if(e.availability==='sold_out')return true;
@@ -105,7 +105,7 @@ export function priceText(ticket){if(!ticket)return 'Consultar precio';if(ticket
 export function checkedLabel(date,day=localDay(),timestamp){if(timestamp){const age=Date.now()-new Date(timestamp).getTime();return age>=0&&age<90*60*1000?'Desde':'Último precio'}return date===day?'Desde':'Último precio'}
 export function isSafeUrl(raw,kind='ticket'){
   try{const u=new URL(raw);if(u.protocol!=='https:')return false;
-    const allowed=kind==='image'?['files.redtickets.uy','imagenes.passline.com','storage.googleapis.com','app.entraste.com']:['redtickets.uy','www.redtickets.uy','boleteria.redtickets.uy','www.passline.com','passline.com','app.entraste.com'];return allowed.includes(u.hostname)||(kind==='image'&&['www.passline.com','passline.com'].includes(u.hostname)&&u.pathname.startsWith('/imagenes/eventos/'))
+    const allowed=kind==='image'?['files.redtickets.uy','imagenes.passline.com','storage.googleapis.com','app.entraste.com','img.cobraticket.uy','storage.cobraticket.uy']:['redtickets.uy','www.redtickets.uy','boleteria.redtickets.uy','www.passline.com','passline.com','app.entraste.com','cobraticket.uy','www.cobraticket.uy'];return allowed.includes(u.hostname)||(kind==='image'&&['www.passline.com','passline.com'].includes(u.hostname)&&u.pathname.startsWith('/imagenes/eventos/'))
   }catch{return false}
 }
 

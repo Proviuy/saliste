@@ -9,8 +9,8 @@
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=9">
-<script type="module" src="app.mjs?v=9"></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script type="module" src="app.mjs?v=10"></script>
 </head>
 <body>
 <a class="skip" href="#main">Ir a eventos</a>
@@ -51,7 +51,7 @@
     </div>
     <div class="filter-row controls">
       <label class="select-wrap"><span data-icon="tag"></span><select id="category" aria-label="Categoría"><option value="all">Todas las categorías</option></select></label>
-      <label class="select-wrap"><span data-icon="ticket"></span><select id="source" aria-label="Ticketera"><option value="all">Todas las ticketeras</option><option>Entraste</option><option>Passline</option><option>RedTickets</option></select></label>
+      <label class="select-wrap"><span data-icon="ticket"></span><select id="source" aria-label="Ticketera"><option value="all">Todas las ticketeras</option><option>CobraTicket</option><option>Entraste</option><option>Passline</option><option>RedTickets</option></select></label>
       <label class="select-wrap"><span data-icon="wallet"></span><select id="currency" aria-label="Moneda"><option value="all">Todos los precios</option><option value="UYU">Precios en UYU</option><option value="USD">Precios en USD</option><option value="free">Gratis</option><option value="unknown">Precio a consultar</option></select></label>
       <button class="text-btn" id="reset">Limpiar filtros</button>
     </div>
@@ -75,7 +75,7 @@
   <h2 id="aboutTitle">Sobre saliste.</h2>
   <p>Me encanta la joda y quería tener todos los eventos de las plataformas de venta en un solo lugar. No soy programador: le pedí ayuda a ChatGPT para crear esta app. La hice para mi uso personal y la comparto por si a alguien más le sirve.</p>
   <h3>Fuentes de la cartelera</h3>
-  <div class="sources"><a href="https://redtickets.uy" target="_blank" rel="noopener">RedTickets ↗</a><a href="https://home.passline.com" target="_blank" rel="noopener">Passline ↗</a><a href="https://app.entraste.com" target="_blank" rel="noopener">Entraste ↗</a></div>
+  <div class="sources"><a href="https://redtickets.uy" target="_blank" rel="noopener">RedTickets ↗</a><a href="https://home.passline.com" target="_blank" rel="noopener">Passline ↗</a><a href="https://app.entraste.com" target="_blank" rel="noopener">Entraste ↗</a><a href="https://cobraticket.uy/eventos" target="_blank" rel="noopener">CobraTicket ↗</a></div>
   <p>Información pública de Punta del Este, Maldonado, La Barra, Manantiales, Balneario Buenos Aires, José Ignacio, Piriápolis y sus alrededores. Cuando la ticketera publica una ubicación en el mapa, Saliste puede incluir eventos cercanos hasta 10 km en línea recta de las localidades. Saliste intenta revisar las fuentes públicas cada hora. Si una fuente no responde o un precio no puede confirmarse, se conserva la última información verificada. No es disponibilidad en tiempo real.</p>
   <h3>Conversión de moneda</h3><p>Las entradas en dólares muestran su equivalente aproximado en pesos uruguayos con la última cotización de referencia del <a href="https://www.bcu.gub.uy/" target="_blank" rel="noopener noreferrer">Banco Central del Uruguay (BCU)</a>, consultada cada hora mediante <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a>. Se conserva el último cierre publicado los días sin cotización. El importe real puede variar según tu banco o tarjeta.</p>
   <h3>Instalar en el celular</h3><p><strong>iPhone:</strong> abrí la página en Safari, tocá Compartir y elegí Agregar a pantalla de inicio.</p><p><strong>Android:</strong> abrí la página en Chrome, tocá el menú ⋮ y elegí Instalar aplicación o Agregar a pantalla principal.</p><button class="primary" id="installBtn" hidden>Instalar Saliste</button>

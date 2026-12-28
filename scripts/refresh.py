@@ -21,11 +21,12 @@ ROOT = Path(__file__).resolve().parents[1]
 ZONE = ZoneInfo("America/Montevideo")
 AREAS = ["Balneario Buenos Aires", "José Ignacio", "Manantiales", "La Barra", "Punta del Este", "Piriápolis", "Maldonado"]
 SOURCES = {
+    "CobraTicket": {"hosts": {"cobraticket.uy", "www.cobraticket.uy"}, "root": "https://cobraticket.uy/eventos", "path": r"^/e/[A-Za-z0-9_-]+-\d{6}(?:/[A-Za-z0-9_-]+)?/?$"},
     "Entraste": {"hosts": {"app.entraste.com"}, "root": "https://app.entraste.com/", "path": r"^/events/[^/]+/?$"},
     "RedTickets": {"hosts": {"redtickets.uy", "www.redtickets.uy", "boleteria.redtickets.uy"}, "root": "https://www.redtickets.uy/com.redtickets.wmain", "path": r"^/evento/[^/]+/\d+/?$"},
     "Passline": {"hosts": {"home.passline.com", "www.passline.com", "passline.com"}, "root": "https://home.passline.com/", "path": r"^/eventos/[^/]+/?$"}
 }
-IMAGE_HOSTS = {"files.redtickets.uy", "imagenes.passline.com", "storage.googleapis.com", "app.entraste.com"}
+IMAGE_HOSTS = {"files.redtickets.uy", "imagenes.passline.com", "storage.googleapis.com", "app.entraste.com", "img.cobraticket.uy", "storage.cobraticket.uy"}
 MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 MONTHS += ["setiembre"]
 AGENT = "Saliste/1.0 (+https://github.com/Proviuy/saliste)"
@@ -120,7 +121,7 @@ def map_coordinates(url):
         if p.scheme not in {"https","http"}:return None
         query=urllib.parse.parse_qs(p.query)
         if p.hostname in {"www.google.com","maps.google.com","google.com","www.google.com.uy","maps.google.com.uy"} and (p.path.startswith("/maps") or p.hostname.startswith("maps.")):
-            for key in ("q","query"):
+            for key in ("q","query","destination"):
                 if key in query and (point:=coordinate_pair(query[key][0])):return point
             # Google Maps place embeds share an explicit !3d latitude !4d longitude.
             match=re.search(r"!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)",urllib.parse.unquote(url))
@@ -184,6 +185,10 @@ def canonical(url, source, base=None):
         host=p.hostname
         if source=="RedTickets": host="redtickets.uy"
         if source=="Passline": host="www.passline.com"
+        if source=="CobraTicket":
+            # Promoter links contain a second path segment; it is the same
+            # public event. Preserve the canonical event slug and numeric ID.
+            return "https://cobraticket.uy/e/"+p.path.split("/")[2]
         return urllib.parse.urlunsplit(("https",host,p.path.rstrip("/") + ("/" if source=="RedTickets" else ""),"",""))
     except (ValueError,TypeError): return None
 
@@ -198,13 +203,14 @@ def event_key(e):
     u=canonical(e["url"],source)
     if not u: return None
     if source=="RedTickets": return (source,u.rstrip("/").split("/")[-1])
+    if source=="CobraTicket": return (source,u.rsplit("-",1)[-1])
     return (source,u.rstrip("/").split("/")[-1].lower())
 
 def explicit_price(s, default=None):
     n=clean(s)
-    m=re.search(r'(US\$|USD|UYU|\$U|\$)\s*([\d.,]+)',n,re.I)
+    m=re.search(r'(U\$S|US\$|USD|UYU|\$U|\$)\s*([\d.,]+)',n,re.I)
     if not m: return None
-    currency={"US$":"USD","USD":"USD","UYU":"UYU","$U":"UYU","$":default}[m[1].upper()]
+    currency={"U$S":"USD","US$":"USD","USD":"USD","UYU":"UYU","$U":"UYU","$":default}[m[1].upper()]
     if not currency: return None
     number=m[2].rstrip(".,")
     # decimal separators with exactly 1-2 trailing digits; otherwise grouping
@@ -456,7 +462,95 @@ def parse_passline(doc,url,now,old):
     if e and age:e["age"]=int(age[1])
     return e
 
-PARSERS={"Entraste":parse_entraste,"RedTickets":parse_red,"Passline":parse_passline}
+def cobra_tickets(doc):
+    """Read the public ticket selection panel, never choose a quantity."""
+    if not doc.xpath('//h3[normalize-space(.)="Tu compra"]'): return None
+    rows=doc.xpath('//div[contains(concat(" ",normalize-space(@class)," ")," group ") and ./div//h3[contains(concat(" ",normalize-space(@class)," ")," text-md ")]]')
+    tickets=[]
+    for row in rows:
+        name=xtext(row,'.//h3[contains(concat(" ",normalize-space(@class)," ")," text-md ")][1]')
+        label=xtext(row,'.//h3[1]')
+        if not name:continue
+        # Some cards show "Próximamente Lote 4" as marketing copy below
+        # an AVAILABLE Lote 3. Only the button or explicit status badge counts.
+        plus=row.xpath('.//button[normalize-space(.)="+" and not(@disabled) and not(@aria-disabled="true")]')
+        badge=norm(xtext(row,'.//div[contains(concat(" ",normalize-space(@class)," ")," rounded-full ") and contains(concat(" ",normalize-space(@class)," ")," text-xs ")]'))
+        if plus:status="available"
+        elif re.search(r'\bagotad',badge):status="sold_out"
+        elif re.search(r'proximamente',badge):status="upcoming"
+        else:status="unknown"
+        # In the official Uruguayan storefront "$" means UYU; U$S is USD.
+        currency="UYU" if xtext(doc,'//meta[@property="og:locale"]/@content')=="es_UY" else None
+        value=xtext(row,'.//p[small]')
+        free=bool(re.fullmatch(r'(?:gratis|entrada libre|gratuita)',norm(value)))
+        price=(0,"UYU") if free else explicit_price(value,default=currency)
+        descriptions=[clean(p.text_content()) for p in row.xpath('.//p[not(small)]')]
+        description=clean(" ".join([label,*descriptions]))
+        t=ticket(name,price,status,description,explicitly_free=free)
+        if t is None and status in {"sold_out","upcoming","available"}:
+            # The site intentionally hides the amount of future/sold-out lots.
+            # Retain their status without inventing an amount or marking free.
+            t=ticket(name,(1,"UYU"),status,description)
+            t.update(amount=None,currency=None,freeForAll=False)
+        if t:
+            condition=clean(" ".join(([label] if label and label!=name and RESTRICTED.search(norm(label)) else [])+descriptions))
+            if condition:t["condition"]=condition
+            tickets.append(t)
+    return tickets or None
+
+def parse_cobra(doc,url,now,old):
+    old=old or {}
+    title=xtext(doc,'//meta[@property="og:title"]/@content') or xtext(doc,'//h1[1]')
+    # The public HTML uses local timestamps with a space, not UTC.
+    stamps=list(dict.fromkeys(doc.xpath('//time[@datetime][ancestor::h3 or ancestor::p]/@datetime')))
+    starts=[d for v in stamps if (d:=dates_from_iso(v.replace(" ","T",1)))]
+    if not starts: raise ValueError("Ficha CobraTicket sin fecha")
+    start=starts[0]
+    range_labels={norm(xtext(n,'.')) for n in doc.xpath('//*[not(*) and (normalize-space(.)="Desde" or normalize-space(.)="Hasta" or normalize-space(.)="DESDE" or normalize-space(.)="HASTA")]')}
+    end=starts[1] if len(starts)==2 and {"desde","hasta"}<=range_labels else None
+    if (end or start)[0]<now.date().isoformat():return "removed"
+    # Location text comes from the map-pin block, not event descriptions
+    # or related events. Both mobile/desktop copies share this structure.
+    blocks=doc.xpath('//div[div/*[local-name()="svg" and contains(concat(" ",normalize-space(@class)," ")," icon-tabler-map-pin ")]]/div[p]')
+    if not blocks:raise ValueError("Ficha CobraTicket sin dirección")
+    addr=[clean(n.text_content()) for n in blocks[0].xpath('./p') if clean(n.text_content())]
+    if not addr:raise ValueError("Ficha CobraTicket sin dirección")
+    venue=addr[0]
+    location=" ".join(addr)
+    # Montoya is part of La Barra (Ministerio de Ambiente, ficha IAR
+    # Parador Montoya, Maldonado); Narbona is a known Manantiales venue.
+    if "montoya" in norm(location) and "maldonado" in norm(location):location="La Barra "+location
+    if "narbona" in norm(venue) and "camino de la vid" in norm(location):location="Manantiales "+location
+    point=event_coordinates(doc)
+    image=xtext(doc,'//meta[@property="og:image"]/@content')
+    labels={norm(xtext(p,'.')):xtext(p,'following-sibling::p[1]') for p in doc.xpath('//p[normalize-space(.)="Categoría" or normalize-space(.)="Edad"]')}
+    cat=norm(labels.get("categoria",""))
+    # Multi-night passes are separate packages, not a new single event.
+    # Keep genuinely multi-day festivals/exhibitions, e.g. DEX.
+    if re.search(r'^\s*(?:combo\b|acceso full verano\b|abono\b|pack\b)',norm(title)) and (end or "acceso full verano" in norm(title)):return "removed"
+    tickets=cobra_tickets(doc)
+    # make_event handles retention of old verified prices if the selector is
+    # unavailable, geographic range, and stable event IDs.
+    e=make_event("CobraTicket",url,title,location,venue,*start,image,tickets,now,old,point=point,end_date=end[0] if end else None,end_time=end[1] if end else None)
+    if not e:return None
+    e["category"]={"fiestas":"Fiesta","musica":"Concierto","teatro":"Teatro","deportes":"Deporte","otros":"Otros"}.get(cat,e["category"])
+    if e["category"]=="Fiesta" and category(title)=="Sunset":e["category"]="Sunset"
+    if end and end[0]!=start[0]:e["dateRange"]=True
+    if e["category"] in {"Fiesta","Electrónica"} and "00:00"<=e["time"]<"06:00":e["nightDate"]=(dt.date.fromisoformat(e["date"])-dt.timedelta(days=1)).isoformat()
+    age=re.search(r"\+\s*(\d{1,2})",labels.get("edad",""))
+    if age:e["age"]=int(age[1])
+    return e
+
+def cobra_listing(doc,base):
+    # The public /eventos page lists future cards then "Eventos pasados".
+    # The history has hundreds of pages; never scrape that archive.
+    result=[]
+    for a in doc.xpath('//a[@href and .//time and not(preceding::h2[normalize-space(.)="Eventos pasados"])]'):
+        if url:=canonical(a.get("href"),"CobraTicket",base):
+            if url not in result:result.append(url)
+    return result
+
+PARSERS={"CobraTicket":parse_cobra,"Entraste":parse_entraste,"RedTickets":parse_red,"Passline":parse_passline}
 
 class AccessDenied(Exception): pass
 class Fetcher:
@@ -464,6 +558,7 @@ class Fetcher:
         self.robots={}; self.blocked=set()
         self.red_pw=None; self.red_browser=None; self.red_page=None
         self.red_render_unavailable=False
+        self.cobra_page=None; self.cobra_render_unavailable=False
     def render_red(self,url,location_only=False):
         if "RedTickets" in self.blocked: raise AccessDenied("Fuente detenida")
         # If browser startup fails, stop its Playwright context before any
@@ -472,8 +567,9 @@ class Fetcher:
         if self.red_page is None:
             try:
                 from playwright.sync_api import sync_playwright
-                self.red_pw=sync_playwright().start()
-                self.red_browser=self.red_pw.chromium.launch(headless=True)
+                if self.red_browser is None:
+                    self.red_pw=sync_playwright().start()
+                    self.red_browser=self.red_pw.chromium.launch(headless=True)
                 self.red_page=self.red_browser.new_page(user_agent=AGENT)
             except Exception:
                 self.red_render_unavailable=True
@@ -502,9 +598,42 @@ class Fetcher:
             # Do not click it: no order actions are needed for price collection.
             return None
         return parse_doc(page.content())
+    def render_cobra(self,url):
+        if "CobraTicket" in self.blocked:raise AccessDenied("Fuente detenida")
+        if self.cobra_render_unavailable:return None
+        if self.cobra_page is None:
+            try:
+                from playwright.sync_api import sync_playwright
+                if self.red_browser is None:
+                    self.red_pw=sync_playwright().start()
+                    self.red_browser=self.red_pw.chromium.launch(headless=True)
+                self.cobra_page=self.red_browser.new_page(user_agent=AGENT)
+            except Exception:
+                self.cobra_render_unavailable=True
+                self.close()
+                raise
+        page=self.cobra_page
+        response=page.goto(url,wait_until="domcontentloaded",timeout=15000)
+        if response and response.status in (401,403,429,503):
+            self.blocked.add("CobraTicket");raise AccessDenied(f"HTTP {response.status}")
+        if urllib.parse.urlsplit(page.url).hostname not in SOURCES["CobraTicket"]["hosts"]:raise AccessDenied("Redirección fuera de fuente")
+        if re.search(r"security verification|just a moment|captcha",page.title()+" "+page.locator("body").inner_text()[:1200],re.I):
+            self.blocked.add("CobraTicket");raise AccessDenied("Verificación de seguridad")
+        # On the verified event page this button opens the public ticket
+        # listing. Never select a ticket, add to a cart or continue payment.
+        button=page.get_by_role("button",name="Comprar",exact=True).first
+        if not button.count():return None
+        button.click(timeout=5000)
+        # Wait for tickets, not for a checkout or account.
+        try:page.get_by_role("heading",name="Tu compra",exact=True).wait_for(timeout=5000)
+        except Exception:return None
+        if urllib.parse.urlsplit(page.url).hostname not in SOURCES["CobraTicket"]["hosts"]:raise AccessDenied("Redirección fuera de fuente")
+        try:page.locator("h3.text-md").first.wait_for(state="visible",timeout=5000)
+        except Exception:return None
+        return parse_doc(page.content())
     def close(self):
         browser,pw=self.red_browser,self.red_pw
-        self.red_page=None; self.red_browser=None; self.red_pw=None
+        self.red_page=None; self.cobra_page=None; self.red_browser=None; self.red_pw=None
         if browser is not None:
             with suppress(Exception): browser.close()
         if pw is not None:
@@ -642,6 +771,7 @@ def discover(fetcher,source,now=None,known_urls=()):
     if source=="Passline": return passline_listing(fetcher,known_urls,now)
     doc=parse_doc(fetcher.get(root,source))
     if source=="Entraste": return links(doc,source,root)
+    if source=="CobraTicket": return cobra_listing(doc,root)
     found=links(doc,source,root,filter_location=True)
     # Verified against the public UI: /busqueda?,,Maldonado,0.
     # The former text-search parameter missed concerts whose names did not
@@ -766,6 +896,12 @@ def refresh(data,fetcher,now):
                             map_render_budget-=1
                             rendered=fetcher.render_red(u,location_only=True)
                             if rendered is not None:e=parse_red(rendered,u,now,existing.get(key),rendered=True)
+                    if source=="CobraTicket" and isinstance(e,dict) and e.get("priceCheckedAt")!=data["lastAttemptAt"]:
+                        rendered=fetcher.render_cobra(u)
+                        if rendered is not None:
+                            fresh=parse_cobra(rendered,u,now,e)
+                            if isinstance(fresh,dict):e=fresh
+                            elif fresh=="removed":e=fresh
                     if source=="RedTickets" and isinstance(e,dict) and e.get("priceCheckedAt")!=data["lastAttemptAt"]:
                         rendered=fetcher.render_red(u)
                         if rendered is not None:
@@ -791,7 +927,9 @@ def refresh(data,fetcher,now):
                 print(f"{source}: {u}: {exc}",file=sys.stderr); errors+=1
         if report["checked"]:
             report["lastSuccessAt"]=data["lastAttemptAt"]; successful+=1
-        report["status"]="ok" if discovery and not errors and report["checked"] and report["priceChecked"] else "partial" if report["checked"] else "unavailable"
+        local_count=sum(isinstance(e,dict) for e in updates.values())
+        complete_prices=(report["priceChecked"]>=local_count and local_count>0) if source=="CobraTicket" else bool(report["priceChecked"])
+        report["status"]="ok" if discovery and not errors and report["checked"]>=len(urls) and complete_prices else "partial" if report["checked"] else "unavailable"
         status[source]=report
         merge(data,source,updates,now)
         print(source, report)
