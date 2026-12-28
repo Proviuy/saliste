@@ -4,6 +4,25 @@
   "updateMode": "hourly",
   "events": [
     {
+      "id": "redtickets-35533",
+      "title": "Expo Experiencia Jurasica en Punta del Este",
+      "area": "Punta del Este",
+      "venue": "Punta Shopping - Avenida Franklin Delano Roosevelt",
+      "date": "2026-12-28",
+      "time": "15:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Expo-Experiencia-Jurasica-en-Punta-del-Este/35533/",
+      "image": "https://files.redtickets.uy/imagenes/e56d6c80-746f-4a43-a3cf-78524b43022d_Event_35533.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-27",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.940749,
+        "lon": -54.934414
+      }
+    },
+    {
       "id": "redtickets-34760",
       "title": "HANGO BY LOKA",
       "area": "Punta del Este",
@@ -157,52 +176,30 @@
       "checkedAt": "2026-12-28",
       "tickets": [
         {
-          "name": "3X2 CAMPO VIP",
-          "amount": 37,
+          "name": "BACKSTAGE +25",
+          "amount": 100,
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 3,
-          "groupPromo": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "CAMPO GENERAL",
+          "amount": 50,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
           "multiDatePack": false,
           "freeForAll": false
         },
         {
           "name": "CAMPO VIP TANDA 5",
           "amount": 55,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "VIP LATERAL +23 CUARTA TANDA",
-          "amount": 60,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "BACKSTAGE +25 CUARTA TANDA",
-          "amount": 79.81,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "GENERAL TANDA 3",
-          "amount": 40,
           "currency": "USD",
           "status": "available",
           "public": true,
@@ -284,7 +281,7 @@
         "La Barra"
       ],
       "age": 18,
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "entraste-gispy-life-2812",
@@ -323,7 +320,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-34920",
@@ -499,7 +496,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-34409",
@@ -674,7 +671,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00",
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00",
       "availability": "sold_out"
     },
     {
@@ -774,7 +771,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-35165",
@@ -898,7 +895,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-34109",
@@ -1105,7 +1102,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -1192,7 +1189,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
@@ -1269,7 +1266,7 @@
         "lon": -54.8193865
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -1319,7 +1316,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-34168",
@@ -1534,25 +1531,6 @@
       "age": 18
     },
     {
-      "id": "redtickets-35533",
-      "title": "Expo Experiencia Jurasica en Punta del Este",
-      "area": "Punta del Este",
-      "venue": "Punta Shopping - Avenida Franklin Delano Roosevelt",
-      "date": "2027-01-01",
-      "time": "17:00",
-      "timeZone": "America/Montevideo",
-      "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/Expo-Experiencia-Jurasica-en-Punta-del-Este/35533/",
-      "image": "https://files.redtickets.uy/imagenes/e56d6c80-746f-4a43-a3cf-78524b43022d_Event_35533.jpg",
-      "category": "Otros",
-      "checkedAt": "2026-12-27",
-      "tickets": [],
-      "coordinates": {
-        "lat": -34.940749,
-        "lon": -54.934414
-      }
-    },
-    {
       "id": "close-festa",
       "title": "CLOSE x FESTA - Open Park",
       "area": "Punta del Este",
@@ -1619,7 +1597,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-35634",
@@ -2006,7 +1984,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-34991",
@@ -2080,7 +2058,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
@@ -2157,7 +2135,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -2426,7 +2404,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -2620,7 +2598,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "404-summer",
@@ -2699,7 +2677,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00",
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00",
       "availability": "sold_out"
     },
     {
@@ -2898,7 +2876,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "entraste-blavicio-5-de-enero",
@@ -3009,7 +2987,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -3064,7 +3042,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "bob-moses",
@@ -3128,7 +3106,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -3257,8 +3235,8 @@
           "name": "Lote 4",
           "amount": 225,
           "currency": "USD",
-          "status": "available",
-          "public": false,
+          "status": "sold_out",
+          "public": true,
           "minQuantity": 1,
           "groupPromo": false,
           "multiDatePack": false,
@@ -3353,7 +3331,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "bresh-pde",
@@ -3439,7 +3417,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-35740",
@@ -4090,6 +4068,26 @@
       "locationApproximate": true
     },
     {
+      "id": "redtickets-35224",
+      "title": "RATONES PARANOICOS / 40 AÑOS",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-01-09",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/RATONES-PARANOICOS--40-ANOS/35224/",
+      "image": "https://files.redtickets.uy/imagenes/87540057-700b-41ed-97e9-994555cdabbd_Event_35224.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "redtickets-35318",
       "title": "La Triple Nelson l Punta del Este l 9 de Enero",
       "area": "Punta del Este",
@@ -4262,7 +4260,7 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-35378",
@@ -4368,6 +4366,26 @@
       "locationApproximate": true
     },
     {
+      "id": "redtickets-35225",
+      "title": "ZORRITO VON & Los Gustocks / Inv. WALAS",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-01-12",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/ZORRITO-VON--Los-Gustocks--Inv-WALAS/35225/",
+      "image": "https://files.redtickets.uy/imagenes/6020507f-9d16-497e-9ffa-6dd5ac18e7fd_Event_35225.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "redtickets-35687",
       "title": "MAXI DE LA CRUZ STAND UP EN PIRIAPOLIS",
       "area": "Piriápolis",
@@ -4424,6 +4442,46 @@
         "lat": -34.863466,
         "lon": -55.279028
       }
+    },
+    {
+      "id": "redtickets-35226",
+      "title": "ACTO DE GENTILEZA por FLORIAN",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-01-13",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/ACTO-DE-GENTILEZA-por-FLORIAN/35226/",
+      "image": "https://files.redtickets.uy/imagenes/1a6fbc10-6b8f-4783-b2fb-02ee42bed9fe_Event_35226.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35227",
+      "title": "AGARRATE CATALINA / Abre: La Valenti",
+      "area": "Maldonado",
+      "venue": "Medio y Medio - Av del Parador Viejo y Brisas del Mar",
+      "date": "2027-01-14",
+      "time": "21:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/AGARRATE-CATALINA--Abre-La-Valenti/35227/",
+      "image": "https://files.redtickets.uy/imagenes/467dec45-046d-4bf2-aa1f-632ec78c3088_Event_35227.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.88816,
+        "lon": -55.041854
+      },
+      "locationApproximate": true
     },
     {
       "id": "casi-presente",
@@ -4655,7 +4713,7 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-34898",
@@ -4897,7 +4955,7 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-35681",
@@ -5106,7 +5164,7 @@
       ],
       "endDate": "2027-01-23",
       "endAt": "2027-01-23T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-35545",
@@ -5305,7 +5363,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-35240",
@@ -5582,7 +5640,7 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-35236",
@@ -5956,7 +6014,7 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T14:00:22-03:00"
+      "priceCheckedAt": "2026-12-28T14:54:50-03:00"
     },
     {
       "id": "redtickets-35130",
@@ -6218,33 +6276,33 @@
       "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2026-12-28T14:00:22-03:00",
+  "lastAttemptAt": "2026-12-28T14:54:50-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-28T14:00:22-03:00",
+      "attemptedAt": "2026-12-28T14:54:50-03:00",
       "status": "partial",
       "checked": 44,
       "discovered": 46,
       "priceChecked": 31,
-      "lastSuccessAt": "2026-12-28T14:00:22-03:00"
+      "lastSuccessAt": "2026-12-28T14:54:50-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-28T14:00:22-03:00",
+      "attemptedAt": "2026-12-28T14:54:50-03:00",
       "status": "partial",
-      "checked": 100,
-      "discovered": 145,
+      "checked": 99,
+      "discovered": 147,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-28T14:00:22-03:00"
+      "lastSuccessAt": "2026-12-28T14:54:50-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-28T14:00:22-03:00",
+      "attemptedAt": "2026-12-28T14:54:50-03:00",
       "status": "partial",
       "checked": 14,
       "discovered": 14,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-28T14:00:22-03:00"
+      "lastSuccessAt": "2026-12-28T14:54:50-03:00"
     }
   },
-  "publishedAt": "2026-12-28T14:00:22-03:00",
+  "publishedAt": "2026-12-28T14:54:50-03:00",
   "timeZone": "America/Montevideo"
 }
