@@ -8,7 +8,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: saliste-catalog
+  # Deploy code changes without waiting for the hourly catalogue refresh.
+  group: saliste-${{ github.event_name == 'push' && 'code' || 'catalog' }}
   cancel-in-progress: false
 jobs:
   exchange:
@@ -90,6 +91,10 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
   deploy:
+    # Serialize Pages uploads from both runs; the checkout always reads main.
+    concurrency:
+      group: saliste-pages
+      cancel-in-progress: false
     needs: [exchange, refresh]
     if: always() && (github.event_name == 'push' || needs.refresh.result == 'success' || needs.exchange.result == 'success')
     runs-on: ubuntu-latest
