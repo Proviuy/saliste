@@ -116,8 +116,9 @@ test('el historial tiene un botón al final, versión coherente y entradas anter
  const sw=readFileSync(new URL('./sw.js',import.meta.url),'utf8');
  const version=JSON.parse(readFileSync(new URL('./version.json',import.meta.url),'utf8'));
  assert.match(html,/<footer[\s\S]*id="footerUpdates"[^>]*>Actualizaciones<\/button>[\s\S]*<\/footer>/);
+ assert.match(html,/<div class="footer-links">[\s\S]*id="footerAbout"[\s\S]*>GitHub<\/a><button[^>]*id="footerUpdates"/);
  assert.match(html,/<dialog id="historyDialog"[\s\S]*Primera versión/);
- assert.match(html,new RegExp('Versión '+version.version.replace('.','\\.')+' '));
+ assert.match(html,new RegExp('Versión '+version.version.replaceAll('.','\\.')+' '));
  assert.match(app,new RegExp('APP_BUILD='+version.build+';'));
  assert.match(sw,new RegExp('saliste-v'+version.build));
  assert.match(app,/'footerUpdates'\)\.onclick=openHistory/);

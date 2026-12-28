@@ -9,8 +9,8 @@
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=11">
-<script type="module" src="app.mjs?v=11"></script>
+<link rel="stylesheet" href="style.css?v=12">
+<script type="module" src="app.mjs?v=12"></script>
 </head>
 <body>
 <a class="skip" href="#main">Ir a eventos</a>
@@ -67,7 +67,7 @@
     <div id="empty" class="empty" hidden><div class="empty-icon" data-icon="calendar"></div><h3 id="emptyTitle">No hay eventos para estos filtros</h3><p id="emptyText">Probá cambiando la localidad, la fecha o la búsqueda.</p><button class="primary" id="emptyReset">Ver todos los eventos</button></div>
   </section>
 </main>
-<footer class="footer"><div class="footer-inner"><div class="footer-brand"><img src="assets/icon-192.png" alt=""><strong>saliste.</strong><span>by Provi</span></div><p>Proyecto independiente. Entradas en las ticketeras oficiales. Verificá precio, horario y disponibilidad antes de comprar.</p><button class="text-btn" id="footerAbout">Sobre Saliste</button><a href="https://github.com/Proviuy/saliste" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="footer-updates"><button class="text-btn footer-updates-btn" id="footerUpdates" type="button" aria-haspopup="dialog">Actualizaciones</button></div></footer>
+<footer class="footer"><div class="footer-inner"><div class="footer-brand"><img src="assets/icon-192.png" alt=""><strong>saliste.</strong><span>by Provi</span></div><p>Proyecto independiente. Entradas en las ticketeras oficiales. Verificá precio, horario y disponibilidad antes de comprar.</p><div class="footer-links"><button class="text-btn" id="footerAbout">Sobre Saliste</button><a href="https://github.com/Proviuy/saliste" target="_blank" rel="noopener noreferrer">GitHub</a><button class="text-btn footer-updates-btn" id="footerUpdates" type="button" aria-haspopup="dialog">Actualizaciones</button></div></div></footer>
 <dialog id="eventDialog" class="modal" aria-labelledby="detailTitle"><button class="modal-close icon-btn" id="closeDetail" aria-label="Cerrar"><span data-icon="x"></span></button><div id="eventDetail"></div></dialog>
 <dialog id="aboutDialog" class="modal about-modal" aria-labelledby="aboutTitle">
   <button class="modal-close icon-btn" id="closeAbout" aria-label="Cerrar"><span data-icon="x"></span></button>
@@ -85,7 +85,8 @@
 <dialog id="historyDialog" class="modal history-modal" aria-labelledby="historyTitle">
   <div class="history-header"><h2 id="historyTitle">Actualizaciones</h2><button class="icon-btn history-close" id="closeHistory" type="button" aria-label="Cerrar"><span data-icon="x"></span></button></div>
   <div class="history-list">
-    <section class="history-entry"><h3>Versión 1.7 <span class="history-current">Actual</span></h3><time datetime="2026-12-28">28 de diciembre de 2026</time><ul><li>Nuevo historial de actualizaciones al final de Saliste.</li><li>Mejoras en la consulta de precios de RedTickets, incluidas las entradas que aparecen al elegir una función.</li></ul></section>
+    <section class="history-entry"><h3>Versión 1.7.1 <span class="history-current">Actual</span></h3><time datetime="2026-12-28">28 de diciembre de 2026</time><ul><li>El acceso a Actualizaciones ahora está junto a GitHub, con el color lila de Saliste.</li><li>Publicación de nuevas versiones independiente de la revisión automática de eventos.</li></ul></section>
+    <section class="history-entry"><h3>Versión 1.7</h3><time datetime="2026-12-28">28 de diciembre de 2026</time><ul><li>Nuevo historial de actualizaciones al final de Saliste.</li><li>Mejoras en la consulta de precios de RedTickets, incluidas las entradas que aparecen al elegir una función.</li></ul></section>
     <section class="history-entry"><h3>Versión 1.6</h3><time datetime="2026-12-28">28 de diciembre de 2026</time><ul><li>Se agregó CobraTicket como cuarta ticketera, con sus eventos, flyers y enlaces oficiales.</li><li>Lectura del selector de entradas, lotes disponibles, agotados y promociones grupales.</li></ul></section>
     <section class="history-entry"><h3>Correcciones de cartelera</h3><time datetime="2026-12-27">27 de diciembre de 2026</time><ul><li>Se corrigió un problema en la actualización automática de RedTickets.</li><li>La app conserva los eventos ya verificados si falla la lectura adicional de una fuente.</li></ul></section>
     <section class="history-entry"><h3>Versión 1.5</h3><time datetime="2026-12-24">24 de diciembre de 2026</time><ul><li>Conversión aproximada de USD a UYU con la cotización del BCU, consultada automáticamente y actualizada con cada nuevo cierre.</li><li>Opción de ordenar por precio entre monedas.</li><li>Se amplió la búsqueda en Passline mediante carteleras de locales y productores, incluyendo P!NK + PLOP! ON SEA.</li></ul></section>
