@@ -125,7 +125,7 @@
         "lon": -54.85247489356994
       },
       "age": 15,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-34789",
@@ -334,7 +334,7 @@
         "La Barra"
       ],
       "age": 18,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "cobraticket-435672",
@@ -378,7 +378,7 @@
         "lat": -34.91544256389169,
         "lon": -54.85247489356994
       },
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-gispy-life-2812",
@@ -417,7 +417,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-34920",
@@ -650,7 +650,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-34409",
@@ -803,7 +803,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-palito-bombon",
@@ -869,11 +869,11 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "corona-sunset",
-      "title": "Corona Sunset",
+      "title": "Corona Sunset 04/01",
       "area": "Balneario Buenos Aires",
       "venue": "104",
       "date": "2026-12-30",
@@ -968,7 +968,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35165",
@@ -1092,7 +1092,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-34109",
@@ -1232,17 +1232,6 @@
       "checkedAt": "2026-12-28",
       "tickets": [
         {
-          "name": "LOTE FINAL CON CONSUMICION",
-          "amount": 1400,
-          "currency": "UYU",
-          "status": "upcoming",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
           "name": "ACCESO CON CONSUMICIÓN",
           "amount": 900,
           "currency": "UYU",
@@ -1272,7 +1261,7 @@
       },
       "locationApproximate": true,
       "age": 21,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-33193",
@@ -1400,7 +1389,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -1553,7 +1542,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
@@ -1685,7 +1674,7 @@
         "lon": -54.8193865
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -1735,7 +1724,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-34168",
@@ -2139,7 +2128,7 @@
         "lon": -54.84752890014648
       },
       "age": 16,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "cobraticket-610676",
@@ -2215,7 +2204,7 @@
         "lat": -34.91544256389169,
         "lon": -54.85247489356994
       },
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-polonia",
@@ -2243,7 +2232,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35634",
@@ -2630,7 +2619,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "cobraticket-712712",
@@ -2685,7 +2674,7 @@
         "lon": -54.95039698028564
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-34991",
@@ -2770,7 +2759,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-lovers",
@@ -2869,7 +2858,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-soho-pde",
@@ -2901,7 +2890,7 @@
         "lat": -34.9653509,
         "lon": -54.9499815
       },
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
@@ -2917,17 +2906,6 @@
       "category": "Otros",
       "checkedAt": "2026-12-28",
       "tickets": [
-        {
-          "name": "General 4x3 H25 M23",
-          "amount": 49,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 4,
-          "groupPromo": true,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
         {
           "name": "PREVENTA 4 H+25 M+23",
           "amount": 65,
@@ -2978,7 +2956,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -3313,7 +3291,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -3507,7 +3485,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "404-summer",
@@ -3586,7 +3564,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-pixel",
@@ -3685,7 +3663,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "sunset-en-el-mar-by-oceania",
@@ -3806,34 +3784,34 @@
       "checkedAt": "2026-12-28",
       "tickets": [
         {
-          "name": "Lote 3 Silver +25",
-          "amount": 115,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false,
-          "condition": "POCA DISPONIBILIDAD - PRÓXIMAMENTE LOTE 4"
-        },
-        {
-          "name": "Lote 3 Club +28",
-          "amount": 125,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false,
-          "condition": "POCA DISPONIBILIDAD - PRÓXIMAMENTE LOTE 4"
-        },
-        {
           "name": "Lote 4 Silver +25",
+          "amount": 120,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "OUT NOW"
+        },
+        {
+          "name": "Lote 4 Club +28",
+          "amount": 130,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false,
+          "condition": "OUT NOW"
+        },
+        {
+          "name": "Lote 3 Silver +25",
           "amount": null,
           "currency": null,
-          "status": "upcoming",
+          "status": "sold_out",
           "public": true,
           "minQuantity": 1,
           "groupPromo": false,
@@ -3841,10 +3819,10 @@
           "freeForAll": false
         },
         {
-          "name": "Lote 4 Club +28",
+          "name": "Lote 3 Club +28",
           "amount": null,
           "currency": null,
-          "status": "upcoming",
+          "status": "sold_out",
           "public": true,
           "minQuantity": 1,
           "groupPromo": false,
@@ -3945,7 +3923,7 @@
         "lon": -54.84375234985351
       },
       "age": 25,
-      "priceCheckedAt": "2026-12-28T19:52:47-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35705",
@@ -4083,7 +4061,7 @@
         "lon": -54.85245733496559
       },
       "age": 30,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-beat-house-session-5",
@@ -4111,7 +4089,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-blavicio-5-de-enero",
@@ -4222,7 +4200,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -4277,7 +4255,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "bob-moses",
@@ -4341,7 +4319,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -4566,7 +4544,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "bresh-pde",
@@ -4652,7 +4630,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35740",
@@ -4977,7 +4955,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "cobraticket-915720",
@@ -5047,7 +5025,7 @@
         "lon": -54.819418306298815
       },
       "age": 21,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35588",
@@ -5375,7 +5353,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35765",
@@ -5691,17 +5669,6 @@
           "freeForAll": false
         },
         {
-          "name": "CANJE SANTANDER CAMPO VIP",
-          "amount": 0,
-          "currency": "USD",
-          "status": "available",
-          "public": false,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
           "name": "Preventa 1 General",
           "amount": 30,
           "currency": "USD",
@@ -5733,6 +5700,17 @@
           "groupPromo": false,
           "multiDatePack": false,
           "freeForAll": false
+        },
+        {
+          "name": "CANJE SANTANDER CAMPO VIP",
+          "amount": 0,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": false,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
         }
       ],
       "coordinates": {
@@ -5741,7 +5719,7 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35378",
@@ -5793,7 +5771,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35859",
@@ -6127,7 +6105,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "casi-presente",
@@ -6398,7 +6376,7 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "cobraticket-590567",
@@ -6532,7 +6510,7 @@
         "lon": -54.84875150000001
       },
       "age": 25,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-34898",
@@ -6794,7 +6772,7 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35078",
@@ -6885,7 +6863,7 @@
         "lon": -54.85247489356994
       },
       "age": 15,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35230",
@@ -7041,7 +7019,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35723",
@@ -7170,7 +7148,7 @@
       ],
       "endDate": "2027-01-23",
       "endAt": "2027-01-23T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35545",
@@ -7341,7 +7319,7 @@
         "lon": -54.8524413
       },
       "age": 35,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "entraste-blavicio-4st-chapter-at-open-park",
@@ -7402,7 +7380,26 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+    },
+    {
+      "id": "redtickets-35722",
+      "title": "VENGADORES DOOMS TOUR – SHOW EN VIVO - PUNTA DEL ESTE",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-01-24",
+      "time": "17:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/VENGADORES-DOOMS-TOUR--SHOW-EN-VIVO--PUNTA-DEL-ESTE/35722/",
+      "image": "https://files.redtickets.uy/imagenes/b27261f3-fd4e-4155-a03e-2decad45cf88_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
     },
     {
       "id": "redtickets-35240",
@@ -7463,6 +7460,25 @@
         "lon": -55.041854
       },
       "locationApproximate": true
+    },
+    {
+      "id": "redtickets-35045",
+      "title": "DIJE UN CHISTE - EZEQUIEL CAMPA",
+      "area": "Punta del Este",
+      "venue": "Cantegril - Cantegril, 20000 Punta del Este, Departa",
+      "date": "2027-01-28",
+      "time": "20:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/DIJE-UN-CHISTE--EZEQUIEL-CAMPA/35045/",
+      "image": "https://files.redtickets.uy/imagenes/3609004c-c896-4596-b8d2-3e7de60a0919_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.928532,
+        "lon": -54.947046
+      }
     },
     {
       "id": "redtickets-35232",
@@ -7537,7 +7553,26 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+    },
+    {
+      "id": "redtickets-35721",
+      "title": "Dan TURBURÚS - ESTOY BIEN Gracias.",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-01-29",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Dan-TURBURUS--ESTOY-BIEN-Gracias/35721/",
+      "image": "https://files.redtickets.uy/imagenes/a547bc9b-fa35-4e53-ba57-535138b39ab3_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
     },
     {
       "id": "redtickets-35234",
@@ -7734,7 +7769,7 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35236",
@@ -7927,6 +7962,25 @@
       "priceCheckedAt": "2026-12-24T01:25:07-03:00"
     },
     {
+      "id": "redtickets-35000",
+      "title": "LA MUSICA DE LAS IDEAS - SERGIO FEFEROVICH en Punta del Este",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-02-06",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/LA-MUSICA-DE-LAS-IDEAS--SERGIO-FEFEROVICH-en-Punta-del-Este/35000/",
+      "image": "https://files.redtickets.uy/imagenes/1472289b-a657-4c91-a0ea-3289aee2e9de_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
+    },
+    {
       "id": "redtickets-35263",
       "title": "LEÓN GIECO",
       "area": "Maldonado",
@@ -8108,7 +8162,7 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T20:51:10-03:00"
+      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
     },
     {
       "id": "redtickets-35130",
@@ -8170,6 +8224,25 @@
       "locationApproximate": true
     },
     {
+      "id": "redtickets-35046",
+      "title": "Experiencia Dalia Gutmann, No me calmo nada",
+      "area": "Punta del Este",
+      "venue": "Cine Teatro Cantegril - 33G3+4PH, 20100 Punta del Este, Departam",
+      "date": "2027-02-10",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/Experiencia-Dalia-Gutmann-No-me-calmo-nada/35046/",
+      "image": "https://files.redtickets.uy/imagenes/5a1cd4c4-91cf-4a2e-968e-f75e4fa07dbd_Event_0.jpg",
+      "category": "Teatro",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.924683,
+        "lon": -54.945645
+      }
+    },
+    {
       "id": "redtickets-35254",
       "title": "CHACHO RAMOS Y LOS AMOS DEL SWING",
       "area": "Maldonado",
@@ -8208,6 +8281,25 @@
         "lon": -55.041854
       },
       "locationApproximate": true
+    },
+    {
+      "id": "redtickets-33294",
+      "title": "PUNTA SEVEN 2027",
+      "area": "Punta del Este",
+      "venue": "International College - Av. Del Mar, 20000 Punta del Este, Depar",
+      "date": "2027-02-12",
+      "time": "20:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/PUNTA-SEVEN-2027/33294/",
+      "image": "https://files.redtickets.uy/imagenes/265252c2-c7e8-454e-be77-89903013a1b1_Event_33294.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.926167,
+        "lon": -54.939955
+      }
     },
     {
       "id": "redtickets-35267",
@@ -8448,43 +8540,82 @@
         "lon": -55.041854
       },
       "locationApproximate": true
+    },
+    {
+      "id": "redtickets-33593",
+      "title": "PRANDISSIMO GRAVEL RACE 2027",
+      "area": "La Barra",
+      "venue": "La Barra - Maldonado, Punta del Este",
+      "date": "2027-02-28",
+      "time": "07:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/PRANDISSIMO-GRAVEL-RACE-2027/33593/",
+      "image": "https://files.redtickets.uy/imagenes/f59b344b-5741-42c1-9f2d-bbabc430b56e_Event_33593.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.916347,
+        "lon": -54.867684
+      }
+    },
+    {
+      "id": "redtickets-35497",
+      "title": "19 CONGRESO INTERNACIONAL DE PERIODISTAS Y PROFESIONALES DE TURISMO - PUNTA DEL ESTE, URUGUAY 2027",
+      "area": "Punta del Este",
+      "venue": "Escuela Superior de Alta Gastronomía Parador Pedro Figari - Rambla Claudio Williman, Parada 12.",
+      "date": "2027-03-16",
+      "time": "08:30",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/19-CONGRESO-INTERNACIONAL-DE-PERIODISTAS-Y-PROFESIONALES-DE-TURISMO--PUNTA-DEL-ESTE--URUGUAY-2027/35497/",
+      "image": "https://files.redtickets.uy/imagenes/beb86485-04ce-4567-a258-d754c96d31d2_Event_35497.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-28",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.938069,
+        "lon": -54.950377
+      },
+      "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2026-12-28T20:51:10-03:00",
+  "lastAttemptAt": "2026-12-28T22:59:54-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-28T20:51:10-03:00",
+      "attemptedAt": "2026-12-28T22:59:54-03:00",
       "status": "partial",
       "checked": 44,
       "discovered": 46,
       "priceChecked": 31,
-      "lastSuccessAt": "2026-12-28T20:51:10-03:00"
+      "lastSuccessAt": "2026-12-28T22:59:54-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-28T20:51:10-03:00",
+      "attemptedAt": "2026-12-28T22:59:54-03:00",
       "status": "partial",
       "checked": 99,
-      "discovered": 221,
+      "discovered": 218,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-28T20:51:10-03:00"
+      "lastSuccessAt": "2026-12-28T22:59:54-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-28T20:51:10-03:00",
+      "attemptedAt": "2026-12-28T22:59:54-03:00",
       "status": "partial",
       "checked": 14,
       "discovered": 14,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-28T20:51:10-03:00"
+      "lastSuccessAt": "2026-12-28T22:59:54-03:00"
     },
     "CobraTicket": {
-      "attemptedAt": "2026-12-28T20:51:10-03:00",
+      "attemptedAt": "2026-12-28T22:59:54-03:00",
       "status": "partial",
       "checked": 37,
       "discovered": 37,
-      "priceChecked": 20,
-      "lastSuccessAt": "2026-12-28T20:51:10-03:00"
+      "priceChecked": 21,
+      "lastSuccessAt": "2026-12-28T22:59:54-03:00"
     }
   },
-  "publishedAt": "2026-12-28T20:51:10-03:00",
+  "publishedAt": "2026-12-28T22:59:54-03:00",
   "timeZone": "America/Montevideo"
 }
