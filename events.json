@@ -1,219 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "updateMode": "hourly",
   "events": [
-    {
-      "id": "redtickets-34760",
-      "title": "HANGO BY LOKA",
-      "area": "Punta del Este",
-      "venue": "Puerto Punta del Este",
-      "date": "2026-12-28",
-      "time": "16:00",
-      "timeZone": "America/Montevideo",
-      "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/HANGO-BY-LOKA/34760/",
-      "image": "https://files.redtickets.uy/imagenes/1a8c7538-8d5b-487e-8a5b-e081863af3da_Event_34760.jpg",
-      "category": "Sunset",
-      "checkedAt": "2026-12-24",
-      "tickets": [
-        {
-          "name": "Lote 2",
-          "amount": 27,
-          "currency": "USD",
-          "status": "sold_out",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        }
-      ],
-      "coordinates": {
-        "lat": -34.963953,
-        "lon": -54.951016
-      },
-      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
-    },
-    {
-      "id": "redtickets-35631",
-      "title": "Ñu VERANO Narakan!",
-      "area": "Punta del Este",
-      "venue": "Pueblo Narakan - Juan Diaz de Solis 678, 20100 Punta del",
-      "date": "2026-12-28",
-      "time": "21:00",
-      "timeZone": "America/Montevideo",
-      "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/Nu-VERANO-Narakan/35631/",
-      "image": "https://files.redtickets.uy/imagenes/8fdf345f-9681-47fc-b886-3584d5abcefb_Event_35631.jpg",
-      "category": "Electrónica",
-      "checkedAt": "2026-12-28",
-      "tickets": [
-        {
-          "name": "Entrada general",
-          "amount": 450,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        }
-      ],
-      "coordinates": {
-        "lat": -34.965829,
-        "lon": -54.950199
-      },
-      "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T16:55:46-03:00",
-      "pricePerformance": {
-        "date": "2026-12-28",
-        "time": "21:00"
-      }
-    },
-    {
-      "id": "cobraticket-710943",
-      "title": "Jazmin",
-      "area": "La Barra",
-      "venue": "OAK - Lotus la barra",
-      "date": "2026-12-28",
-      "time": "23:50",
-      "timeZone": "America/Montevideo",
-      "source": "CobraTicket",
-      "url": "https://cobraticket.uy/e/jazmin-710943",
-      "image": "https://img.cobraticket.uy/L49sMvn4yFApSA5WhHtB4.jpg",
-      "category": "Fiesta",
-      "checkedAt": "2026-12-28",
-      "tickets": [
-        {
-          "name": "Pre venta",
-          "amount": 15,
-          "currency": "USD",
-          "status": "sold_out",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "ULTIMO LOTE",
-          "amount": 35,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "VIP - Lote 2",
-          "amount": 45,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        }
-      ],
-      "coordinates": {
-        "lat": -34.91544256389169,
-        "lon": -54.85247489356994
-      },
-      "age": 15,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
-    },
-    {
-      "id": "redtickets-34789",
-      "title": "KEVINHO EN VIVO - PUNTA DEL ESTE",
-      "area": "Punta del Este",
-      "venue": "Centro de Convenciones de Punta del Este",
-      "date": "2026-12-28",
-      "time": "23:55",
-      "timeZone": "America/Montevideo",
-      "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/KEVINHO-EN-VIVO--PUNTA-DEL-ESTE/34789/",
-      "image": "https://files.redtickets.uy/imagenes/f213bf1d-29c7-470f-8bc9-5f3434318c46_Event_34789.jpg",
-      "category": "Concierto",
-      "checkedAt": "2026-12-24",
-      "tickets": [
-        {
-          "name": "General - Acceso",
-          "amount": 20,
-          "currency": "USD",
-          "status": "sold_out",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "General - Acceso",
-          "amount": 50,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "VIP - Acceso",
-          "amount": 80,
-          "currency": "USD",
-          "status": "sold_out",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "VIP - Acceso",
-          "amount": 100,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "Ticket Parking",
-          "amount": 10,
-          "currency": "USD",
-          "status": "available",
-          "public": false,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "2x1 - Club El Pais",
-          "amount": 25,
-          "currency": "USD",
-          "status": "available",
-          "public": false,
-          "minQuantity": 2,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        }
-      ],
-      "coordinates": {
-        "lat": -34.919487,
-        "lon": -54.921507
-      },
-      "priceCheckedAt": "2026-12-24T01:33:02-03:00"
-    },
     {
       "id": "blavicio-1st-chapter-at-open-park",
       "title": "BLAVICIO 1ST CHAPTER - AT OPEN PARK",
@@ -226,7 +15,7 @@
       "url": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1789581406_a06c9a40431445d6.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "BACKSTAGE +25",
@@ -334,167 +123,7 @@
         "La Barra"
       ],
       "age": 18,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
-    },
-    {
-      "id": "cobraticket-435672",
-      "title": "COMBO JAZMIN Y CLARITA / 28.12 y 1.1",
-      "area": "La Barra",
-      "venue": "OAK - Lotus la barra",
-      "date": "2026-12-28",
-      "time": "23:59",
-      "timeZone": "America/Montevideo",
-      "source": "CobraTicket",
-      "url": "https://cobraticket.uy/e/combo-jazmin-y-clarita-2812-y-11-435672",
-      "image": "https://img.cobraticket.uy/oXTySxJaJyadgaNWeGR-M.jpg",
-      "category": "Fiesta",
-      "checkedAt": "2026-12-28",
-      "tickets": [
-        {
-          "name": "COMBO 1 - Jazmin 28.11 y Clarita x Alegria 1.1",
-          "amount": 40,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 2,
-          "groupPromo": true,
-          "multiDatePack": false,
-          "freeForAll": false,
-          "condition": "Combo de entradas con 20% de descuento"
-        },
-        {
-          "name": "COMBO 2 - Jazmin 28.11 y Clarita x Alegria 1.1",
-          "amount": 50,
-          "currency": "USD",
-          "status": "upcoming",
-          "public": true,
-          "minQuantity": 2,
-          "groupPromo": true,
-          "multiDatePack": false,
-          "freeForAll": false
-        }
-      ],
-      "coordinates": {
-        "lat": -34.91544256389169,
-        "lon": -54.85247489356994
-      },
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
-    },
-    {
-      "id": "entraste-gispy-life-2812",
-      "title": "Gispy Life 28.12",
-      "area": "Punta del Este",
-      "venue": "Punta del Este",
-      "date": "2026-12-28",
-      "time": "23:59",
-      "timeZone": "America/Montevideo",
-      "source": "Entraste",
-      "url": "https://app.entraste.com/events/gispy-life-2812",
-      "image": "https://storage.googleapis.com/entraste-media/1797858179_ba6c322fef894b01.webp",
-      "category": "Otros",
-      "checkedAt": "2026-12-28",
-      "tickets": [
-        {
-          "name": "Primera tanda",
-          "amount": 500,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "Segunda tanda",
-          "amount": 1000,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        }
-      ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
-    },
-    {
-      "id": "redtickets-34920",
-      "title": "La Juanita Pres. Innellea / Chapa § Castelo / Bob Tosh",
-      "area": "Balneario Buenos Aires",
-      "venue": "La Pista - Medellin Polo Club - 10 km 176, 20002 Punta del Este",
-      "date": "2026-12-28",
-      "time": "23:59",
-      "timeZone": "America/Montevideo",
-      "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/La-Juanita-Pres-Innellea--Chapa--Castelo--Bob-Tosh/34920/",
-      "image": "https://files.redtickets.uy/imagenes/c5ca8739-03d7-480f-a16b-6823c8dc7582_Event_34920.jpg",
-      "category": "Otros",
-      "checkedAt": "2026-12-28",
-      "tickets": [
-        {
-          "name": "Preventa 15",
-          "amount": 3300,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "Back Standing / Preventa 1",
-          "amount": 8400,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "Amigos x3 - c/u",
-          "amount": 2016,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 3,
-          "groupPromo": true,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "Amigos x5 - c/u",
-          "amount": 1764,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 5,
-          "groupPromo": true,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "Amigos x10 - c/u",
-          "amount": 1512,
-          "currency": "UYU",
-          "status": "available",
-          "public": true,
-          "minQuantity": 10,
-          "groupPromo": true,
-          "multiDatePack": false,
-          "freeForAll": false
-        }
-      ],
-      "coordinates": {
-        "lat": -34.850883,
-        "lon": -54.730533
-      },
-      "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T16:55:46-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35215",
@@ -528,7 +157,7 @@
       "url": "https://app.entraste.com/events/solomun-pde-2026",
       "image": "https://storage.googleapis.com/entraste-media/1791828447_8535f02ad7e54e2a.webp",
       "category": "Electrónica",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 6",
@@ -650,7 +279,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-34409",
@@ -784,7 +413,7 @@
       "url": "https://cobraticket.uy/e/oak-point-and-lima-by-infinit-125192",
       "image": "https://img.cobraticket.uy/CjkVI7SqT71yEX1RSSSAd.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -803,7 +432,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-palito-bombon",
@@ -817,7 +446,7 @@
       "url": "https://app.entraste.com/events/palito-bombon",
       "image": "https://storage.googleapis.com/entraste-media/1791986372_a0b070ef1c6d96b9.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Friends & Fans",
@@ -869,7 +498,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "corona-sunset",
@@ -883,7 +512,7 @@
       "url": "https://app.entraste.com/events/corona-sunset",
       "image": "https://storage.googleapis.com/entraste-media/1791815979_b91bb3dcdbcf83a0.webp",
       "category": "Sunset",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Preventa 3",
@@ -968,7 +597,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35165",
@@ -1067,7 +696,7 @@
       "url": "https://app.entraste.com/events/imanol-theic-3012",
       "image": "https://storage.googleapis.com/entraste-media/1798117197_15a4f1dacb8f23f4.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Primera tanda",
@@ -1092,7 +721,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-34109",
@@ -1229,13 +858,35 @@
       "url": "https://cobraticket.uy/e/fiesta-de-fin-de-ano-mediodia-222606",
       "image": "https://img.cobraticket.uy/m03fyfO4JMOFe8LviOtBK.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
+        {
+          "name": "ACCESO SIN CONSUMICION LOTE FINAL",
+          "amount": 800,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "LOTE FINAL CON 1 CONSUMICION",
+          "amount": 1200,
+          "currency": "UYU",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
         {
           "name": "ACCESO CON CONSUMICIÓN",
           "amount": 900,
           "currency": "UYU",
-          "status": "available",
+          "status": "sold_out",
           "public": true,
           "minQuantity": 1,
           "groupPromo": false,
@@ -1247,7 +898,7 @@
           "name": "ACCESO SIN CONSUMICIÓN",
           "amount": 600,
           "currency": "UYU",
-          "status": "available",
+          "status": "sold_out",
           "public": true,
           "minQuantity": 1,
           "groupPromo": false,
@@ -1261,7 +912,7 @@
       },
       "locationApproximate": true,
       "age": 21,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-33193",
@@ -1293,7 +944,7 @@
       "timeZone": "America/Montevideo",
       "source": "RedTickets",
       "url": "https://redtickets.uy/evento/FIESTA-POLENTA/35216/",
-      "image": "https://files.redtickets.uy/imagenes/ea841a15-6c69-42ed-bf13-7a9c49f65d5f_Event_35216.jpg",
+      "image": "https://files.redtickets.uy/imagenes/862974dc-9f99-4da9-8c28-c62d3b794cf9_Event_35216.jpg",
       "category": "Fiesta",
       "checkedAt": "2026-12-27",
       "tickets": [],
@@ -1315,7 +966,7 @@
       "url": "https://app.entraste.com/events/el-templo-nye-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790701530_34bdb77faf84d4e3.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "PREVENTA 10 +30",
@@ -1389,7 +1040,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -1403,7 +1054,7 @@
       "url": "https://app.entraste.com/events/fantasy-nye-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790265568_48d3306fbbec606a.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Pack 5x4 - General",
@@ -1542,7 +1193,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
@@ -1556,7 +1207,7 @@
       "url": "https://app.entraste.com/events/sensation-new-years-eve",
       "image": "https://storage.googleapis.com/entraste-media/1789780756_757bce0717518f8c.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Preventa 11",
@@ -1674,7 +1325,7 @@
         "lon": -54.8193865
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -1688,7 +1339,7 @@
       "url": "https://app.entraste.com/events/nye-en-soho",
       "image": "https://storage.googleapis.com/entraste-media/1797007646_1f80cd4540b235ac.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "segunda tanda",
@@ -1724,7 +1375,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-34168",
@@ -2010,7 +1661,7 @@
       "url": "https://cobraticket.uy/e/club-house-pde-458596",
       "image": "https://img.cobraticket.uy/nO9zSRSgGnN9qg18jNHnR.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -2128,7 +1779,7 @@
         "lon": -54.84752890014648
       },
       "age": 16,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "cobraticket-610676",
@@ -2142,7 +1793,7 @@
       "url": "https://cobraticket.uy/e/la-fiesta-del-verano-clarita-x-alegria-610676",
       "image": "https://img.cobraticket.uy/myCfPSKkNbrrsRfLYcboe.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -2204,7 +1855,7 @@
         "lat": -34.91544256389169,
         "lon": -54.85247489356994
       },
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-polonia",
@@ -2218,7 +1869,7 @@
       "url": "https://app.entraste.com/events/polonia",
       "image": "https://storage.googleapis.com/entraste-media/1798419160_6d338ae6d43dc612.webp",
       "category": "Electrónica",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "segunda tanda",
@@ -2232,7 +1883,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35634",
@@ -2486,7 +2137,7 @@
       "url": "https://app.entraste.com/events/music-on-pde-2027",
       "image": "https://storage.googleapis.com/entraste-media/1794491835_800ffcb1e4ecc098.webp",
       "category": "Electrónica",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 4 - Acceso hasta las 00:00 hs",
@@ -2619,7 +2270,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "cobraticket-712712",
@@ -2633,7 +2284,7 @@
       "url": "https://cobraticket.uy/e/loka-open-summer-712712",
       "image": "https://img.cobraticket.uy/Es6Nedm1u2TfCdKLnkUAH.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 2",
@@ -2674,7 +2325,7 @@
         "lon": -54.95039698028564
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-34991",
@@ -2707,7 +2358,7 @@
       "url": "https://cobraticket.uy/e/picheo-808-994585",
       "image": "https://img.cobraticket.uy/_GkzSzQjahN1nbn1PUyXL.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -2759,7 +2410,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-lovers",
@@ -2773,7 +2424,7 @@
       "url": "https://app.entraste.com/events/lovers",
       "image": "https://storage.googleapis.com/entraste-media/1791825909_303762ffbbe80aea.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Pack 4x3",
@@ -2858,7 +2509,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-soho-pde",
@@ -2872,7 +2523,7 @@
       "url": "https://app.entraste.com/events/soho-pde",
       "image": "https://storage.googleapis.com/entraste-media/1793213786_cae220d303397d06.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Sabados de Noviembre",
@@ -2890,7 +2541,7 @@
         "lat": -34.9653509,
         "lon": -54.9499815
       },
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
@@ -2904,7 +2555,7 @@
       "url": "https://app.entraste.com/events/volve-mi-negra-pde-0201",
       "image": "https://storage.googleapis.com/entraste-media/1791118838_50b7320532bc8258.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "PREVENTA 4 H+25 M+23",
@@ -2956,7 +2607,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -3185,7 +2836,7 @@
       "url": "https://app.entraste.com/events/arde-by-jw-2027",
       "image": "https://storage.googleapis.com/entraste-media/1790775319_98ff978895b252a9.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Pack 5x4",
@@ -3291,7 +2942,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -3330,7 +2981,7 @@
       "url": "https://app.entraste.com/events/miss-monique-pde-2027",
       "image": "https://storage.googleapis.com/entraste-media/1791308412_229dc1613d879d16.webp",
       "category": "Electrónica",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 4 - Acceso hasta las 00:00 hs",
@@ -3485,7 +3136,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "404-summer",
@@ -3545,7 +3196,7 @@
       "url": "https://cobraticket.uy/e/tinto-594907",
       "image": "https://img.cobraticket.uy/vlTZyE2zP2hb7PMxWfq1Q.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -3564,7 +3215,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-pixel",
@@ -3578,7 +3229,7 @@
       "url": "https://app.entraste.com/events/pixel",
       "image": "https://storage.googleapis.com/entraste-media/1795543393_b29da94fdb907bc1.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Pack 5x4 - General",
@@ -3663,7 +3314,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "sunset-en-el-mar-by-oceania",
@@ -3781,7 +3432,7 @@
       "url": "https://cobraticket.uy/e/meller-open-bar-50127-468751",
       "image": "https://img.cobraticket.uy/bv7thhOxkr6Kwm02KYUgn.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 4 Silver +25",
@@ -3923,7 +3574,7 @@
         "lon": -54.84375234985351
       },
       "age": 25,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35705",
@@ -4042,7 +3693,7 @@
       "url": "https://cobraticket.uy/e/el-cielo-925253",
       "image": "https://img.cobraticket.uy/XadJpvxXI_j411qVjcnLl.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -4061,7 +3712,7 @@
         "lon": -54.85245733496559
       },
       "age": 30,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-beat-house-session-5",
@@ -4075,7 +3726,7 @@
       "url": "https://app.entraste.com/events/beat-house-session-5",
       "image": "https://storage.googleapis.com/entraste-media/1798419311_396840c34cf30a56.webp",
       "category": "Electrónica",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "segunda tanda",
@@ -4089,7 +3740,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-blavicio-5-de-enero",
@@ -4103,7 +3754,7 @@
       "url": "https://app.entraste.com/events/blavicio-5-de-enero",
       "image": "https://storage.googleapis.com/entraste-media/1788821295_85175fa6e664dbb6.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "GENERAL #9",
@@ -4200,7 +3851,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -4214,7 +3865,7 @@
       "url": "https://app.entraste.com/events/una-noche-barbara",
       "image": "https://storage.googleapis.com/entraste-media/1796675957_6c3327bfcc6274b1.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Preventa 1",
@@ -4255,7 +3906,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "bob-moses",
@@ -4294,7 +3945,7 @@
       "url": "https://app.entraste.com/events/cafe-misterio-2027",
       "image": "https://storage.googleapis.com/entraste-media/1795541831_dbc52458cc011d9b.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 2",
@@ -4319,7 +3970,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -4442,7 +4093,7 @@
       "url": "https://app.entraste.com/events/spaces-is-a-dream-2027",
       "image": "https://storage.googleapis.com/entraste-media/1794577655_13649bc0da9f6f42.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 4",
@@ -4544,7 +4195,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "bresh-pde",
@@ -4558,19 +4209,8 @@
       "url": "https://app.entraste.com/events/bresh-pde",
       "image": "https://storage.googleapis.com/entraste-media/1793045263_b2bae08d47015c33.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
-        {
-          "name": "2x1 Navidad",
-          "amount": 30,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 2,
-          "groupPromo": true,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
         {
           "name": "General Lote 4",
           "amount": 60,
@@ -4625,12 +4265,23 @@
           "groupPromo": false,
           "multiDatePack": false,
           "freeForAll": false
+        },
+        {
+          "name": "2x1 Navidad",
+          "amount": 30,
+          "currency": "USD",
+          "status": "sold_out",
+          "public": true,
+          "minQuantity": 2,
+          "groupPromo": true,
+          "multiDatePack": false,
+          "freeForAll": false
         }
       ],
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35740",
@@ -4925,7 +4576,7 @@
       "url": "https://cobraticket.uy/e/bardo-475995",
       "image": "https://img.cobraticket.uy/XGZr0OOBbldGzJY_pNBlY.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 2",
@@ -4955,7 +4606,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "cobraticket-915720",
@@ -4969,7 +4620,7 @@
       "url": "https://cobraticket.uy/e/somos-phonetec-limonada-915720",
       "image": "https://img.cobraticket.uy/_Y_BEBGwabRkXvgN6TJu_.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 1 +21",
@@ -5025,7 +4676,7 @@
         "lon": -54.819418306298815
       },
       "age": 21,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35588",
@@ -5312,7 +4963,7 @@
       "url": "https://cobraticket.uy/e/picheo-808-371046",
       "image": "https://img.cobraticket.uy/qRkIsBFmwytp0-zX-gJ9K.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -5353,7 +5004,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35765",
@@ -5507,6 +5158,25 @@
       }
     },
     {
+      "id": "redtickets-35308",
+      "title": "EL REGRESO DE LOS SUPERHEROES en PIRIAPOLIS",
+      "area": "Piriápolis",
+      "venue": "Ateneo de Piriapolis - 4PQC+FQF, Dr. Hector Barrios, 20200 Piri",
+      "date": "2027-01-09",
+      "time": "21:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/EL-REGRESO-DE-LOS-SUPERHEROES-en-PIRIAPOLIS/35308/",
+      "image": "https://files.redtickets.uy/imagenes/59e18b70-c2d3-4ab9-be06-2f44ef026a0f_Event_35308.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-29",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.861313,
+        "lon": -55.27808
+      }
+    },
+    {
       "id": "redtickets-35494",
       "title": "GATO NEGRO ROCK N ROLL SESSIONS",
       "area": "Manantiales",
@@ -5578,7 +5248,7 @@
       "url": "https://app.entraste.com/events/key-presenta-chris-stassy",
       "image": "https://storage.googleapis.com/entraste-media/1790019498_a5879e0afb7d7899.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 3 - Acceso hasta las 00:00hs",
@@ -5719,7 +5389,7 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35378",
@@ -5752,7 +5422,7 @@
       "url": "https://cobraticket.uy/e/permitidos-681663",
       "image": "https://img.cobraticket.uy/iq5HSj2VWwpEoo7CpQVE8.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 1",
@@ -5771,7 +5441,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35859",
@@ -6064,7 +5734,7 @@
       "url": "https://cobraticket.uy/e/club-jueves-266458",
       "image": "https://img.cobraticket.uy/RBR_5z6DuwpEmxQG3VHKS.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -6105,7 +5775,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "casi-presente",
@@ -6246,7 +5916,7 @@
       "url": "https://app.entraste.com/events/key-presenta-argy",
       "image": "https://storage.googleapis.com/entraste-media/1790691261_c64d77a9d0cb7fd3.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 5 - Acceso hasta las 00:00hs",
@@ -6376,7 +6046,7 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "cobraticket-590567",
@@ -6390,7 +6060,7 @@
       "url": "https://cobraticket.uy/e/croqueta-join-the-experience-590567",
       "image": "https://img.cobraticket.uy/tW4agnT7c9z8WJ0B7sQcH.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -6510,7 +6180,7 @@
         "lon": -54.84875150000001
       },
       "age": 25,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-34898",
@@ -6635,7 +6305,7 @@
       "url": "https://app.entraste.com/events/blavicio-3rd-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1793639213_430b67f6635f3125.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "VIP LATERAL",
@@ -6772,7 +6442,7 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35078",
@@ -6844,7 +6514,7 @@
       "url": "https://cobraticket.uy/e/jazmin-vol-ii-678528",
       "image": "https://img.cobraticket.uy/gbxO2Cgizd20EYtwrNbhD.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -6863,7 +6533,7 @@
         "lon": -54.85247489356994
       },
       "age": 15,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35230",
@@ -6978,7 +6648,7 @@
       "url": "https://cobraticket.uy/e/club-jueves-201616",
       "image": "https://img.cobraticket.uy/7SutUZDUcvUD-kVsywz-E.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -7019,7 +6689,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35723",
@@ -7110,7 +6780,7 @@
       "url": "https://app.entraste.com/events/farrazo-punta-del-este",
       "image": "https://storage.googleapis.com/entraste-media/1798412501_9ca39d7c2009b43d.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "CAMPO GENERAL +20",
@@ -7148,7 +6818,7 @@
       ],
       "endDate": "2027-01-23",
       "endAt": "2027-01-23T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35545",
@@ -7300,7 +6970,7 @@
       "url": "https://cobraticket.uy/e/latm-35-885311",
       "image": "https://img.cobraticket.uy/dPYGF0Z89Dhu409YC_mZw.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -7319,7 +6989,7 @@
         "lon": -54.8524413
       },
       "age": 35,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "entraste-blavicio-4st-chapter-at-open-park",
@@ -7333,7 +7003,7 @@
       "url": "https://app.entraste.com/events/blavicio-4st-chapter-at-open-park",
       "image": "https://storage.googleapis.com/entraste-media/1798035862_347b0a7383a57a2f.webp",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "GENERAL TANDA 4",
@@ -7380,7 +7050,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35722",
@@ -7512,7 +7182,7 @@
       "url": "https://cobraticket.uy/e/club-jueves-767510",
       "image": "https://img.cobraticket.uy/VJ4mO3qwqif9UzboT2gal.jpg",
       "category": "Fiesta",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Early Birds",
@@ -7553,7 +7223,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35721",
@@ -7606,7 +7276,7 @@
       "url": "https://app.entraste.com/events/key-mood-wmassano-more",
       "image": "https://storage.googleapis.com/entraste-media/1793643251_c9478f477464efbc.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 3 - Acceso hasta las 00:00 hs",
@@ -7769,7 +7439,7 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35236",
@@ -8032,7 +7702,7 @@
       "url": "https://app.entraste.com/events/key-presenta-the-martinez-brothers-seth-troxler",
       "image": "https://storage.googleapis.com/entraste-media/1796821095_ab05aa8df89a7c21.webp",
       "category": "Otros",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "tickets": [
         {
           "name": "Lote 3 - Acceso hasta las 00:00hs",
@@ -8162,7 +7832,7 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-28T22:59:54-03:00"
+      "priceCheckedAt": "2026-12-29T01:08:53-03:00"
     },
     {
       "id": "redtickets-35130",
@@ -8581,41 +8251,41 @@
       "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2026-12-28T22:59:54-03:00",
+  "lastAttemptAt": "2026-12-29T01:08:53-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-28T22:59:54-03:00",
+      "attemptedAt": "2026-12-29T01:08:53-03:00",
       "status": "partial",
       "checked": 44,
       "discovered": 46,
       "priceChecked": 31,
-      "lastSuccessAt": "2026-12-28T22:59:54-03:00"
+      "lastSuccessAt": "2026-12-29T01:08:53-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-28T22:59:54-03:00",
+      "attemptedAt": "2026-12-29T01:08:53-03:00",
       "status": "partial",
-      "checked": 99,
-      "discovered": 218,
+      "checked": 98,
+      "discovered": 220,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-28T22:59:54-03:00"
+      "lastSuccessAt": "2026-12-29T01:08:53-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-28T22:59:54-03:00",
+      "attemptedAt": "2026-12-29T01:08:53-03:00",
       "status": "partial",
       "checked": 14,
       "discovered": 14,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-28T22:59:54-03:00"
+      "lastSuccessAt": "2026-12-29T01:08:53-03:00"
     },
     "CobraTicket": {
-      "attemptedAt": "2026-12-28T22:59:54-03:00",
+      "attemptedAt": "2026-12-29T01:08:53-03:00",
       "status": "partial",
       "checked": 37,
       "discovered": 37,
-      "priceChecked": 21,
-      "lastSuccessAt": "2026-12-28T22:59:54-03:00"
+      "priceChecked": 19,
+      "lastSuccessAt": "2026-12-29T01:08:53-03:00"
     }
   },
-  "publishedAt": "2026-12-28T22:59:54-03:00",
+  "publishedAt": "2026-12-29T01:08:53-03:00",
   "timeZone": "America/Montevideo"
 }
