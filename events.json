@@ -249,8 +249,8 @@
       "checkedAt": "2026-12-31",
       "tickets": [
         {
-          "name": "PREVENTA 12 +30",
-          "amount": 250,
+          "name": "PREVENTA 13 +30",
+          "amount": 300,
           "currency": "USD",
           "status": "available",
           "public": true,
@@ -265,17 +265,6 @@
           "currency": "USD",
           "status": "available",
           "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "CANJE SANTANDER GENERAL SIN CONSUMO +30",
-          "amount": 0,
-          "currency": "USD",
-          "status": "available",
-          "public": false,
           "minQuantity": 1,
           "groupPromo": false,
           "multiDatePack": false,
@@ -298,7 +287,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-fantasy-nye-2027",
@@ -418,7 +407,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-sensation-new-years-eve",
@@ -435,18 +424,7 @@
       "checkedAt": "2026-12-31",
       "tickets": [
         {
-          "name": "Preventa 13",
-          "amount": 250,
-          "currency": "USD",
-          "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "VIP STANDING - KEY STAGE ELECTRONICA - 8",
+          "name": "PREVENTA 14",
           "amount": 300,
           "currency": "USD",
           "status": "available",
@@ -458,17 +436,6 @@
         },
         {
           "name": "Canje Itau General",
-          "amount": 0,
-          "currency": "USD",
-          "status": "available",
-          "public": false,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "Canje Itau General + Consumo",
           "amount": 0,
           "currency": "USD",
           "status": "available",
@@ -517,7 +484,7 @@
         "lon": -54.8193865
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "nye-en-soho",
@@ -567,7 +534,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-34168",
@@ -986,7 +953,7 @@
         "lon": -54.84752890014648
       },
       "age": 16,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "cobraticket-610676",
@@ -1029,7 +996,7 @@
         "lat": -34.91544256389169,
         "lon": -54.85247489356994
       },
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-polonia",
@@ -1057,7 +1024,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35634",
@@ -1477,7 +1444,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "cobraticket-712712",
@@ -1543,7 +1510,7 @@
         "lon": -54.95039698028564
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-34991",
@@ -1628,7 +1595,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-lovers",
@@ -1716,7 +1683,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-soho-pde",
@@ -1814,7 +1781,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -2169,7 +2136,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "corona-sunset",
@@ -2257,7 +2224,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -2471,7 +2438,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "404-summer",
@@ -2550,7 +2517,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-pixel",
@@ -2649,7 +2616,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "sunset-en-el-mar-by-oceania",
@@ -2909,7 +2876,7 @@
         "lon": -54.84375234985351
       },
       "age": 25,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35705",
@@ -3047,7 +3014,7 @@
         "lon": -54.85245733496559
       },
       "age": 30,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-beat-house-session-5",
@@ -3075,7 +3042,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-blavicio-5-de-enero",
@@ -3186,7 +3153,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -3241,7 +3208,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "bob-moses",
@@ -3305,7 +3272,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -3405,7 +3372,7 @@
       "time": "21:30",
       "timeZone": "America/Montevideo",
       "source": "RedTickets",
-      "url": "https://redtickets.uy/evento/MARTES-ON-FIRE-I-PUNTA-DEL-ESTE/35447/",
+      "url": "https://redtickets.uy/evento/Francisco-Fattoruso-presenta-MARTES-ON-FIRE-I-PUNTA-DEL-ESTE/35447/",
       "image": "https://files.redtickets.uy/imagenes/559eb662-ed09-4823-9a79-e5723020eb12_Event_35447.jpg",
       "category": "Concierto",
       "checkedAt": "2026-12-27",
@@ -3530,7 +3497,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "bresh-pde",
@@ -3616,7 +3583,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-mitic",
@@ -3644,7 +3611,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35740",
@@ -3863,6 +3830,26 @@
       "locationApproximate": true
     },
     {
+      "id": "redtickets-35299",
+      "title": "PUNTA DEL ESTE FIP GOLD 2027",
+      "area": "Punta del Este",
+      "venue": "Estacionamiento Parada 6 - 7 Playa Brava - BUS - (0673), 10, 20100, 20100 Punta del",
+      "date": "2027-01-07",
+      "time": "22:00",
+      "timeZone": "America/Montevideo",
+      "source": "RedTickets",
+      "url": "https://redtickets.uy/evento/PUNTA-DEL-ESTE-FIP-GOLD-2027/35299/",
+      "image": "https://files.redtickets.uy/imagenes/a4bfb456-b854-47a2-8fb8-d6bd3b13774d_Event_35299.jpg",
+      "category": "Otros",
+      "checkedAt": "2026-12-31",
+      "tickets": [],
+      "coordinates": {
+        "lat": -34.951087,
+        "lon": -54.927871
+      },
+      "locationApproximate": true
+    },
+    {
       "id": "redtickets-35314",
       "title": "EL CLUB DE LA CUMBIA - Open Park",
       "area": "Punta del Este",
@@ -3969,7 +3956,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "cobraticket-915720",
@@ -4039,7 +4026,7 @@
         "lon": -54.819418306298815
       },
       "age": 21,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35903",
@@ -4386,7 +4373,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-trilogy",
@@ -4414,7 +4401,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35765",
@@ -4799,7 +4786,7 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35378",
@@ -4851,7 +4838,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35859",
@@ -5028,7 +5015,7 @@
         "lon": -54.85247489356994
       },
       "age": 15,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-34446",
@@ -5278,7 +5265,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "casi-presente",
@@ -5549,7 +5536,7 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "cobraticket-590567",
@@ -5683,7 +5670,7 @@
         "lon": -54.84875150000001
       },
       "age": 25,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-trilogy-151",
@@ -5711,7 +5698,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35900",
@@ -6003,7 +5990,7 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35078",
@@ -6116,7 +6103,7 @@
         "lon": -54.85247489356994
       },
       "age": 15,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35230",
@@ -6310,7 +6297,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35723",
@@ -6428,7 +6415,7 @@
       ],
       "endDate": "2027-01-23",
       "endAt": "2027-01-23T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35545",
@@ -6619,7 +6606,7 @@
         "lon": -54.8524413
       },
       "age": 35,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "entraste-blavicio-4st-chapter-at-open-park",
@@ -6691,7 +6678,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35722",
@@ -6864,7 +6851,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35721",
@@ -7080,7 +7067,7 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35236",
@@ -7517,7 +7504,7 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2026-12-31T16:51:55-03:00"
+      "priceCheckedAt": "2026-12-31T17:50:57-03:00"
     },
     {
       "id": "redtickets-35130",
@@ -7955,41 +7942,41 @@
       "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2026-12-31T16:51:55-03:00",
+  "lastAttemptAt": "2026-12-31T17:50:57-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2026-12-31T16:51:55-03:00",
+      "attemptedAt": "2026-12-31T17:50:57-03:00",
       "status": "partial",
-      "checked": 42,
-      "discovered": 44,
-      "priceChecked": 29,
-      "lastSuccessAt": "2026-12-31T16:51:55-03:00"
+      "checked": 41,
+      "discovered": 38,
+      "priceChecked": 28,
+      "lastSuccessAt": "2026-12-31T17:50:57-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2026-12-31T16:51:55-03:00",
+      "attemptedAt": "2026-12-31T17:50:57-03:00",
       "status": "partial",
-      "checked": 97,
-      "discovered": 217,
+      "checked": 98,
+      "discovered": 216,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-31T16:51:55-03:00"
+      "lastSuccessAt": "2026-12-31T17:50:57-03:00"
     },
     "Passline": {
-      "attemptedAt": "2026-12-31T16:51:55-03:00",
+      "attemptedAt": "2026-12-31T17:50:57-03:00",
       "status": "partial",
       "checked": 14,
       "discovered": 14,
       "priceChecked": 0,
-      "lastSuccessAt": "2026-12-31T16:51:55-03:00"
+      "lastSuccessAt": "2026-12-31T17:50:57-03:00"
     },
     "CobraTicket": {
-      "attemptedAt": "2026-12-31T16:51:55-03:00",
+      "attemptedAt": "2026-12-31T17:50:57-03:00",
       "status": "partial",
       "checked": 39,
       "discovered": 39,
       "priceChecked": 18,
-      "lastSuccessAt": "2026-12-31T16:51:55-03:00"
+      "lastSuccessAt": "2026-12-31T17:50:57-03:00"
     }
   },
-  "publishedAt": "2026-12-31T16:51:55-03:00",
+  "publishedAt": "2026-12-31T17:50:57-03:00",
   "timeZone": "America/Montevideo"
 }
