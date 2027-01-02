@@ -200,6 +200,17 @@
           "freeForAll": false
         },
         {
+          "name": "Last Call General",
+          "amount": 100,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
           "name": "Campo Vip 3 - Acceso hasta las 00:00 hs",
           "amount": 105,
           "currency": "USD",
@@ -235,6 +246,17 @@
         {
           "name": "Campo Vip 4",
           "amount": 145,
+          "currency": "USD",
+          "status": "available",
+          "public": true,
+          "minQuantity": 1,
+          "groupPromo": false,
+          "multiDatePack": false,
+          "freeForAll": false
+        },
+        {
+          "name": "Last Call Campo Vip",
+          "amount": 165,
           "currency": "USD",
           "status": "available",
           "public": true,
@@ -330,7 +352,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "cobraticket-712712",
@@ -347,21 +369,10 @@
       "checkedAt": "2027-01-02",
       "tickets": [
         {
-          "name": "Lote 2",
+          "name": "Último Lote",
           "amount": 12,
           "currency": "USD",
           "status": "available",
-          "public": true,
-          "minQuantity": 1,
-          "groupPromo": false,
-          "multiDatePack": false,
-          "freeForAll": false
-        },
-        {
-          "name": "Lote 3",
-          "amount": 14,
-          "currency": "USD",
-          "status": "upcoming",
           "public": true,
           "minQuantity": 1,
           "groupPromo": false,
@@ -396,7 +407,7 @@
         "lon": -54.95039698028564
       },
       "age": 18,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-34991",
@@ -481,7 +492,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "entraste-lovers",
@@ -525,7 +536,7 @@
         "lon": -54.8193889
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "entraste-soho-pde",
@@ -557,7 +568,7 @@
         "lat": -34.9653509,
         "lon": -54.9499815
       },
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "entraste-volve-mi-negra-pde-0201",
@@ -612,7 +623,7 @@
         "lon": -54.7744813
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35639",
@@ -921,7 +932,7 @@
         "lat": -34.9143708,
         "lon": -54.8770504
       },
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "corona-sunset",
@@ -1009,7 +1020,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "guy-gerber-huma-585158",
@@ -1223,7 +1234,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "404-summer",
@@ -1302,7 +1313,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "entraste-pixel",
@@ -1335,7 +1346,7 @@
         "lon": -54.8268165
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00",
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00",
       "availability": "sold_out"
     },
     {
@@ -1527,7 +1538,7 @@
         "lon": -54.84375234985351
       },
       "age": 25,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35705",
@@ -1665,7 +1676,7 @@
         "lon": -54.85245733496559
       },
       "age": 30,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "entraste-beat-house-session-5",
@@ -1826,7 +1837,7 @@
       },
       "endDate": "2027-01-06",
       "endAt": "2027-01-06T06:00:00-03:00",
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "entraste-una-noche-barbara",
@@ -1881,7 +1892,7 @@
         "lon": -54.950396
       },
       "locationApproximate": true,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35920",
@@ -1964,7 +1975,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "festival-bum-bum",
@@ -2178,7 +2189,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "bresh-pde",
@@ -2253,7 +2264,7 @@
       "nearby": [
         "La Barra"
       ],
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "entraste-mitic",
@@ -2626,7 +2637,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "cobraticket-915720",
@@ -2696,7 +2707,7 @@
         "lon": -54.819418306298815
       },
       "age": 21,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35903",
@@ -3043,7 +3054,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "entraste-trilogy",
@@ -3489,7 +3500,7 @@
       },
       "endDate": "2027-01-10",
       "endAt": "2027-01-10T06:00:00-03:00",
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35378",
@@ -3541,7 +3552,7 @@
         "lon": -54.85245733496559
       },
       "age": 20,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35859",
@@ -3718,7 +3729,7 @@
         "lon": -54.85247489356994
       },
       "age": 15,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-34446",
@@ -3968,7 +3979,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "casi-presente",
@@ -4239,7 +4250,7 @@
       },
       "endDate": "2027-01-16",
       "endAt": "2027-01-16T06:00:00-03:00",
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "cobraticket-590567",
@@ -4373,7 +4384,7 @@
         "lon": -54.84875150000001
       },
       "age": 25,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "entraste-trilogy-151",
@@ -4704,7 +4715,7 @@
       ],
       "endDate": "2027-01-17",
       "endAt": "2027-01-17T06:00:00-03:00",
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "cobraticket-048055",
@@ -4759,7 +4770,7 @@
         "lon": -54.971682991027826
       },
       "age": 24,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35078",
@@ -4872,7 +4883,7 @@
         "lon": -54.85247489356994
       },
       "age": 15,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35230",
@@ -5066,7 +5077,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35723",
@@ -5184,7 +5195,7 @@
       ],
       "endDate": "2027-01-23",
       "endAt": "2027-01-23T06:00:00-03:00",
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35545",
@@ -5375,7 +5386,7 @@
         "lon": -54.8524413
       },
       "age": 35,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "entraste-blavicio-4st-chapter-at-open-park",
@@ -5502,7 +5513,7 @@
           "freeForAll": false
         }
       ],
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35722",
@@ -5675,7 +5686,7 @@
         "lon": -54.85245733496559
       },
       "age": 18,
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35721",
@@ -5891,7 +5902,7 @@
       },
       "endDate": "2027-01-31",
       "endAt": "2027-01-31T06:00:00-03:00",
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35236",
@@ -6328,7 +6339,7 @@
       },
       "endDate": "2027-02-07",
       "endAt": "2027-02-07T06:00:00-03:00",
-      "priceCheckedAt": "2027-01-02T15:54:34-03:00"
+      "priceCheckedAt": "2027-01-02T16:45:58-03:00"
     },
     {
       "id": "redtickets-35130",
@@ -6863,41 +6874,41 @@
       "locationApproximate": true
     }
   ],
-  "lastAttemptAt": "2027-01-02T15:54:34-03:00",
+  "lastAttemptAt": "2027-01-02T16:45:58-03:00",
   "sources": {
     "Entraste": {
-      "attemptedAt": "2027-01-02T15:54:34-03:00",
+      "attemptedAt": "2027-01-02T16:45:58-03:00",
       "status": "partial",
       "checked": 33,
       "discovered": 34,
       "priceChecked": 20,
-      "lastSuccessAt": "2027-01-02T15:54:34-03:00"
+      "lastSuccessAt": "2027-01-02T16:45:58-03:00"
     },
     "RedTickets": {
-      "attemptedAt": "2027-01-02T15:54:34-03:00",
+      "attemptedAt": "2027-01-02T16:45:58-03:00",
       "status": "partial",
       "checked": 96,
       "discovered": 206,
       "priceChecked": 0,
-      "lastSuccessAt": "2027-01-02T15:54:34-03:00"
+      "lastSuccessAt": "2027-01-02T16:45:58-03:00"
     },
     "Passline": {
-      "attemptedAt": "2027-01-02T15:54:34-03:00",
+      "attemptedAt": "2027-01-02T16:45:58-03:00",
       "status": "partial",
       "checked": 10,
       "discovered": 10,
       "priceChecked": 0,
-      "lastSuccessAt": "2027-01-02T15:54:34-03:00"
+      "lastSuccessAt": "2027-01-02T16:45:58-03:00"
     },
     "CobraTicket": {
-      "attemptedAt": "2027-01-02T15:54:34-03:00",
+      "attemptedAt": "2027-01-02T16:45:58-03:00",
       "status": "partial",
       "checked": 30,
       "discovered": 30,
       "priceChecked": 17,
-      "lastSuccessAt": "2027-01-02T15:54:34-03:00"
+      "lastSuccessAt": "2027-01-02T16:45:58-03:00"
     }
   },
-  "publishedAt": "2027-01-02T15:54:34-03:00",
+  "publishedAt": "2027-01-02T16:45:58-03:00",
   "timeZone": "America/Montevideo"
 }
